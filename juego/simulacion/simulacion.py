@@ -625,7 +625,7 @@ class Simulacion:
 				bloqueado = "pared"
 			elif m.choque_obstaculo(nx, ny, z0) is not None:
 				bloqueado = "obstaculo"
-			elif self._choque_vehiculo(nx, ny, z0) is not None:
+			elif self._choque_vehiculo(nx, ny, z0, desde=(x0, y0)) is not None:
 				bloqueado = "vehiculo"
 			elif self._barandilla(x0, y0, nx, ny, z0):
 				bloqueado = "barandilla"
@@ -643,7 +643,7 @@ class Simulacion:
 			# Deslizar a lo largo de la pared: probar solo X o solo Y.
 			for tx, ty in ((nx, y0), (x0, ny)):
 				if (tx, ty) != (x0, y0) and m.cruza_pared(x0, y0, tx, ty, z0 + 0.5) is None and m.choque_obstaculo(tx, ty, z0) is None \
-						and self._choque_vehiculo(tx, ty, z0) is None and m.suelo(tx, ty, z0 + 0.6)[0] - (NIVEL_MAR if s.nadando else z0) <= (1.6 if s.nadando else 1.1):
+						and self._choque_vehiculo(tx, ty, z0, desde=(x0, y0)) is None and m.suelo(tx, ty, z0 + 0.6)[0] - (NIVEL_MAR if s.nadando else z0) <= (1.6 if s.nadando else 1.1):
 					nx, ny = tx, ty
 					bloqueado = None
 					break
@@ -682,7 +682,9 @@ class Simulacion:
 		p = self.mapa.plataforma_en(x0, y0, z)
 		return p is not None and p.alto > 6 and abs(z - p.alto) < 1.0 and not p.dentro(x1, y1)
 
-	def _choque_vehiculo(self, x: float, y: float, z: float, ignorar: int | None = None):
+	def _choque_vehiculo(self, x: float, y: float, z: float, ignorar: int | None = None, desde=None):
+		"""El vehículo con el que se choca en ese punto. 1.4.12: con «desde», quien ya está dentro del contorno (una lancha que
+		se le echó encima al nadar) puede alejarse del centro: antes todo paso chocaba y no salía de ahí."""
 		for v in self.vehiculos.values():
 			if v.id == ignorar or v.destruido:
 				continue
@@ -690,6 +692,8 @@ class Simulacion:
 			if v.tipo == "portaaviones":
 				continue        # la cubierta es una plataforma del mapa
 			if abs(v.pos[2] - z) < float(v.datos.get("alto", 2)) + 0.5 and math.hypot(v.pos[0] - x, v.pos[1] - y) < r * 0.8:
+				if desde is not None and math.hypot(v.pos[0] - desde[0], v.pos[1] - desde[1]) < min(r * 0.8, math.hypot(v.pos[0] - x, v.pos[1] - y)):
+					continue
 				return v
 		return None
 

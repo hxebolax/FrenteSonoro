@@ -57,6 +57,9 @@ Todos los cambios importantes de Frente Sonoro se anotan aquí. El formato sigue
 ### Correcciones
 
 - La baliza y el aviso de los objetivos navales; el bucle del motor del helicóptero de dos rotores, que tenía un salto.
+- En los desembarcos, el objetivo «La playa» es la que da a la primera bandera: se iba a la primera de la lista, a entre 320 y 950 metros.
+- Quien queda dentro del contorno de un vehículo (una lancha que se le echa encima al nadar) ya puede salir: antes todo paso chocaba.
+- En inglés y en chino los objetivos con zona («vuelve a la base», «la playa») se buscaban por su nombre en español y mandaban a la base enemiga.
 
 ## 1.4.11, 2026-12-17
 

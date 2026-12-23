@@ -167,3 +167,37 @@ def test_el_fuego_propio_no_destruye_tu_deposito(valle):
 	assert ob.vida == 600
 	armas_sim._dañar_objetivo(sim, ob, 100, enemigo)
 	assert ob.vida == 500
+
+
+def test_de_dentro_de_un_vehiculo_siempre_se_sale(valle):
+	"""Una lancha o un carro que se te echa encima no te deja encerrado: alejarse de su centro siempre se puede."""
+	sim, j = valle
+	x, y, z = j.pos
+	v = sim.crear_vehiculo({"tipo": "m4_sherman", "equipo": "A", "pos": [x + 1.0, y, z], "rumbo": 0.0})
+	r = float(v.datos.get("radio", 2.0)) * 0.8
+	assert sim._choque_vehiculo(x, y, z) is v
+	assert sim._choque_vehiculo(x - 0.1, y, z, desde=(x, y)) is None           # hacia fuera, sí
+	assert sim._choque_vehiculo(x + 0.1, y, z, desde=(x, y)) is v              # hacia dentro, no
+	assert sim._choque_vehiculo(v.pos[0] - r + 0.05, y, z, desde=(v.pos[0] - r - 0.05, y)) is v      # desde fuera no se entra
+
+
+def test_el_desembarco_manda_a_la_playa_de_enfrente():
+	"""«Llega a la playa» mandaba a la primera playa del mapa, hasta a 950 metros de donde se desembarca."""
+	import math
+
+	from juego.mundo import catalogo
+	from juego.simulacion import campanas, modos
+	from juego.simulacion.simulacion import Simulacion
+	vistas = 0
+	for c in campanas.listar():
+		for ms in c["misiones"]:
+			o = ms["objetivos"][0]
+			if ms.get("plantilla") != "desembarco" or o.get("zona") != "La playa":
+				continue
+			sim = Simulacion(catalogo.construir(ms["ficha_mapa"]), None, {"tickets": 200}, semilla=1)
+			m = modos.crear("mision", ms)
+			sim.poner_modo(m)
+			b = sim.banderas[next(x["bandera"] for x in ms["objetivos"][1:] if "bandera" in x)]["pos"]
+			assert math.dist(m._punto(sim, m.objetivos[0])[:2], b[:2]) < 450, ms["id"]
+			vistas += 1
+	assert vistas >= 5

@@ -727,6 +727,17 @@ class Mision(Modo):
 			return False
 		return e.dentro(jugador.pos[0], jugador.pos[1], -1.5) and e.planta_de(jugador.pos[2]) >= max(1, e.plantas - 1)
 
+	def _playa_de_enfrente(self, sim, o):
+		"""1.4.12: en un desembarco, «Llega a la playa» es la playa que da a la primera bandera que se pide. Los mapas de costa tienen
+		una docena, y se iba a la primera de la lista, en una esquina: hasta 950 metros de rodeo para volver luego al desembarco."""
+		i = next((k for k, x in enumerate(self.objetivos) if x is o), 0)
+		b = next((x["bandera"] for x in self.objetivos[i + 1:] if "bandera" in x), None)
+		playas = [z for z in sim.mapa.zonas if z.ambiente == "playa"]
+		if b is None or not sim.banderas or not playas:
+			return None
+		x, y = sim.banderas[int(b) % len(sim.banderas)]["pos"][:2]
+		return min(playas, key=lambda z: math.hypot(z.x - x, z.y - y))
+
 	def _punto(self, sim, o) -> list:
 		if "_pos_puesto" in o:
 			return list(o["_pos_puesto"])
@@ -744,6 +755,10 @@ class Mision(Modo):
 			x, y = b["pos"][0] + 15, b["pos"][1] + 10
 			return [x, y, sim.mapa.altura(x, y) + 1]
 		if "zona" in o:
+			if o["zona"] == "La playa" and self.ficha.get("plantilla") == "desembarco":
+				playa = self._playa_de_enfrente(sim, o)
+				if playa is not None:
+					return [playa.x, playa.y, sim.mapa.altura(playa.x, playa.y) + 1]
 			for z in sim.mapa.zonas:
 				if es_zona(z, o["zona"]):
 					return [z.x, z.y, sim.mapa.altura(z.x, z.y) + 1]

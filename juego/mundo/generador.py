@@ -585,7 +585,7 @@ class _Generador:
 		salían los primeros de la escuadrilla se estrellaban contra un seto antes de coger velocidad."""
 		calles = [(r["x"], r["y0"] - 180, r["y0"] + r["largo"] + 180) for r in self.runways if not r.get("cubierta")]
 		if calles:
-			mapa.obstaculos = [o for o in mapa.obstaculos if not any(abs(o.x - x) < 28 and a < o.y < b for x, a, b in calles)]
+			mapa.obstaculos = [o for o in mapa.obstaculos if o.tipo == "crater" or not any(abs(o.x - x) < 28 and a < o.y < b for x, a, b in calles)]
 
 	def zonas(self, mapa: Mapa) -> None:
 		for b in self.flags:
