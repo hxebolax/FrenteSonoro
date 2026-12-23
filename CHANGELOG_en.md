@@ -6,6 +6,58 @@ All important changes to Sound Front are recorded here. The format follows the i
 
 - The 1.4.11 release notes no longer promise smaller updates in that same version: patches start to work from 1.4.11 on.
 
+### The Battle of the Atlantic (forum, Def-Leppard)
+
+- "travesia" in a mission file (juego/simulacion/travesia.py): convoys, escorts and enemy submarines that sail on their own, deep sea, ASDIC, centimetric radar, hedgehog, star shells, ramming and hull damage from depth. New objectives `escoltar` and `emerger`. Format in docs/mapas_y_misiones.md.
+- Two three-mission campaigns: "The Ones Who Never Came Back" (ww2_atlantico_alemania: SC 7, U-99, Hatteras) and "The Escort" (ww2_atlantico_aliados: HG 76, Saint-Nazaire, ONS 5), narrated in Spanish and English. The ships of each convoy were checked against warsailors.com and uboat.net.
+- Ships: U-boats VIIB and IXB, sloop Stork, 1940 and 1943 Flower corvettes, River frigate, V and W destroyer, freighter, tanker, Liberty ship and whale factory ship.
+- Maps h_saint_nazaire and h_brandeburgo_1945 (91 historical battles).
+
+### Korea (forum, alexelobo)
+
+- guerra_de_corea mod: Colombia Battalion army, six maps and the six-mission campaign corea_colombia.
+
+### Saved games and cheats (GitHub, issues 24 and 23; forum, jere25)
+
+- Save and load any offline game (juego/comunidad/guardado.py): files signed with a key of each computer, a closed list of classes when reading, and only with the same version and the same mods.
+- Options, Cheats ("trucos.*"): no medals or experience; campaigns do progress.
+
+### On foot and aiming (forum)
+
+- Take cover (Alt + X) and dive (X while swimming): juego/simulacion/movimientos.py.
+- "Wait for me!": the nearest friendly vehicle with room waits 40 seconds and a helicopter lands. Phrases "esperadme" and "te_espero", recorded in Spanish and English.
+- The close-range lock requires the aim on the body; covered target, with what covers it; target details (Alt + T); gradual turning; hit marker sound; warning about bullets against armour.
+- Knife-from-behind warning and tutorial 13, on stealth. Assault can choose its army's rifle.
+
+### Commander and weapons (forum, Def-Leppard and tyrion-lannister)
+
+- Air support (juego/simulacion/apoyo_aereo.py): fighter-bomber run from 1943 and gunship in Vietnam, by army and date.
+- Me 262 A-1a and A-2, with MK 108 and R4M, and mission 10, "The Whistle over Brandenburg". M16A1 with XM148 (from December 1966) and M203 (from April 1969), and M16A1 with the HEL M4 silencer (from June 1968).
+
+### Missions (forum, tyrion-lannister, hooligan_22_25, Def-Leppard and jere25)
+
+- All reviewed with the test robot. Bots do not finish off a "destruir" objective without the player ("Your squad has almost destroyed the objective") and no campaign wins itself. Your own share of the count is spoken.
+- Rescues: the beacon and the objective move to the delivery point and the prisoner does not get stuck. One fighter reserved per person in intercepts. Vehicles to destroy in the B list. Snipers fire every so often and the last one is the player's. Recommended class against armour.
+
+### Network (forum, Geralt_de_rivia and Def-Leppard)
+
+- juego/red/alcance.py: local, Internet and private network addresses, CG-NAT detection and port test, in the menu and when the server starts (`--sin-comprobar` turns it off). Step-by-step guide in the manual.
+
+### Performance (forum, tyrion-lannister)
+
+- Route finding is spread over several steps and bot vision over five parts. With 16 bots, the longest step drops from 100 to 24 milliseconds of processor time in Stalingrad.
+
+### Help, languages and sound
+
+- "The basics on one page" and "Where to start", in the game and in the manual. Tutorials let you skip a step. The automatic landing says what it is doing and recognises the runway in any language (issue 20).
+- The news in the update notice appears in the game's language (`novedades_idiomas`, issue 22).
+- Complete review of the Chinese, by gxmygm-stack (pull request 21). Maps that only exist inside a campaign are translated too.
+- 17 new sounds in both packs (diving, hedgehog, hull, ramming, gunship, MK 108...). The De Lisle bolt can be heard. Menus are silent in "Learn the sounds" and the Arsenal.
+
+### Fixes
+
+- The beacon and the announcement of naval objectives; the engine loop of the twin-rotor helicopter, which had a jump.
+
 ## 1.4.11, 2026-12-17
 
 ### The United States in Vietnam (forum, Def-Leppard: "there are three Vietnamese campaigns and only one American")

@@ -6,7 +6,7 @@
 
 Infantry, armour, aircraft, helicopters and ships share the same battlefield in the Second World War and the Vietnam War. Everything is played by ear: binaural sound, speech through your screen reader, braille display support and orientation aids for every mechanic.
 
-- **Version:** 1.4.11
+- **Version:** 1.4.12
 - **Platform:** Windows 10 and 11, 64-bit, portable (no installation)
 - **Languages:** Spanish, English and Simplified Chinese (interface and main documentation; the recorded voices are still in Spanish and English)
 - **Author:** Héctor J. Benítez Corredera
@@ -19,6 +19,7 @@ Frente Sonoro is an original game inspired by the scale of large combined-arms b
 
 **For players**
 
+- [What's new in 1.4.12](#whats-new-in-1412)
 - [What's new in 1.4.11](#whats-new-in-1411)
 - [What's new in 1.4.10](#whats-new-in-1410)
 - [What's new in 1.4.9](#whats-new-in-149)
@@ -60,6 +61,19 @@ Frente Sonoro is an original game inspired by the scale of large combined-arms b
 ---
 
 # For players
+
+## What's new in 1.4.12
+
+The Battle of the Atlantic, the Colombia Battalion, saved games and many aids for playing by ear. Almost all of it asked for on the forum and on GitHub ([what's new for players](data/docs/novedades_en.html), [changelog](CHANGELOG_en.md)):
+
+- **The Battle of the Atlantic:** two campaigns, in a German submarine and commanding an escort, with convoys, sonar, depth charges, radar and hedgehog.
+- **Korea:** the Colombia Battalion, with six battles and a six-mission campaign.
+- **Save the game** and carry on another day, and **cheats** to play your own way, without medals.
+- **On foot:** take cover with Alt + X, dive, "Wait for me!" and a stealth tutorial.
+- **Aiming:** if the lock signal sounds, you hit; you are told if the target is covered, and Alt + T gives its details.
+- **Air support** for the commander, the Me 262 and the M16 with a grenade launcher or a silencer.
+- **Getting started:** "The basics on one page". **Playing over the Internet:** the game says which address to give and whether it can be reached from outside.
+- **Missions:** all reviewed, so that your team helps but does not finish without you. And no more pauses in large games.
 
 ## What's new in 1.4.11
 
@@ -174,32 +188,32 @@ Since 1.4.8 the game has its own physics, identical in the offline game and on t
 
 ### Armies, weapons and vehicles
 
-- Twenty-one real armies:
+- Twenty-two real armies:
   - Second World War: United States, Marine Corps, United Kingdom and Commonwealth, Soviet Union, Germany (and the 1939-1940 one), Japan (and the 1937-1938 one), Italy, Poland in its three armies (the 1939 army, the Armed Forces in the West and the 1st Army in the East) and China in two: the 1937-1945 army and X Force in Burma.
   - Vietnam War: United States, South Vietnam, Australia and New Zealand, North Vietnam, the Viet Cong and the 1954 French Union.
-- 256 weapons and 197 vehicles, each with its own sound: from the M1 Garand, the Kar98k or the PPSh-41 to the M16 and the AK-47; from the Sherman, the Tiger and the T-34 to the Spitfire, the Stuka, the Huey, the Cobra and the Phantom.
+- 282 weapons and 227 vehicles, each with its own sound: from the M1 Garand, the Kar98k or the PPSh-41 to the M16 and the AK-47; from the Sherman, the Tiger and the T-34 to the Spitfire, the Stuka, the Huey, the Cobra and the Phantom.
 - Jeeps, armoured transports, tanks, fighters, bombers, landing craft, destroyers, aircraft carriers, transport and attack helicopters, jets with napalm, river patrol boats and fixed emplacements.
 - Viet Cong tunnels, traps and helicopters that land in any clearing make Vietnam a different war.
 
 ### Ways to play
 
-- **Campaigns:** twenty-one narrated campaigns, with characters, medals and progress. Eighteen are from both sides of the Second World War and Vietnam, with 151 missions (five of them about Polish soldiers: from Westerplatte and No. 303 Squadron to Monte Cassino, Falaise and Berlin; and "Eight Years", about Chinese soldiers, from Shanghai to Burma; and two more about the United States in Vietnam: the Marines from 1965 to 1969 and the last years, from 1970 to 1972), and three are original stories.
-- **Historical battles:** 89 battles in real places, from Omaha Beach, Westerplatte, the Sihang Warehouse in Shanghai, Hengyang, Stalingrad or Iwo Jima to Ia Drang, Khe Sanh or Dien Bien Phu. Choose a side and play.
+- **Campaigns:** twenty-three narrated campaigns, with characters, medals and progress. Twenty are from both sides of the Second World War and Vietnam, with 160 missions (five of them about Polish soldiers: from Westerplatte and No. 303 Squadron to Monte Cassino, Falaise and Berlin; and "Eight Years", about Chinese soldiers, from Shanghai to Burma; and two more about the United States in Vietnam: the Marines from 1965 to 1969 and the last years, from 1970 to 1972), and three are original stories.
+- **Historical battles:** 91 battles in real places, from Omaha Beach, Westerplatte, the Sihang Warehouse in Shanghai, Hengyang, Stalingrad or Iwo Jima to Ia Drang, Khe Sanh or Dien Bien Phu. Choose a side and play.
 - **Operations:** thirty operations that chain historical battles, with continuity from one to the next and reinforcements.
-- **Conquest and team deathmatch**, on six standard maps and the 73 historical ones.
+- **Conquest and team deathmatch**, on six standard maps and the 91 historical ones.
 - **Custom quick match:** maps up to 4,000 metres, the army of each side, up to 64 soldiers per team, time of day, weather and vehicles.
 - **Single missions** with chained objectives (capture, defend, sabotage, rescue, infiltrate, hunt snipers...) and the ones you create.
 - **Co-op against bots** online: waves, missions, campaigns and operations.
 
 ### Command, logistics and the front
 
-- A commander on the radio with five abilities: artillery, smoke, reconnaissance, supplies and reinforcements. A person or a bot can take the role.
+- A commander on the radio with seven abilities: artillery, smoke, reconnaissance, supplies, reinforcements, fighter-bomber run and, in Vietnam, gunship. A person or a bot can take the role.
 - Squad rally points, supply trucks, forward outposts and engineer works at fixed points.
 - Predictable destruction of walls and parapets, weather that changes with a weather report, flares and a mine detector.
 
 ### Learning to play
 
-- Twelve guided tutorials, in order: movement and orientation; infantry combat; your weapons and grenades; classes, gear and squad; land vehicles; fixed weapons; aviation; bombing from the plane; helicopters; landings and ships; the destroyer; and your first conquest. Shift + K repeats the instruction and Shift + O gives a hint.
+- Thirteen guided tutorials, in order: movement and orientation; infantry combat; your weapons and grenades; classes, gear and squad; land vehicles; fixed weapons; aviation; bombing from the plane; helicopters; landings and ships; the destroyer; your first conquest; and stealth. Shift + K repeats the instruction and Shift + O gives a hint.
 - A 3D sound lab and a library to listen to every sound in the game.
 - A shooting range and listening challenges with medals: where the shot came from, which weapon it is, how far away, and which vehicle is approaching.
 - A military glossary, an Arsenal with each army's weapons and vehicles, optional adaptive difficulty and aids that fade out as you learn.
@@ -428,7 +442,7 @@ All tools run without a window or sound. Run them from the project folder with `
 | `pytest pruebas` | Almost 600 tests: core, world, simulation, AI, network, audio, interface, mods, sounds and learning |
 | `herramientas\jugar_automatico.py --todo` | Plays every campaign, mission, map and battle at high speed (with `FRENTE_TODOS_LOS_MODS=1`, the mods too) and records exceptions and errors |
 | `herramientas\recorrer_pantallas.py [--idioma en]` | A robot visits every screen and changes every option |
-| `herramientas\resolver_tutoriales.py` | A robot completes the twelve tutorials with their real conditions |
+| `herramientas\resolver_tutoriales.py` | A robot completes the thirteen tutorials with their real conditions |
 | `herramientas\probar_generadores.py` | Generates 30 maps and 15 missions and checks they are playable |
 | `herramientas\probar_red.py [--voz --exe ...]` | Dedicated server with four clients, reconnection, garbage messages and voice chat |
 | `herramientas\vigilar_voz.py` | Plays tutorials, campaigns, missions, battles and mods testing the route beacon and warns if the screen reader repeats phrases non-stop |
@@ -447,7 +461,7 @@ The build runs the tests again and also starts the compiled game in self-test mo
 - `herramientas\datos_usmc_vietnam.py`: the Marine Corps in Vietnam (with the M14 before April 1967), its vehicles and the XM177 with a 30-round magazine from 1970.
 - `herramientas\datos_apellidos.py`: the soldiers' surnames for each army, including the mods' armies. After `datos_segunda_guerra.py`, run `datos_polonia.py`, `datos_china.py`, `datos_usmc_vietnam.py` and this one.
 - `herramientas\datos_fisica.py`: the realistic physics data (muzzle velocity, ballistic coefficient and penetration of the weapons; mass and armour by faces of the vehicles). It can be run as many times as needed; run it again after any of the armies' `datos_*.py`. With `--comprobar` it only says whether anything is missing.
-- `herramientas\crear_mapas_historicos.py`: the maps of the 89 historical battles.
+- `herramientas\crear_mapas_historicos.py`: the maps of the 91 historical battles.
 - `herramientas\crear_campanas.py [id] [--mod folder]`: campaigns from the scripts in `herramientas\historia` (see [docs/guia_guion_campanas.md](docs/guia_guion_campanas.md)).
 - `herramientas\crear_perfiles.py`: the player profiles.
 - `herramientas\generar_voces.py --motor <model> --idioma es,en [--solo keys] [--narrador] [--mod folder]`: recorded voices and narration.
@@ -551,9 +565,11 @@ Frente Sonoro grows thanks to the people who play it, test it and contribute. He
 
 | Contributor | Contribution |
 |---|---|
-| [gxmygm-stack](https://github.com/gxmygm-stack) | The complete Simplified Chinese translation: the interface, the 22 campaigns, the 10 mods and the 7 manuals, and later fixes (pull requests 2, 3, 6, 7, 8 and 9). |
+| [gxmygm-stack](https://github.com/gxmygm-stack) | The complete Simplified Chinese translation: the interface, the 22 campaigns, the 10 mods and the 7 manuals, and later fixes (pull requests 2, 3, 6, 7, 8, 9 and 21). |
 | [MichalBrajer123](https://github.com/MichalBrajer123) | The proposal for Polish soldiers and a Polish campaign, with their history (issue 4), and the Polish battles of 1.4.11; private soldier missions (issue 18) and audible fallen soldiers' kits (issue 19). Preparing the Polish voices. |
-| [piano777wzy](https://github.com/piano777wzy) | The proposal for the Chinese army and realistic physics, which led to both in 1.4.8 (issue 5). |
+| [piano777wzy](https://github.com/piano777wzy) | The proposal for the Chinese army and realistic physics, which led to both in 1.4.8 (issue 5), and the cheats (issue 23). |
+| [jmecco](https://github.com/jmecco) | Proposed saving the game and carrying on another day (issue 24). |
+| [hoanghuyanh2012](https://github.com/hoanghuyanh2012) | Reported that the update news always appeared in Spanish (issue 22). |
 | [jcandler1991](https://github.com/jcandler1991) | Asked for the game in English (issue 1), the start of the complete translation. |
 | [ebram212131](https://github.com/ebram212131) | Reported the autopilot, tutorial, key name and full-download update bugs (issue 17), and asked for version-to-version patches. |
 

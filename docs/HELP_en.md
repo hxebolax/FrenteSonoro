@@ -1,6 +1,10 @@
 # Simplified Chinese language pack (`zh`): help and release notes
 
-Simplified Chinese localization for **Sound Front (Frente Sonoro, Chinese title 《声临前线》) 1.4.11**. Interface, campaigns, mods, maps, voice-line texts and documentation are authored as readable `textos.json` catalogues and JSON data with `"zh"` fields; the files shipped with the game are protected `.fsd` resources read through the `zh` language folder.
+Simplified Chinese localization for **Sound Front (Frente Sonoro, Chinese title 《声临前线》) 1.4.12**. Interface, campaigns, mods, maps, voice-line texts and documentation are authored as readable `textos.json` catalogues and JSON data with `"zh"` fields; the files shipped with the game are protected `.fsd` resources read through the `zh` language folder.
+
+## What is new in 1.4.12
+
+The catalogue was completed with the interface of this version: the Battle of the Atlantic, saved games, cheats, air support, cover and diving, "The basics on one page" and the connection check. Maps that only exist inside a campaign are now extracted too. The complete review of the Chinese (pull request 21) is included.
 
 ## What is new in 1.4.11
 

@@ -478,6 +478,27 @@ class Mision(Modo):
 			return sum(1 for i in self._tiradores if (x := sim.soldados.get(i)) is not None and x.vivo) <= 1
 		return False
 
+	def reservado(self, sim, ob, atacante) -> bool:
+		"""1.4.12: los compañeros pueden dejar un objetivo de «destruir» a punto de caer, pero no lo vuelan sin quien juega:
+		tiene que haberle acertado o estar cerca."""
+		if atacante is None or not atacante.es_bot or atacante.equipo != self.equipo or not self._personas(sim):
+			return False
+		for i, o in enumerate(self.objetivos):
+			if o["tipo"] == "destruir" and i >= self.actual and o.get("_objetivo") == ob.id:
+				if i > self.actual:
+					return True
+				self._mirar_cerca(sim, ob.pos)
+				return not self._participa
+		return False
+
+	def _mirar_cerca(self, sim, pos) -> None:
+		"""Quien juega participa si está cerca del objetivo: a 100 metros a pie, 250 en vehículo o 500 en avión."""
+		for h in self._personas(sim):
+			if h.vivo and not self._participa:
+				v = sim.vehiculos.get(h.vehiculo) if h.vehiculo is not None else None
+				cerca = 100.0 if v is None else 500.0 if v.categoria == "aire" else 250.0
+				self._participa = math.hypot(h.pos[0] - pos[0], h.pos[1] - pos[1]) < cerca
+
 	def al_acertar(self, sim, atacante) -> None:
 		"""Quien juega ha acertado a un enemigo, a un vehículo o a un objetivo."""
 		if atacante is not None and not atacante.es_bot and atacante.equipo == self.equipo:
@@ -746,11 +767,7 @@ class Mision(Modo):
 			hecho = b is not None and b["dueño"] == self.equipo
 			# 1.4.12: la escuadra puede tomarla, pero no se da por cumplida hasta que llegue quien juega.
 			if b is not None and not self._participa:
-				for h in self._personas(sim):
-					if h.vivo:
-						v = sim.vehiculos.get(h.vehiculo) if h.vehiculo is not None else None
-						cerca = 100.0 if v is None else 500.0 if v.categoria == "aire" else 250.0
-						self._participa = self._participa or math.hypot(h.pos[0] - b["pos"][0], h.pos[1] - b["pos"][1]) < cerca
+				self._mirar_cerca(sim, b["pos"])
 				if hecho and self._personas(sim) and not self._participa:
 					hecho = False
 					if not self._llegada_dicha:

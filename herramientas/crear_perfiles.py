@@ -44,6 +44,9 @@ def main():
 		elif isinstance(d, dict) and "complementos" in d:
 			for c in d["complementos"]:
 				comps.append({"id": c["id"], "nombre": c["nombre"], "descripcion": c.get("descripcion", ""), "valores": limpia(c["valores"])})
+	for p in perfiles:
+		if p["id"] == "realismo_total":
+			p["valores"].setdefault("juego.aviso_acertar", False)      # 1.4.12: sin sonido al dar, solo el golpe donde pega
 	res = {"_info": "Perfiles de jugador: opciones pensadas para un tipo de persona. Se eligen en la primera ejecución y en Opciones, "
 					"Perfil de jugador. «valores» usa las claves de las opciones («seccion.clave»); las que el juego no conoce se ignoran. "
 					"Los complementos se suman al perfil. Diseño: adjuntos/investigacion_configuracion_usuarios.md.",

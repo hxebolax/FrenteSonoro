@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teclas de Frente Sonoro 1.4.10</title>
+<title>Teclas de Frente Sonoro 1.4.12</title>
 <style>body{font-family:Segoe UI,Arial,sans-serif;font-size:1.1em;line-height:1.5;max-width:50em;margin:1em auto;padding:0 1em}kbd{font-family:inherit;font-weight:bold}</style>
 </head>
 <body>
-<h1>Teclas de Frente Sonoro 1.4.10</h1>
+<h1>Teclas de Frente Sonoro 1.4.12</h1>
 <p>Esta lista está sacada del registro de acciones del propio juego (juego/interfaz/teclado.py) y de la asignación de fábrica del mando (juego/interfaz/mando.py) con la herramienta herramientas/generar_teclas.py. Todas las teclas y botones de la partida se pueden cambiar en Opciones, Teclas y Opciones, Mando; si los has cambiado, la lista buena es la que dice el juego con <kbd>F1</kbd> durante la partida o en Manual y ayuda, Lista de teclas. Las teclas de los menús son fijas.</p>
 <p>Los nombres de las teclas son los que dice el juego: «Mayúsculas» es la tecla de mayúsculas (Shift), «Re Pág» y «Av Pág» son retroceder y avanzar página, «Retroceso» es la tecla de borrar hacia atrás.</p>
 <p>Volver al <a href="manual.html">manual</a>. La sección del mando está <a href="#mando">al final</a>.</p>
@@ -67,6 +67,7 @@
 <li><kbd>Tabulador</kbd>: Ayuda de puntería: siguiente enemigo a la vista.</li>
 <li><kbd>Mayúsculas</kbd> + <kbd>Tabulador</kbd>: Ayuda de puntería: enemigo anterior.</li>
 <li><kbd>T</kbd>: Ayuda de puntería: girar hacia el blanco elegido.</li>
+<li><kbd>Alt</kbd> + <kbd>T</kbd>: Datos del blanco elegido: quién es, dirección, distancia, altura y si lo tienes a tiro.</li>
 <li><kbd>Mayúsculas</kbd> + <kbd>T</kbd>: Girar hacia quien te disparó por última vez.</li>
 </ul>
 <h3>Usar y vehículos</h3>
@@ -176,7 +177,8 @@
 <h3>Posturas, saltos, escaleras y paracaídas</h3>
 <ul>
 <li><kbd>J</kbd>: Saltar, o levantarse; en caída libre abre el paracaídas.</li>
-<li><kbd>X</kbd>: Agacharse o levantarse.</li>
+<li><kbd>X</kbd>: Agacharse o levantarse; nadando, bucear o salir a la superficie.</li>
+<li><kbd>Alt</kbd> + <kbd>X</kbd>: Ir a la cobertura más cercana y agacharte mirando al peligro (moverte lo cancela).</li>
 <li><kbd>Z</kbd>: Cuerpo a tierra o levantarse.</li>
 <li><kbd>Inicio</kbd>: Subir una planta por la escalera.</li>
 <li><kbd>Fin</kbd>: Bajar una planta por la escalera.</li>
@@ -219,7 +221,7 @@
 <ul>
 <li><kbd>Alt</kbd> + <kbd>Q</kbd>: Por dónde conduces: el suelo, lo que corta el paso, vehículos atravesados y hacia dónde está libre.</li>
 </ul>
-<p>En un submarino (1.4.11), el comandante: <kbd>Flecha abajo</kbd> se sumerge, <kbd>Flecha arriba</kbd> sube, <kbd>Espacio</kbd> lanza un torpedo a proa (a cota periscópica, 12 metros o menos) e <kbd>I</kbd> dice la profundidad y el fondo. En el destructor, el capitán cambia a las cargas de profundidad como a cualquier otra arma de su asiento.</p>
+<p>En un submarino, el comandante: <kbd>Flecha abajo</kbd> se sumerge, <kbd>Flecha arriba</kbd> sube, <kbd>Espacio</kbd> lanza un torpedo a proa (a cota periscópica, 12 metros o menos) e <kbd>I</kbd> dice la profundidad y el fondo. En el destructor, el capitán cambia a las cargas de profundidad como a cualquier otra arma de su asiento. En los escoltas de las campañas del Atlántico, <kbd>1</kbd> es el cañón, <kbd>2</kbd> las cargas de profundidad y <kbd>3</kbd>, si lo lleva, el erizo.</p>
 <h2 id="avion">Pilotando un avión</h2>
 <p>Pilotando un avión valen las teclas de «En cualquier momento» y la de cambiar de asiento. Los mandos de vuelo usan las mismas teclas de antes con otro significado: <kbd>W</kbd> y <kbd>S</kbd> suben y bajan el acelerador poco a poco (en tierra, <kbd>S</kbd> con el acelerador a cero frena); las flechas arriba y abajo levantan y bajan el morro; las flechas izquierda y derecha alabean (inclinan las alas, y así el avión gira); <kbd>A</kbd> y <kbd>D</kbd> mueven el timón. La opción «Invertir el cabeceo del avión» cambia el sentido de las flechas arriba y abajo. Con el asistente de vuelo activo, cada pulsación de flecha izquierda o derecha cambia el rumbo deseado 15 grados, y cada pulsación de flecha arriba o abajo cambia la altura deseada 25 metros; si la baliza apunta a una pista, el asistente hace solo la aproximación, el aterrizaje y la frenada.</p>
 <h3>Asistente de vuelo</h3>
@@ -266,7 +268,7 @@
 <h3 id="mando-pie">Botones a pie</h3>
 <ul>
 <li>A (Equis en PlayStation, B en Nintendo): Saltar, o levantarse; en caída libre abre el paracaídas.</li>
-<li>B (Círculo en PlayStation, A en Nintendo): Agacharse o levantarse.</li>
+<li>B (Círculo en PlayStation, A en Nintendo): Agacharse o levantarse; nadando, bucear o salir a la superficie.</li>
 <li>X (Cuadrado en PlayStation, Y en Nintendo): Recargar.</li>
 <li>Y (Triángulo en PlayStation, X en Nintendo): Usar: subir o bajar de un vehículo, recoger el equipo de un caído.</li>
 <li>LB (L1 en PlayStation, L en Nintendo): Lanzar una granada sin cambiar de arma.</li>
@@ -326,6 +328,8 @@
 <li>Vista y Cruceta abajo: Dirección y distancia en línea recta al destino.</li>
 <li>Vista y Cruceta izquierda: Objetivo actual de la misión o del modo.</li>
 <li>Vista y Cruceta derecha: Vehículos cercanos y si tienen sitio.</li>
+<li>Vista y Gatillo izquierdo (L2 en PlayStation, ZL en Nintendo): Datos del blanco elegido: quién es, dirección, distancia, altura y si lo tienes a tiro.</li>
+<li>Vista y Gatillo derecho (R2 en PlayStation, ZR en Nintendo): Ir a la cobertura más cercana y agacharte mirando al peligro (moverte lo cancela).</li>
 <li>Vista y Botón Menú (botón Options en PlayStation, botón más en Nintendo): Ayuda de las teclas de este momento.</li>
 </ul>
 <p>Al caer, A o Y abren el menú de aparición y el botón Menú abre la pausa. En Opciones, Mando, «Probar el mando» dice el nombre de cada botón que pulses y lo que hace a pie.</p>

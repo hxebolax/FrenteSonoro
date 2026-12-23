@@ -276,6 +276,19 @@ class AudioMundo:
 		return r
 
 	# ------------------------------------------------------------------ cada fotograma
+	def _bajo_agua(self, yo: dict, estado: dict) -> float:
+		"""1.4.12: buceando, el mundo llega sordo; en un submarino sumergido, a medias, a través del casco."""
+		if not yo.get("vivo", True):
+			return 0.0
+		if yo.get("sumergido"):
+			return 1.0
+		vid = yo.get("vehiculo")
+		if vid is not None:
+			v = next((x for x in estado.get("vehiculos", []) if x.get("id") == vid), None)
+			if v is not None and datos.vehiculos().get(v.get("tipo"), {}).get("locomocion") == "submarino" and float(v.get("prof", 0.0)) > 3.0:
+				return 0.45
+		return 0.0
+
 	def actualizar(self, estado: dict, dt: float, oyente, rumbo: float) -> None:
 		self.t += dt
 		self.ultimo_estado = estado
@@ -285,6 +298,7 @@ class AudioMundo:
 		cab, alab, vel = self._orientacion(yo, estado)
 		if isinstance(self.motor, MotorAudio):
 			self.motor.oyente(oyente, rumbo, cab, alab, vel)
+			self.motor.mezcla.bajo_agua_objetivo = self._bajo_agua(yo, estado)
 		else:
 			self.motor.oyente(oyente, rumbo)
 		self._recintos_y_cabina(yo, estado)
@@ -1638,6 +1652,7 @@ class AudioMundo:
 			self.motor.cabina = None
 			self.motor.recinto_de = None
 			self.motor.mezcla.escucha_objetivo = 0.0
+			self.motor.mezcla.bajo_agua_objetivo = 0.0
 			self.motor.poner_recintos("exterior")
 		self.pendientes.clear()
 		self.retrasados.clear()

@@ -339,6 +339,15 @@ M = [
 	 "segunda_guerra", "campo", "nieve", 1400, 0.3, 0.5, 3, ["Zdbice", "El istmo de Morzyca", "Nadarzyce", "Piecnik", "El cementerio de Mirosławiec", "Mirosławiec"],
 	 "polonia_este", "alemania", {"nombres_pueblos": ["Mirosławiec", "Nadarzyce", "Zdbice"], "aviacion": False, "armada": False,
 								  "extra_A": {"vehiculos": {"lanzacohetes_movil": ""}}, "extra_B": {"vehiculos": {"tanque": "", "tanque_pesado": "", "antiaereo": "flak_88"}}}),
+	# ---------------------------------------------------------------- 1.4.12: la batalla del Atlántico y los últimos reactores
+	("h_saint_nazaire", "Saint-Nazaire", "Madrugada del 28 de marzo de 1942. Un puerto francés ocupado, en la boca del Loira: el destructor Campbeltown se clava en la compuerta del dique Normandie y los comandos británicos saltan a tierra entre reflectores y cañones.",
+	 "segunda_guerra", "puerto", "", 1200, 0.1, 0.15, 3, ["La torre de Les Morées", "El Muelle Viejo", "La Entrada Vieja", "El dique Normandie", "La casa de bombas", "El puente D", "La base de submarinos"],
+	 "reino_unido", "alemania", {"nombres_pueblos": ["Saint-Nazaire", "Petit Maroc", "Penhoët"], "aviacion": False, "blindados": False, "submarinos": False,
+								 "extra_A": {"vehiculos": {"destructor": "", "antiaereo": "", "artilleria": ""}}, "extra_B": {"vehiculos": {"destructor": ""}}}),
+	("h_brandeburgo_1945", "El cielo de Brandeburgo", "18 de marzo de 1945. Más de mil bombarderos estadounidenses vuelan hacia Berlín y, al oeste de la ciudad, unas decenas de reactores Me 262 del JG 7 despegan de Brandeburgo-Briest para salirles al paso.",
+	 "segunda_guerra", "campo", "bocage", 2600, 0.2, 0.4, 3, ["Genthin", "Rathenow", "Premnitz", "El río Havel", "Plaue", "La orilla del lago de Plaue"],
+	 "eeuu", "alemania", {"nombres_pueblos": ["Brandeburgo", "Kirchmöser", "Pritzerbe"], "blindados": False, "armada": False,
+						  "extra_B": {"vehiculos": {"caza": "me262", "bombardero": ""}}}),
 ]
 
 
@@ -366,6 +375,7 @@ ANIVERSARIOS = {
 	"h_hukawng": "1944-03-04", "h_myitkyina": "1944-05-17",
 	"h_wanjialing": "1938-10-01", "h_kunlun": "1939-12-18", "h_changde": "1943-11-18", "h_hengyang": "1944-06-23", "h_songshan": "1944-06-04",
 	"h_hunan_occidental": "1945-04-09",
+	"h_saint_nazaire": "1942-03-28", "h_brandeburgo_1945": "1945-03-18",
 }
 
 # 1.4.0: un lugar histórico escondido junto a una bandera de cada batalla: se anuncia al encontrarlo y se guarda en el perfil.
@@ -459,6 +469,8 @@ LUGARES = {
 	"h_lagarde": ("Lagarde", "Lagarde, 17-18 VI 1940", "Esas palabras están grabadas en la Tumba del Soldado Desconocido de Varsovia. Aquí la 1.ª División de Granaderos defendió el canal dos días; el 21 de junio, el mensaje cifrado «4444» del general Duch la disolvió."),
 	"h_narvik": ("Ankenes", "El cementerio de Ankenes", "En el cementerio de Ankenes descansan soldados de la Brigada de Podhale caídos el 28 de mayo de 1940. El rey Haakon VII concedió a la brigada el cordón con los colores noruegos."),
 	"h_miroslawiec": ("Mirosławiec", "El tiro de Jurkowski", "Aquí el soldado Andrzej Jurkowski, telefonista, derribó un avión alemán con su fusil durante el asalto del 10 de febrero de 1945, y recibió la Cruz al Valor."),
+	"h_saint_nazaire": ("El Muelle Viejo", "La recomendación del enemigo", "A bordo de la lancha ML 306, el sargento Thomas Durrant siguió disparando su ametralladora Lewis, herido, y no quiso rendirse. Murió. El comandante del torpedero alemán Jaguar habló de su valor a los oficiales británicos prisioneros, y Durrant recibió la Cruz Victoria a título póstumo."),
+	"h_brandeburgo_1945": ("Rathenow", "Los cohetes de Rathenow", "El 18 de marzo de 1945, sobre esta ciudad, seis reactores de la 9.ª escuadrilla del JG 7 lanzaron ciento cuarenta y cuatro cohetes R4M contra los bombarderos: era la primera vez que se usaban en combate."),
 }
 
 # 1.4.8: más lugares escondidos en algunas batallas: (bandera cercana, nombre, texto, sonido que se oye de cerca o None).

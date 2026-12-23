@@ -1415,6 +1415,17 @@ def _dañar_objetivo(sim, ob, cantidad, atacante) -> None:
 		return
 	if atacante is not None and atacante.equipo == ob.equipo:
 		return
+	modo = sim.modo
+	if modo is not None and hasattr(modo, "reservado"):
+		if atacante is not None and not atacante.es_bot:
+			modo.al_acertar(sim, atacante)
+		elif modo.reservado(sim, ob, atacante):
+			cantidad = min(cantidad, ob.vida - 1.0)          # 1.4.12: el golpe final, con quien juega
+			if not modo._llegada_dicha:
+				modo._llegada_dicha = True
+				sim.evento("mision_te_esperan", equipo=atacante.equipo, nombre=ob.nombre, pos=list(ob.pos), objetivo=ob.id)
+			if cantidad <= 0:
+				return
 	ob.vida -= cantidad
 	sim.evento("objetivo_daño", objetivo=ob.id, vida=round(max(0, ob.vida)), pos=list(ob.pos))
 	if ob.vida <= 0:

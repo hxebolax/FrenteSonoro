@@ -6,7 +6,7 @@
 
 Infantería, blindados, aviones, helicópteros y barcos comparten el mismo campo de batalla en la Segunda Guerra Mundial y en la guerra de Vietnam. Todo se juega de oído: sonido binaural, voz por el lector de pantalla, línea braille y ayudas de orientación en cada mecánica.
 
-- **Versión:** 1.4.11
+- **Versión:** 1.4.12
 - **Plataforma:** Windows 10 y 11 de 64 bits, portable (no se instala)
 - **Idiomas:** español, inglés y chino simplificado (interfaz y documentación principal; las voces grabadas siguen en español e inglés)
 - **Autor:** Héctor J. Benítez Corredera
@@ -19,6 +19,7 @@ Frente Sonoro es un juego original inspirado en la amplitud de las grandes batal
 
 **Para jugadores**
 
+- [Novedades de la 1.4.12](#novedades-de-la-1412)
 - [Novedades de la 1.4.11](#novedades-de-la-1411)
 - [Novedades de la 1.4.10](#novedades-de-la-1410)
 - [Novedades de la 1.4.9](#novedades-de-la-149)
@@ -60,6 +61,19 @@ Frente Sonoro es un juego original inspirado en la amplitud de las grandes batal
 ---
 
 # Para jugadores
+
+## Novedades de la 1.4.12
+
+La batalla del Atlántico, el Batallón Colombia, partidas guardadas y muchas ayudas para jugar de oído. Casi todo, pedido en el foro y en GitHub ([novedades para jugadores](data/docs/novedades.html), [registro de cambios](CHANGELOG.md)):
+
+- **La batalla del Atlántico:** dos campañas, en un submarino alemán y al mando de un escolta, con convoyes, sonar, cargas de profundidad, radar y erizo.
+- **Corea:** el Batallón Colombia, con seis batallas y una campaña de seis misiones.
+- **Guardar la partida** y seguir otro día, y **trucos** para jugar a tu aire, sin medallas.
+- **A pie:** ponerse a cubierto con Alt + X, bucear, «¡Esperadme!» y un tutorial de sigilo.
+- **Puntería:** si suena «fijado», aciertas; se dice si el blanco está tapado, y Alt + T da sus datos.
+- **Apoyo aéreo** del comandante, el Me 262 y los M16 con lanzagranadas o con silenciador.
+- **Para empezar:** «Lo básico en una página». **Para jugar por Internet:** el juego dice qué dirección dar y si se llega desde fuera.
+- **Misiones:** todas repasadas, para que tu equipo ayude pero no termine sin ti. Y sin pausas en las partidas grandes.
 
 ## Novedades de la 1.4.11
 
@@ -172,32 +186,32 @@ Desde la 1.4.8 el juego tiene su propia física, la misma en el juego sin conexi
 
 ### Ejércitos, armas y vehículos
 
-- Veintiún ejércitos reales:
+- Veintidós ejércitos reales:
   - Segunda Guerra Mundial: Estados Unidos, Cuerpo de Marines, Reino Unido y Commonwealth, Unión Soviética, Alemania (y la de 1939-1940), Japón (y el de 1937-1938), Italia, Polonia en sus tres ejércitos (el de 1939, las Fuerzas Armadas en Occidente y el 1.er Ejército del Este) y China en dos: la de 1937-1945 y la Fuerza X de Birmania.
   - Guerra de Vietnam: Estados Unidos, Vietnam del Sur, Australia y Nueva Zelanda, Vietnam del Norte, Viet Cong y la Unión Francesa de 1954.
-- 256 armas y 197 vehículos, cada uno con su sonido: del M1 Garand, el Kar98k o el PPSh-41 al M16 y el AK-47; del Sherman, el Tiger y el T-34 al Spitfire, el Stuka, el Huey, el Cobra y el Phantom.
+- 282 armas y 227 vehículos, cada uno con su sonido: del M1 Garand, el Kar98k o el PPSh-41 al M16 y el AK-47; del Sherman, el Tiger y el T-34 al Spitfire, el Stuka, el Huey, el Cobra y el Phantom.
 - Jeeps, transportes blindados, tanques, cazas, bombarderos, lanchas de desembarco, destructores, portaaviones, helicópteros de transporte y de ataque, reactores con napalm, patrulleras fluviales y emplazamientos fijos.
 - Los túneles del Viet Cong, las trampas y los helicópteros que aterrizan en cualquier claro hacen de Vietnam una guerra distinta.
 
 ### Formas de jugar
 
-- **Campañas:** veintiuna campañas narradas, con personajes, medallas y progreso. Dieciocho son de los dos bandos de la Segunda Guerra Mundial y de Vietnam, con 151 misiones (cinco de ellas, de los soldados polacos: de Westerplatte y el escuadrón 303 a Monte Cassino, Falaise y Berlín; y «Ocho años», de los soldados chinos, de Shanghái a Birmania y a las montañas de Hunan en 1945; y dos más de Estados Unidos en Vietnam: los marines de 1965 a 1969 y los últimos años, de 1970 a 1972), y tres son historias originales.
-- **Batallas históricas:** 89 batallas en lugares reales, de la Playa de Omaha, Westerplatte, el almacén Sihang de Shanghái, Hengyang, Stalingrado o Iwo Jima a Ia Drang, Khe Sanh o Dien Bien Phu. Eliges bando y juegas.
+- **Campañas:** veintitrés campañas narradas, con personajes, medallas y progreso. Veinte son de los dos bandos de la Segunda Guerra Mundial y de Vietnam, con 160 misiones (cinco de ellas, de los soldados polacos: de Westerplatte y el escuadrón 303 a Monte Cassino, Falaise y Berlín; y «Ocho años», de los soldados chinos, de Shanghái a Birmania y a las montañas de Hunan en 1945; y dos más de Estados Unidos en Vietnam: los marines de 1965 a 1969 y los últimos años, de 1970 a 1972; y las dos de la batalla del Atlántico), y tres son historias originales.
+- **Batallas históricas:** 91 batallas en lugares reales, de la Playa de Omaha, Westerplatte, el almacén Sihang de Shanghái, Hengyang, Stalingrado o Iwo Jima a Ia Drang, Khe Sanh o Dien Bien Phu. Eliges bando y juegas.
 - **Operaciones:** treinta operaciones que encadenan batallas históricas, con continuidad entre una y otra y refuerzos.
-- **Conquista y combate por equipos**, en seis mapas de serie y en los 73 históricos.
+- **Conquista y combate por equipos**, en seis mapas de serie y en los 91 históricos.
 - **Partida rápida a medida:** mapa de hasta 4.000 metros, ejército de cada bando, hasta 64 soldados por equipo, hora, tiempo y vehículos.
 - **Misiones sueltas** con objetivos encadenados (capturar, defender, sabotear, rescatar, infiltrarse, cazar francotiradores...) y las que crees tú.
 - **Cooperativo contra bots** en red: oleadas, misiones, campañas y operaciones.
 
 ### Mando, logística y frente
 
-- Comandante por radio con cinco habilidades: artillería, humo, reconocimiento, suministros y refuerzos. Puede hacerlo una persona o un bot.
+- Comandante por radio con siete habilidades: artillería, humo, reconocimiento, suministros, refuerzos, pasada de cazabombarderos y, en Vietnam, avión cañonero. Puede hacerlo una persona o un bot.
 - Puntos de reunión de escuadra, camiones de suministro, puestos avanzados y obras de ingeniero en puntos fijos.
 - Destrucción predecible de paredes y parapetos, clima que cambia con parte meteorológico, bengalas y detector de minas.
 
 ### Aprender a jugar
 
-- Doce tutoriales guiados y en orden: moverse y orientarse; combate a pie; tus armas y las granadas; clases, equipo y escuadra; vehículos de tierra; armas fijas; aviación; bombardear desde el avión; helicópteros; desembarco y barcos; el destructor; y tu primera conquista. Mayúsculas + K repite la instrucción y Mayúsculas + O da una pista.
+- Trece tutoriales guiados y en orden: moverse y orientarse; combate a pie; tus armas y las granadas; clases, equipo y escuadra; vehículos de tierra; armas fijas; aviación; bombardear desde el avión; helicópteros; desembarco y barcos; el destructor; tu primera conquista; y sigilo. Mayúsculas + K repite la instrucción y Mayúsculas + O da una pista.
 - Laboratorio de sonido 3D y biblioteca para escuchar cada sonido del juego.
 - Campo de tiro y retos de oído con medallas: de dónde viene el disparo, qué arma es, a qué distancia y qué vehículo se acerca.
 - Glosario militar, Arsenal con las armas y vehículos de cada ejército, dificultad adaptativa opcional y ayudas que se retiran solas a medida que aprendes.
@@ -443,7 +457,7 @@ La compilación vuelve a pasar las pruebas y además arranca el juego compilado 
 - `herramientas\datos_usmc_vietnam.py`: el Cuerpo de Marines en Vietnam (con el M14 antes de abril de 1967), sus vehículos y la XM177 con cargador de 30 desde 1970.
 - `herramientas\datos_apellidos.py`: los apellidos de los soldados de cada ejército, también los de los mods. Tras `datos_segunda_guerra.py`, se ejecutan `datos_polonia.py`, `datos_china.py`, `datos_usmc_vietnam.py` y esta.
 - `herramientas\datos_fisica.py`: los datos de la física realista (velocidad de salida, coeficiente balístico y penetración de las armas; masa y blindaje por caras de los vehículos). Se puede pasar las veces que haga falta; hay que pasarla de nuevo después de cualquier `datos_*.py` de ejércitos. Con `--comprobar` solo dice si falta algo.
-- `herramientas\crear_mapas_historicos.py`: los mapas de las 89 batallas históricas.
+- `herramientas\crear_mapas_historicos.py`: los mapas de las 91 batallas históricas.
 - `herramientas\crear_campanas.py [id] [--mod carpeta]`: campañas a partir de los guiones de `herramientas\historia` (ver [docs/guia_guion_campanas.md](docs/guia_guion_campanas.md)).
 - `herramientas\crear_perfiles.py`: los perfiles de jugador.
 - `herramientas\generar_voces.py --motor <modelo> --idioma es,en [--solo claves] [--narrador] [--mod carpeta]`: voces grabadas y narración.
@@ -545,9 +559,11 @@ Frente Sonoro crece gracias a quienes lo juegan, lo prueban y aportan. Gracias d
 
 | Colaborador | Aportación |
 |---|---|
-| [gxmygm-stack](https://github.com/gxmygm-stack) | La traducción completa al chino simplificado: la interfaz, las 22 campañas, los 10 mods y los 7 manuales, y sus correcciones posteriores (peticiones de cambio 2, 3, 6, 7, 8 y 9). |
+| [gxmygm-stack](https://github.com/gxmygm-stack) | La traducción completa al chino simplificado: la interfaz, las 22 campañas, los 10 mods y los 7 manuales, y sus correcciones posteriores (peticiones de cambio 2, 3, 6, 7, 8, 9 y 21). |
 | [MichalBrajer123](https://github.com/MichalBrajer123) | La propuesta de los soldados polacos y de una campaña polaca, con su historia (incidencia 4), y de las batallas polacas de la 1.4.11; las misiones de soldado raso (incidencia 18) y que el equipo de los caídos se oiga (incidencia 19). Prepara las voces en polaco. |
-| [piano777wzy](https://github.com/piano777wzy) | La propuesta del ejército chino y de una física realista, que dieron lugar a los dos en la 1.4.8 (incidencia 5). |
+| [piano777wzy](https://github.com/piano777wzy) | La propuesta del ejército chino y de una física realista, que dieron lugar a los dos en la 1.4.8 (incidencia 5), y los trucos (incidencia 23). |
+| [jmecco](https://github.com/jmecco) | Propuso guardar la partida y seguir otro día (incidencia 24). |
+| [hoanghuyanh2012](https://github.com/hoanghuyanh2012) | Avisó de que las novedades de la actualización salían siempre en español (incidencia 22). |
 | [jcandler1991](https://github.com/jcandler1991) | Pidió el juego en inglés (incidencia 1), el origen de la traducción completa. |
 | [ebram212131](https://github.com/ebram212131) | Avisó de los fallos del piloto automático, de los tutoriales, de los nombres de las teclas y de la actualización que se bajaba entera (incidencia 17), y pidió los parches de versión a versión. |
 

@@ -585,6 +585,18 @@
    "en": "I'll drive!",
    "grupo": "orden",
    "zh": "我来开！"
+  },
+  "esperadme": {
+   "es": "¡Esperadme!",
+   "en": "Wait for me!",
+   "grupo": "radio",
+   "zh": "等等我！"
+  },
+  "te_espero": {
+   "es": "¡Te espero, date prisa!",
+   "en": "I'll wait, hurry up!",
+   "grupo": "orden",
+   "zh": "我等你，快点！"
   }
  }
 }

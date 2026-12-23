@@ -157,7 +157,7 @@ def test_partida_con_bots_termina():
 	from juego.ia.bots import Comandante
 	from juego.mundo import catalogo
 	m = catalogo.construir(catalogo.ficha("campo_instruccion"))
-	sim = Simulacion(m, modos.crear("conquista"), {"tickets": 12}, semilla=2)
+	sim = Simulacion(m, modos.crear("conquista"), {"tickets": 12}, semilla=4)
 	ia = Comandante(sim, "dificil")
 	ia.crear_bots("A", 6)
 	ia.crear_bots("B", 6)

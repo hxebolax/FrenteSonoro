@@ -41,3 +41,5 @@ v_ho_chi_minh: El sendero Ho Chi Minh (vietnam). A = vietnam_norte, B = eeuu_vie
 v_an_loc: An Loc (vietnam). A = vietnam_norte, B = vietnam_sur. Banderas de A a B: La plantación de Quan Loi, La colina Windy, El mercado, El cuartel general, Las ruinas de An Loc.
 v_saigon_1975: Saigón, abril de 1975 (vietnam). A = vietnam_norte, B = vietnam_sur. Banderas de A a B: El puente de Newport, El aeropuerto de Tan Son Nhut, La embajada, La catedral, El palacio de la Independencia.
 v_dien_bien_phu: Dien Bien Phu (vietnam). A = vietnam_norte, B = francia_indochina. Banderas de A a B: Las montañas del Viet Minh, Béatrice, Gabrielle, Eliane, Dominique, La pista de aterrizaje, El cuartel de De Castries.
+h_saint_nazaire: Saint-Nazaire (segunda_guerra). A = reino_unido, B = alemania. Banderas de A a B: La torre de Les Morées, El Muelle Viejo, La Entrada Vieja, El dique Normandie, La casa de bombas, El puente D, La base de submarinos.
+h_brandeburgo_1945: El cielo de Brandeburgo (segunda_guerra). A = eeuu, B = alemania. Banderas de A a B: Genthin, Rathenow, Premnitz, El río Havel, Plaue, La orilla del lago de Plaue.

@@ -33,7 +33,7 @@ TECLAS_MODIFICADOR = {pygame.K_LCTRL, pygame.K_RCTRL, pygame.K_LSHIFT, pygame.K_
 
 GRUPOS = {
 	"pie": [("Moverse a pie", ["adelante", "atras", "izquierda", "derecha", "correr", "giro_45_izq", "giro_45_der", "giro_180", "mira_horizontal"]),
-			("Posturas, saltos, escaleras y paracaídas", ["saltar", "agachar", "tumbar", "subir", "bajar", "paracaidas"]),
+			("Posturas, saltos, escaleras y paracaídas", ["saltar", "agachar", "cobertura", "tumbar", "subir", "bajar", "paracaidas"]),
 			("Equipo de clase, cuchillo, culatazo y granadas", ["granada", "herramienta", "cuchillo", "culata"]),
 			("Baliza de ruta a pie", ["encarar_tramo"]),
 			("Heridas", ["vendar"]),
@@ -41,7 +41,7 @@ GRUPOS = {
 			("Logística y equipo sonoro", ["punto_reunion", "construir", "bengala", "detector_minas"])],
 	"general": [("Girar y apuntar", ["girar_izq", "girar_der", "mira_arriba", "mira_abajo"]),
 				("Combate", ["disparar", "recargar", "arma_1", "arma_2", "arma_3", "arma_4", "arma_5", "arma_6", "arma_sig"]),
-				("Ayuda de puntería", ["blanco_sig", "blanco_ant", "encarar", "girar_atacante"]),
+				("Ayuda de puntería", ["blanco_sig", "blanco_ant", "encarar", "info_blanco", "girar_atacante"]),
 				("Usar y vehículos", ["usar", "info_vehiculo"]),
 				("Orientación", ["donde", "describir_zona", "brujula", "girar_cardinal", "inclinacion", "escaner", "escaner_direccional", "explorar_mapa"]),
 				("Baliza de ruta", ["baliza", "quitar_baliza", "tramo", "directo"]),
@@ -57,7 +57,7 @@ GRUPOS = {
 	"vehiculo": [("Asientos", ["asiento_sig"]), ("Conducir", ["camino"])],
 	"avion": [("Asistente de vuelo", ["asistente_vuelo"])],
 }
-ORDEN_BOTONES = ["a", "b", "x", "y", "lb", "rb", "l3", "r3", "arriba", "abajo", "izquierda", "derecha", "start"]
+ORDEN_BOTONES = ["a", "b", "x", "y", "lb", "rb", "l3", "r3", "arriba", "abajo", "izquierda", "derecha", "lt", "rt", "start"]
 
 
 def cap(t: str) -> str:
@@ -117,6 +117,8 @@ def generar() -> str:
 		for tit, ids in GRUPOS[ctx]:
 			cuerpo.append(f"<h3>{html.escape(tit)}</h3>")
 			cuerpo.append(lista(ids))
+		if ctx == "vehiculo":
+			cuerpo.append("<p>En un submarino, el comandante: <kbd>Flecha abajo</kbd> se sumerge, <kbd>Flecha arriba</kbd> sube, <kbd>Espacio</kbd> lanza un torpedo a proa (a cota periscópica, 12 metros o menos) e <kbd>I</kbd> dice la profundidad y el fondo. En el destructor, el capitán cambia a las cargas de profundidad como a cualquier otra arma de su asiento. En los escoltas de las campañas del Atlántico, <kbd>1</kbd> es el cañón, <kbd>2</kbd> las cargas de profundidad y <kbd>3</kbd>, si lo lleva, el erizo.</p>")
 	faltan = [a for a in tk.acciones if a not in vistos]
 	if faltan:
 		raise SystemExit(f"Acciones sin grupo en GRUPOS: {', '.join(faltan)}")

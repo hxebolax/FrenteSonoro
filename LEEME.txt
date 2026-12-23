@@ -1,4 +1,4 @@
-FRENTE SONORO 1.4.11
+FRENTE SONORO 1.4.12
 
 Audiojuego bélico en 3D de armas combinadas, ambientado en la Segunda Guerra Mundial y en la guerra de Vietnam, y accesible para personas ciegas.
 Autor: Héctor J. Benítez Corredera.
@@ -19,6 +19,7 @@ No hace falta instalar nada. Todo lo tuyo (opciones, perfil, teclas, mapas y mis
 
 QUÉ HAY DE NUEVO EN LA 1.4
 
+- 1.4.12: la batalla del Atlántico, dos campañas, en un submarino alemán y al mando de un escolta; el Batallón Colombia en el mod de Corea; guardar la partida y seguir otro día; trucos; ponerse a cubierto con Alt+X; bucear; «¡Esperadme!»; puntería más honrada, con aviso de blanco tapado y Alt+T para sus datos; apoyo aéreo del comandante; el Me 262 y los M16 con lanzagranadas o silenciador; tutorial de sigilo; «Lo básico en una página»; qué dirección dar para jugar por Internet; todas las misiones repasadas, y sin pausas en las partidas grandes.
 - 1.4.11: Vietnam con los estadounidenses (dos campañas de los marines y de 1970-1972, once batallas, cuatro operaciones); más Polonia (cinco batallas, tres misiones, el ejército de 1940); misiones de soldado raso; submarinos con torpedos, sonar y cargas de profundidad; prisioneros de guerra; observador para el mortero; el equipo de los caídos se oye; reparación realista y el enemigo que busca a los mandos, como opciones; la moto R75 y las antiaéreas MG 42 y M45; las intercepciones despegan y el aterrizaje automático casi rehecho; la Browning ya no dice «eh»; arreglos en los tutoriales 3, 10 y 12; y, a partir de la próxima versión, actualizaciones que bajan solo lo que cambia.
 - 1.4.10: tus soldados suben de verdad a tu vehículo y no se bajan ni cogen el volante por su cuenta; orden nueva «Conduce tú» para que uno conduzca o pilote por ti; culatazo con Alt+F; las pistas enemigas se inutilizan bombardeándolas; el sensor avisa de los vehículos atravesados y Alt+Q dice por dónde conduces; y la actualización deja el juego completo y limpio vengas de la versión que vengas: comprueba todos sus archivos, descarga solo lo que falte, borra lo viejo y se reinicia.
 - 1.4.9: los menús de Campañas y Batallas históricas ya no se mueven solos ni cuelgan el juego en los ordenadores lentos; la guerra en China completa: «Ocho años» llega a 1945 con dos capítulos nuevos (Hengyang y los montes Xuefeng) y hay seis batallas históricas nuevas, de Wanjialing a Hunan occidental; la actualización automática trae todo lo nuevo y borra las grabaciones retiradas (el «eh» de la ametralladora), y si vienes de la 1.4.8, «Completar la actualización» en el menú principal; la caja de suministros se queda toda la partida y se marca con la baliza; el tutorial del destructor, arreglado; sin FG 42 ni Panzerfaust en Eben-Emael y Creta.

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>声临前线 1.4.10 按键表</title>
+<title>声临前线 1.4.12 按键表</title>
 <style>body{font-family:Segoe UI,Arial,sans-serif;font-size:1.1em;line-height:1.5;max-width:50em;margin:1em auto;padding:0 1em}kbd{font-family:inherit;font-weight:bold}</style>
 </head>
 <body>
-<h1>声临前线 1.4.10 按键表</h1>
+<h1>声临前线 1.4.12 按键表</h1>
 <p>本表取自游戏自身的动作登记（<kbd>juego/interfaz/teclado.py</kbd>）和手柄出厂映射（<kbd>juego/interfaz/mando.py</kbd>），由 <kbd>herramientas/generar_teclas.py</kbd> 生成。对局中的所有按键和按钮都可以在“选项 → 按键”和“选项 → 手柄”里修改；如果你改过，准确的列表是对局中按 <kbd>F1</kbd> 听到的那份，或在“手册与帮助 → 按键列表”里。菜单按键是固定的。</p>
 <p>按键名称沿用游戏里的说法：Shift 是上档键，Page Up 和 Page Down 是向上、向下翻页，退格是删除前一个字符的键。</p>
 <p>返回<a href="manual_zh.html">手册</a>。手柄部分在<a href="#mando">最后</a>。</p>
@@ -67,6 +67,7 @@
 <li><kbd>Tab</kbd>：瞄准辅助：视野中的下一个敌人。</li>
 <li><kbd>Shift</kbd> + <kbd>Tab</kbd>：瞄准辅助：上一个敌人。</li>
 <li><kbd>T</kbd>：瞄准辅助：转向选定的目标。</li>
+<li><kbd>Alt</kbd> + <kbd>T</kbd>：所选目标的信息：身份、方向、距离、高度，以及能否射中。</li>
 <li><kbd>Shift</kbd> + <kbd>T</kbd>：转向最后向你射击的人。</li>
 </ul>
 <h3>使用与车辆</h3>
@@ -176,7 +177,8 @@
 <h3>姿势、跳跃、楼梯与降落伞</h3>
 <ul>
 <li><kbd>J</kbd>：跳跃或站起；自由下落时打开降落伞。</li>
-<li><kbd>X</kbd>：蹲下或站起。</li>
+<li><kbd>X</kbd>：蹲下或站起；游泳时潜水或浮出水面。</li>
+<li><kbd>Alt</kbd> + <kbd>X</kbd>：前往最近的掩体并面向危险蹲下（移动则取消）。</li>
 <li><kbd>Z</kbd>：卧倒或站起。</li>
 <li><kbd>Home</kbd>：沿楼梯上一层。</li>
 <li><kbd>End</kbd>：沿楼梯下一层。</li>
@@ -219,7 +221,7 @@
 <ul>
 <li><kbd>Alt</kbd> + <kbd>Q</kbd>：你在哪里驾驶：地面、挡路的东西、横在路上的载具，以及哪个方向畅通。</li>
 </ul>
-<p>在潜艇中（1.4.11），艇长：<kbd>下箭头</kbd>下潜，<kbd>上箭头</kbd>上浮，<kbd>空格</kbd>向艇首发射鱼雷（须在潜望镜深度，12 米或更浅），<kbd>I</kbd> 说出深度和海底距离。在驱逐舰上，舰长像切换该座位的其他武器一样切换到深水炸弹。</p>
+<p>在潜艇中，艇长：<kbd>下箭头</kbd>下潜，<kbd>上箭头</kbd>上浮，<kbd>空格</kbd>向艇首发射鱼雷（须在潜望镜深度，12 米或更浅），<kbd>I</kbd> 说出深度和海底距离。在驱逐舰上，舰长像切换该座位的其他武器一样切换到深水炸弹。在大西洋战役的护航舰上，<kbd>1</kbd> 是火炮，<kbd>2</kbd> 是深水炸弹，<kbd>3</kbd>（如果装备）是“刺猬”。</p>
 <h2 id="avion">驾驶飞机</h2>
 <p>驾驶飞机时，“任何时候”的按键和切换座位的按键都有效。飞行操纵沿用同一批按键，但含义不同：<kbd>W</kbd>和<kbd>S</kbd>缓慢加大和减小油门（在地面上，油门归零时<kbd>S</kbd>刹车）；上下箭头抬起和压低机头；左右箭头滚转（倾斜机翼，飞机因此转向）；<kbd>A</kbd>和<kbd>D</kbd>踩方向舵。“反转飞机俯仰”选项会改变上下箭头的方向。开启飞行辅助后，每按一次左右箭头，目标航向改变 15 度；每按一次上下箭头，目标高度改变 25 米；如果信标指向跑道，辅助会自动完成进近、着陆和刹停。</p>
 <h3>飞行辅助</h3>
@@ -266,7 +268,7 @@
 <h3 id="mando-pie">步行时的按钮</h3>
 <ul>
 <li>A（PlayStation 为叉，Nintendo 为 B）：跳跃或站起；自由下落时打开降落伞。</li>
-<li>B（PlayStation 为圆，Nintendo 为 A）：蹲下或站起。</li>
+<li>B（PlayStation 为圆，Nintendo 为 A）：蹲下或站起；游泳时潜水或浮出水面。</li>
 <li>X（PlayStation 为方，Nintendo 为 Y）：装弹。</li>
 <li>Y（PlayStation 为三角，Nintendo 为 X）：使用：上下车辆，拾取阵亡者的装备。</li>
 <li>LB（PlayStation 为 L1，Nintendo 为 L）：投出手榴弹，不切换武器。</li>
@@ -326,6 +328,8 @@
 <li>视图 + 十字键下：到目的地的直线方向和距离。</li>
 <li>视图 + 十字键左：当前任务或模式的目标。</li>
 <li>视图 + 十字键右：附近的车辆以及是否有空位。</li>
+<li>视图 + 左扳机（PlayStation 为 L2，Nintendo 为 ZL）：所选目标的信息：身份、方向、距离、高度，以及能否射中。</li>
+<li>视图 + 右扳机（PlayStation 为 R2，Nintendo 为 ZR）：前往最近的掩体并面向危险蹲下（移动则取消）。</li>
 <li>视图 + 菜单键（PlayStation 为 Options 键，Nintendo 为加号键）：当前时刻的按键帮助。</li>
 </ul>
 <p>阵亡时，A 或 Y 打开出生菜单，菜单键打开暂停。在“选项 → 手柄”中，“测试手柄”会读出你按下的每个按钮的名称以及它在步行时的作用。</p>

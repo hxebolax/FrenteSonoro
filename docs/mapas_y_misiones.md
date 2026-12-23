@@ -169,6 +169,28 @@ Tipos:
 - `puesto_tirador`: busca el edificio alto más cercano al punto del objetivo (preferiblemente una iglesia: su campanario tiene cuatro plantas) y se cumple al estar en su planta más alta. La baliza lleva a la puerta del edificio; si no hay edificio, basta con llegar a 15 metros del punto. Si falta `nombre_objetivo`, se pone «el campanario de...» o el nombre del edificio.
 - `contener`: desde el puesto de tirador, abatir `cantidad` enemigos (8). Cada `cada` segundos (30, la primera a los 8) se manda una oleada de `oleada` bots (5) hacia el puesto. Si el jugador está fuera del puesto más de `abandono` segundos (45), fracasa. Con `segundos`, también se cumple pasado ese tiempo si ha abatido al menos la mitad.
 - `contrafrancotirador`: se colocan `cantidad` francotiradores enemigos (3) escondidos en plantas altas cerca del punto; se cumple al neutralizarlos a todos.
+- `escoltar` (solo con `travesia`): aguantar `segundos` (180) sin que hundan más de `perdidas` barcos del convoy (2).
+- `emerger` (solo si quien juega manda un submarino): salir a la superficie y parar las máquinas.
+
+En `destruir`, los bots no rematan el objetivo si quien juega no ha participado: lo dejan casi destruido y le avisan. En las misiones, `eliminar`, `capturar` y `destruir_vehiculos` también piden una parte propia.
+
+### Batallas en el mar (1.4.12)
+
+Con `travesia` en la ficha de la misión, la batalla es en alta mar: quien juega manda un barco, no hay infantería y los demás navegan solos. Son objetivos propios de estas misiones `escoltar`, `emerger`, `llegar` con `convoy: true` (acercarse al convoy) y `destruir_vehiculos` con `barcos` (`"mercantes"` o `"submarinos"`). Conviene poner `documentos: false` en la `ficha_mapa`, porque no hay tierra donde esconderlos.
+
+```json
+"travesia": {
+ "barco": {"tipo": "corbeta_flower", "nombre": "Bluebell", "pos": [1250, 1050], "rumbo": 0},
+ "convoy": {"equipo": "A", "pos": [1250, 800], "rumbo": 0, "columnas": 3, "nudos": 7, "ruta": [[1300, 1900], [900, 1950]],
+  "barcos": [{"tipo": "carguero_vapor", "nombre": "Spero"}, {"tipo": "petrolero", "nombre": "Beduin"}]},
+ "escoltas": [{"tipo": "destructor_vw", "nombre": "Walker", "equipo": "A"}],
+ "submarinos": {"tipo": "u_boot_vii", "equipo": "B", "cuantos": 3, "a_la_vez": 2, "primero": 20, "cada": 45}
+}
+```
+
+- `sueltos`: mercantes sin convoy, cada uno con su `ruta`; con `papel: "embiste"` intenta arrollar al submarino.
+- `radar: true`: el barco de quien juega ve los submarinos en superficie. `asdic` (0 a 1): lo bueno que es el sonar enemigo. `artillero: true`: un artillero propio dispara también el cañón.
+- `submarinos`: `cuantos` en total, `a_la_vez` como mucho, el `primero` a esos segundos y uno nuevo `cada` tantos.
 
 La misión se gana al cumplir el último objetivo, y se pierde si fracasa un objetivo, si se acaba el `tiempo_limite` de la misión o si el equipo del jugador se queda sin tickets.
 

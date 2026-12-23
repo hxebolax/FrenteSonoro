@@ -6023,3 +6023,238 @@ Para cada archivo se indica: la clave del sonido en el juego, el título origina
 - Cambios: recortado desde el principio, 3,17 segundos; pasado a mono; a 44,1 kHz; fundido de salida; volumen ajustado (+0,50 dB), pico a -1,50 dBFS.
 - Nota: Una explosión bajo el agua, sorda y con eco: la carga de profundidad que estalla.
 
+## bucear.ogg
+
+- Clave: bucear (Brazada bajo el agua: estás buceando. El agua se mueve, sorda, sin chapoteo.)
+- Original: Dưới Mặt Biển
+- Autor: SieuAmThanh
+- Página: https://freesound.org/people/SieuAmThanh/sounds/484184/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 0,95, 0,98 segundos de duración; pasado a mono; silencio inicial quitado y fundido de salida; volumen ajustado (+3,16 dB, pico a -4,82 dBFS).
+- Nota: Movimientos bajo el agua, grabados con el micrófono sumergido: una brazada de quien bucea.
+
+## bucear__2.ogg
+
+- Clave: bucear (Brazada bajo el agua: estás buceando. El agua se mueve, sorda, sin chapoteo.)
+- Original: Dưới Mặt Biển
+- Autor: SieuAmThanh
+- Página: https://freesound.org/people/SieuAmThanh/sounds/484184/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 2,95, 0,92 segundos de duración; pasado a mono; silencio inicial quitado y fundido de salida; volumen ajustado (+10,28 dB, pico a -6,03 dBFS).
+- Nota: Movimientos bajo el agua, grabados con el micrófono sumergido: una brazada de quien bucea.
+
+## bucear_entrar.ogg
+
+- Clave: bucear_entrar (Metes la cabeza bajo el agua: el chapuzón corto y las burbujas que se cierran encima.)
+- Original: Water Splash
+- Autor: felix.blume
+- Página: https://freesound.org/people/felix.blume/sounds/434978/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 1,33, 1,60 segundos de duración; pasado a mono; silencio inicial quitado y fundido de salida; volumen ajustado (+2,78 dB, pico a -1,50 dBFS).
+- Nota: Una zambullida en una piscina, muy de cerca.
+
+## bucear_salir.ogg
+
+- Clave: bucear_salir (Sales a la superficie: el agua que escurre al sacar la cabeza.)
+- Original: something coming out of the water, underwater
+- Autor: stuniverso
+- Página: https://freesound.org/people/stuniverso/sounds/761566/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 1,85, 1,60 segundos de duración; pasado a mono; silencio inicial quitado y fundido de salida; volumen ajustado (+7,59 dB, pico a -1,50 dBFS).
+- Nota: Alguien que sale del agua, grabado al llegar a la superficie.
+
+## bucear_sin_aire.ogg
+
+- Clave: bucear_sin_aire (Se te acaba el aire bajo el agua: se te escapan las burbujas y el corazón late deprisa. Sal a respirar.)
+- Original: Bubbles 001.wav
+- Autor: ristooooo1
+- Página: https://freesound.org/people/ristooooo1/sounds/539823/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 0,20, 1,54 segundos de duración; silencio inicial quitado y fundido de salida; volumen ajustado (+12,03 dB, pico a -1,50 dBFS).
+- Nota: Burbujas de agua; encima va un latido rápido (ver Composición).
+- Composición: encima de las burbujas suena tres veces el latido de este mismo pack (ver latido.ogg).
+
+## bucear_jadeo.ogg
+
+- Clave: bucear_jadeo (Sales sin aire: la bocanada y los jadeos al llegar a la superficie.)
+- Original: Gasp Inhale
+- Autor: u3190
+- Página: https://freesound.org/people/u3190/sounds/169931/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 0,05, 2,30 segundos de duración; pasado a mono; silencio inicial quitado y fundido de salida; volumen ajustado (+1,86 dB, pico a -4,29 dBFS).
+- Nota: Un hombre que toma aire al llegar a la superficie del agua.
+
+## disparo_m16_silenciado.ogg
+
+- Clave: disparo_m16_silenciado (Disparo del M16 con silenciador: un chasquido seco y el golpe del cierre, sin el estampido.)
+- Original: Silenced SMG Three-Shot Burst
+- Autor: qubodup
+- Página: https://freesound.org/people/qubodup/sounds/740120/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 0,00, 0,11 segundos de duración; silencio inicial quitado y fundido de salida; volumen ajustado (-2,52 dB, pico a -2,39 dBFS).
+- Nota: No hay grabaciones CC0 de un M16 con silenciador. La primera toma es el primer tiro de una ráfaga recreada de fusil silenciado; las otras dos, un fusil de precisión con silenciador grabado de verdad (vídeo del Gobierno de Estados Unidos).
+
+## disparo_m16_silenciado__2.ogg
+
+- Clave: disparo_m16_silenciado (Disparo del M16 con silenciador: un chasquido seco y el golpe del cierre, sin el estampido.)
+- Original: Silenced Sniper Rifle.flac
+- Autor: qubodup
+- Página: https://freesound.org/people/qubodup/sounds/182815/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 1,00, 0,59 segundos de duración; pasado a mono; silencio inicial quitado y fundido de salida; volumen ajustado (-2,98 dB, pico a -1,50 dBFS).
+- Nota: No hay grabaciones CC0 de un M16 con silenciador. La primera toma es el primer tiro de una ráfaga recreada de fusil silenciado; las otras dos, un fusil de precisión con silenciador grabado de verdad (vídeo del Gobierno de Estados Unidos).
+
+## disparo_m16_silenciado__3.ogg
+
+- Clave: disparo_m16_silenciado (Disparo del M16 con silenciador: un chasquido seco y el golpe del cierre, sin el estampido.)
+- Original: Silenced Sniper Rifle.flac
+- Autor: qubodup
+- Página: https://freesound.org/people/qubodup/sounds/182815/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 3,00, 0,59 segundos de duración; pasado a mono; silencio inicial quitado y fundido de salida; volumen ajustado (-0,95 dB, pico a -1,50 dBFS).
+- Nota: No hay grabaciones CC0 de un M16 con silenciador. La primera toma es el primer tiro de una ráfaga recreada de fusil silenciado; las otras dos, un fusil de precisión con silenciador grabado de verdad (vídeo del Gobierno de Estados Unidos).
+
+## disparo_mk108.ogg
+
+- Clave: disparo_mk108 (El cañón de 30 milímetros del Me 262: golpes graves y lentos, como un martillo neumático.)
+- Original: Autocannon Three Shot Burst
+- Autor: qubodup
+- Página: https://freesound.org/people/qubodup/sounds/854186/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 0,26, 0,27 segundos de duración; silencio inicial quitado y fundido de salida; volumen ajustado (+3,51 dB, pico a -1,50 dBFS).
+- Nota: No hay grabaciones CC0 del MK 108. Son cañones automáticos modernos de un calibre parecido, grabados de verdad (vídeos del Gobierno de Estados Unidos).
+
+## disparo_mk108__2.ogg
+
+- Clave: disparo_mk108 (El cañón de 30 milímetros del Me 262: golpes graves y lentos, como un martillo neumático.)
+- Original: Autocannon Three Shot Burst
+- Autor: qubodup
+- Página: https://freesound.org/people/qubodup/sounds/854186/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 0,54, 0,50 segundos de duración; silencio inicial quitado y fundido de salida; volumen ajustado (+3,87 dB, pico a -1,50 dBFS).
+- Nota: No hay grabaciones CC0 del MK 108. Son cañones automáticos modernos de un calibre parecido, grabados de verdad (vídeos del Gobierno de Estados Unidos).
+
+## disparo_mk108__3.ogg
+
+- Clave: disparo_mk108 (El cañón de 30 milímetros del Me 262: golpes graves y lentos, como un martillo neumático.)
+- Original: Mk 46 30mm gun - automatic fire
+- Autor: qubodup
+- Página: https://freesound.org/people/qubodup/sounds/162259/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 0,16, 0,30 segundos de duración; pasado a mono; silencio inicial quitado y fundido de salida; volumen ajustado (-8,08 dB, pico a -6,73 dBFS).
+- Nota: No hay grabaciones CC0 del MK 108. Son cañones automáticos modernos de un calibre parecido, grabados de verdad (vídeos del Gobierno de Estados Unidos).
+
+## canonero_rafaga.ogg
+
+- Clave: canonero_rafaga (El avión cañonero dispara sus ametralladoras de tambor: un rugido continuo que cae del cielo.)
+- Original: M61A2 Minigun
+- Autor: Seidhepriest
+- Página: https://freesound.org/people/Seidhepriest/sounds/611449/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 0,40, 2,60 segundos de duración; silencio inicial quitado y fundido de salida; volumen ajustado (-6,63 dB, pico a -7,20 dBFS).
+- Nota: Un cañón rotativo M61 disparando una ráfaga: el mismo mecanismo de tambor que las ametralladoras del avión cañonero.
+
+## canonero_40.ogg
+
+- Clave: canonero_40 (El avión cañonero dispara el Bofors de 40 milímetros: cuatro golpes secos seguidos, muy arriba.)
+- Original: Mk 46 30mm gun - automatic fire
+- Autor: qubodup
+- Página: https://freesound.org/people/qubodup/sounds/162259/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 23,52, 1,00 segundos de duración; pasado a mono; silencio inicial quitado y fundido de salida; volumen ajustado (+4,06 dB, pico a -1,50 dBFS).
+- Nota: Un cañón automático Mk 46 de 30 milímetros, tiro a tiro; se repite cuatro veces, como un cargador del Bofors (ver Composición).
+- Composición: el mismo tiro cuatro veces, uno cada medio segundo.
+
+## canonero_105.ogg
+
+- Clave: canonero_105 (El avión cañonero dispara el obús de 105 milímetros: un solo trueno grave desde el cielo.)
+- Original: Howitzer Artillery Gun Shot Sound Effect 01
+- Autor: qubodup
+- Página: https://freesound.org/people/qubodup/sounds/161343/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 0,06, 0,74 segundos de duración; pasado a mono; silencio inicial quitado y fundido de salida; volumen ajustado (+6,15 dB, pico a -4,73 dBFS).
+- Nota: Un obús de artillería al disparar (vídeo del Ejército de Estados Unidos).
+
+## motor_vapor.ogg
+
+- Clave: motor_vapor (La máquina de vapor de un carguero o de un escolta: el golpe lento de los pistones y el soplido del vapor.)
+- Original: Running ship steam engine
+- Autor: derplayer
+- Página: https://freesound.org/people/derplayer/sounds/587171/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 0,50, 5,80 segundos de duración; convertido en bucle sin cortes con un fundido cruzado de 1,00 segundos; volumen ajustado (+5,43 dB, pico a -2,97 dBFS).
+- Nota: La máquina de vapor compuesta del barco de ruedas Meissen, de 1885, funcionando en su sala de máquinas.
+
+## erizo_caen.ogg
+
+- Clave: erizo_caen (Las bombas del erizo caen al agua en círculo: una lluvia de chapuzones. Si una toca al submarino, estalla.)
+- Original: water_splash_10shots.wav
+- Autor: vibe_crc
+- Página: https://freesound.org/people/vibe_crc/sounds/50623/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 1,70, 0,54 segundos de duración; silencio inicial quitado y fundido de salida; volumen ajustado (+3,64 dB, pico a -1,50 dBFS).
+- Nota: Piedras que caen al agua, una detrás de otra (ver Composición).
+- Composición: veinticuatro chapuzones de cinco piedras de la misma grabación, más lentos y graves, repartidos en 1,8 segundos.
+
+## casco_cruje.ogg
+
+- Clave: casco_cruje (El casco del submarino cruje por la presión: vas demasiado hondo.)
+- Original: Metallic Groan
+- Autor: hinchinbrook
+- Página: https://freesound.org/people/hinchinbrook/sounds/496836/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 1,00, 3,00 segundos de duración; pasado a mono; silencio inicial quitado y fundido de salida; volumen ajustado (+6,02 dB, pico a -8,69 dBFS).
+- Nota: La puerta de metal de un búnker, muy pesada, que gime al moverse: el mismo quejido del acero de un casco bajo presión.
+
+## casco_cruje__2.ogg
+
+- Clave: casco_cruje (El casco del submarino cruje por la presión: vas demasiado hondo.)
+- Original: Metallic Groan
+- Autor: hinchinbrook
+- Página: https://freesound.org/people/hinchinbrook/sounds/496836/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 4,40, 3,20 segundos de duración; pasado a mono; silencio inicial quitado y fundido de salida; volumen ajustado (-2,98 dB, pico a -9,06 dBFS).
+- Nota: La puerta de metal de un búnker, muy pesada, que gime al moverse: el mismo quejido del acero de un casco bajo presión.
+
+## embestida.ogg
+
+- Clave: embestida (Dos barcos chocan: el golpe del acero, el casco que se rasga y el agua que salta.)
+- Original: Metal Hit 2 
+- Autor: dslrguide
+- Página: https://freesound.org/people/dslrguide/sounds/321482/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 0,12, 1,37 segundos de duración; pasado a mono; silencio inicial quitado y fundido de salida; volumen ajustado (+7,63 dB, pico a -1,50 dBFS).
+- Nota: Un golpe grande en una plancha de metal; se suman el quejido del acero y el agua (ver Composición).
+- Composición: el golpe suena más lento y grave; detrás van el quejido de una puerta de acero, «Metallic Groan», de hinchinbrook, https://freesound.org/people/hinchinbrook/sounds/496836/, licencia Creative Commons 0 (desde el segundo 4,40), y el agua que salta, «Water Splash», de felix.blume, https://freesound.org/people/felix.blume/sounds/434978/, licencia Creative Commons 0 (desde el segundo 1,33).
+
+## barco_hunde.ogg
+
+- Clave: barco_hunde (Un barco se hunde: las planchas que gimen, el agua que entra y el aire que sale a borbotones.)
+- Original: Bending Metal
+- Autor: NachtmahrTV
+- Página: https://freesound.org/people/NachtmahrTV/sounds/556714/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 0,20, 5,27 segundos de duración; pasado a mono; silencio inicial quitado y fundido de salida; volumen ajustado (+19,05 dB, pico a -1,50 dBFS).
+- Nota: Metal que se dobla despacio; se suman el quejido del acero, el agua y las burbujas (ver Composición).
+- Composición: el metal suena más lento y grave; se suman el quejido de una puerta de acero, «Metallic Groan», de hinchinbrook, https://freesound.org/people/hinchinbrook/sounds/496836/, licencia Creative Commons 0, el agua, «Water Splash», de felix.blume, https://freesound.org/people/felix.blume/sounds/434978/, licencia Creative Commons 0, y, al final, burbujas, «Bubbles 001.wav», de ristooooo1, https://freesound.org/people/ristooooo1/sounds/539823/, licencia Creative Commons 0.
+
+## bengala_luz.ogg
+
+- Clave: bengala_luz (Un escolta dispara un proyectil iluminante: el cañonazo, y la bengala que chisporrotea en lo alto. Te han visto.)
+- Original: S31-28 Flares gun fires; shells fall to floor.wav
+- Autor: craigsmith
+- Página: https://freesound.org/people/craigsmith/sounds/675636/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado desde el segundo 3,42, 2,55 segundos de duración; silencio inicial quitado y fundido de salida; volumen ajustado (+2,32 dB, pico a -2,13 dBFS).
+- Nota: Una pistola de bengalas al disparar, con la bengala que sube y arde.
+
+## erizo_salva.ogg
+
+- Clave: erizo_salva (El erizo lanza su salva: veinticuatro golpes seguidos de mortero en la proa, en algo más de dos segundos.)
+- Original: 120mm Mortar Shell Shot 2
+- Autor: qubodup
+- Página: https://freesound.org/people/qubodup/sounds/854478/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: se usa entero (1,80 segundos); silencio inicial quitado y fundido de salida; volumen ajustado (-1,72 dB, pico a -3,34 dBFS).
+- Nota: Un mortero real; el disparo se repite veinticuatro veces seguidas, como la salva del erizo (ver Composición).
+- Composición: el mismo disparo de mortero, algo más agudo, veinticuatro veces seguidas en 2,3 segundos con volumen y tono un poco distintos cada vez.

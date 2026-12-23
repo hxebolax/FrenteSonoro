@@ -41,7 +41,7 @@ def _errores_del_registro():
 
 def jugar(mision_id: str | None = None, mapa_id: str | None = None, modo: str = "conquista", tickets: int = 100, bots: int = 10,
 		  limite: float = 1500.0, dificultad: str = "normal", equipo: str = "A", plantilla: str | None = None, campana: str | None = None,
-		  semilla: int = 7, semilla_sim: int = 11) -> dict:
+		  semilla: int = 7, semilla_sim: int = 11, quieto: bool = False) -> dict:
 	logging.basicConfig(level=logging.WARNING)
 	errores = _errores_del_registro()
 	from juego.ia.bots import Cerebro, Comandante
@@ -84,8 +84,8 @@ def jugar(mision_id: str | None = None, mapa_id: str | None = None, modo: str = 
 	sim.poner_modo(m)
 	if mision:
 		m.jugador_id = jugador.id
-	c = Cerebro(jugador, ia.rng)
-	ia.cerebros[jugador.id] = c
+	if not quieto:
+		ia.cerebros[jugador.id] = Cerebro(jugador, ia.rng)
 	cuenta = collections.Counter()
 	choques = collections.Counter()      # «tipo de vehículo/contra qué» de cada vehiculo_choque
 	roces = collections.Counter()
@@ -95,8 +95,10 @@ def jugar(mision_id: str | None = None, mapa_id: str | None = None, modo: str = 
 	pasos = 0
 	tiempos = []
 	while sim.t < limite and not sim.terminada:
+		if quieto and pasos % 30 == 0 and not jugador.vivo:
+			sim.aparecer(jugador)                    # --quieto: aparece y no hace nada más
 		# El «jugador» persigue el objetivo actual de la misión.
-		if mision and pasos % 30 == 0:
+		if mision and not quieto and pasos % 30 == 0:
 			o = m.objetivo_actual()
 			if o is not None:
 				if o["tipo"] in ("capturar", "defender") and sim.banderas:
@@ -163,6 +165,8 @@ def jugar(mision_id: str | None = None, mapa_id: str | None = None, modo: str = 
 		"objetivos": f"{getattr(m, 'actual', 0)}/{len(getattr(m, 'objetivos', []))}" if mision else "", "objetivos_t": objetivos_hechos,
 		"fallo": getattr(m, "_fallo", ""), "tickets": dict(sim.tickets), "banderas": [b["dueño"] for b in sim.banderas],
 		"jugador": {"bajas": jugador.bajas, "muertes": jugador.muertes, "capturas": jugador.capturas, "puntos": jugador.puntos},
+		"bajas_equipo": sum(s.bajas for s in sim.soldados.values() if s.equipo == equipo and s is not jugador),
+		"bajas_enemigo": sum(s.bajas for s in sim.soldados.values() if s.equipo == otro),
 		"muertes": cuenta["muerte"], "capturas": sum(1 for _ in range(cuenta["bandera"])), "disparos": cuenta["disparo"], "explosiones": cuenta["explosion"],
 		"despegues": cuenta["despegue"], "aterrizajes": cuenta["aterrizaje"], "varados": cuenta["varado"], "vehiculos_destruidos": cuenta["vehiculo_destruido"],
 		"curas": cuenta["curar"], "reparaciones": cuenta["reparar"], "marcados": cuenta["marcado"], "paracaidas": cuenta["paracaidas"],
@@ -206,6 +210,7 @@ def main() -> int:
 	p.add_argument("--limite", type=float, default=1500)
 	p.add_argument("--todo", action="store_true")
 	p.add_argument("--procesos", type=int, default=6)
+	p.add_argument("--quieto", action="store_true", help="el jugador aparece y no hace nada: para ver qué misiones se ganan solas (1.4.12)")
 	p.add_argument("--plantilla", help="genera una misión de esta plantilla en --mapa")
 	p.add_argument("--campana", help="id_campaña:índice (desde 0)")
 	p.add_argument("--semilla", type=int, default=11, help="semilla de la simulación (para repetir la misma partida)")
@@ -236,7 +241,7 @@ def main() -> int:
 		(RAIZ / "data" / "logs" / "jugar_automatico.json").write_text(json.dumps(resultados, ensure_ascii=False, indent=1), encoding="utf-8")
 		malas = [r for r in resultados if r.get("excepcion") or r.get("n_errores") or not r.get("terminada")]
 		return 1 if malas else 0
-	print(json.dumps(jugar(a.mision, a.mapa, a.modo, a.tickets, a.bots, a.limite, plantilla=a.plantilla, campana=a.campana, semilla_sim=a.semilla), ensure_ascii=False))
+	print(json.dumps(jugar(a.mision, a.mapa, a.modo, a.tickets, a.bots, a.limite, plantilla=a.plantilla, campana=a.campana, semilla_sim=a.semilla, quieto=a.quieto), ensure_ascii=False))
 	return 0
 
 

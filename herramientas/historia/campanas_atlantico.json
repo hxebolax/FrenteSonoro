@@ -2,12 +2,54 @@
  "campanas": [
   {
    "id": "ww2_atlantico_alemania",
-   "orden": 27,
+   "orden": 21,
    "guerra": "segunda_guerra",
    "nacion": "alemania",
    "nombre": {
     "es": "Los que no volvieron",
     "en": "The Ones Who Never Came Back"
+   },
+   "etiqueta": {
+    "es": "Alemania, batalla del Atlántico (1940-1942)",
+    "en": "Germany, Battle of the Atlantic (1940-1942)"
+   },
+   "descripcion": {
+    "es": "Octubre de 1940 a enero de 1942. Dos amigos en los submarinos alemanes, uno en los hidrófonos y otro en el timón: el convoy SC 7, la última noche del U-99 y las luces de la costa de Estados Unidos. Tres misiones en el mar, de noche y de oído. Y también la historia de los marineros que iban en los barcos hundidos.",
+    "en": "October 1940 to January 1942. Two friends in German submarines, one on the hydrophones and one at the helm: convoy SC 7, the last night of U-99 and the lights of the American coast. Three missions at sea, by night and by ear. And also the story of the sailors aboard the ships that were sunk."
+   },
+   "personajes": [
+    {
+     "id": "behrens",
+     "nombre": "Jakob Behrens",
+     "descripcion": {
+      "es": "Protagonista. Operador de hidrófonos del U-99, afinador de pianos en Lübeck antes de la guerra. Trabaja en un hueco del tamaño de un armario: lo oye todo y no ve nada.",
+      "en": "Protagonist. Hydrophone operator of U-99, a piano tuner in Lübeck before the war. He works in a space the size of a cupboard: he hears everything and sees nothing."
+     }
+    },
+    {
+     "id": "voss",
+     "nombre": "Emil Voss",
+     "descripcion": {
+      "es": "Timonel, hijo de un pescador de Cuxhaven y amigo de Jakob. Empieza en el U-99 y en el invierno de 1941 lo trasladan al U-123.",
+      "en": "Helmsman, a fisherman's son from Cuxhaven and Jakob's friend. He starts out in U-99 and is transferred to U-123 in the winter of 1941."
+     }
+    },
+    {
+     "id": "pritchard",
+     "nombre": "Owen Pritchard",
+     "descripcion": {
+      "es": "Fogonero de Cardiff, en un petrolero del convoy HX 112. Marino mercante, no militar: atiende las calderas para llevar la carga a casa.",
+      "en": "A stoker from Cardiff, in a tanker of convoy HX 112. A merchant seaman, not a serviceman: he works the boilers to bring the cargo home."
+     }
+    }
+   ],
+   "prologo": {
+    "es": "Lorient, en la Bretaña ocupada. Octubre de mil novecientos cuarenta. En el muelle suenan los martillos, una grúa, las gaviotas. Y debajo de todo eso, si uno pega el oído al casco, se oye el agua.\nJakob Behrens siempre pega el oído. Antes de la guerra afinaba pianos en Lübeck. Ahora es operador de hidrófonos en un submarino, el U-99. Se sienta en un hueco del tamaño de un armario, se pone los auriculares y dice qué hay fuera. Un mercante suena a pasos pesados. Un destructor, a lluvia sobre un tejado de chapa. Jakob lo oye todo y no ve nada.\nSu amigo Emil Voss lleva el timón. Es hijo de un pescador de Cuxhaven y dice que el mar no es enemigo de nadie, que eso lo ponen los hombres.\nFrancia ha caído, y desde esta costa los submarinos alcanzan en pocos días las rutas que alimentan a Gran Bretaña. Por ellas llegan el grano, la madera, el acero y el petróleo. Los llevan barcos viejos con tripulaciones civiles: fogoneros, cocineros, grumetes.\nEn los periódicos, lo que hacen los submarinos se cuenta en toneladas. Pero dentro de un submarino nadie oye toneladas. Jakob oye una explosión, un casco que cruje y, después, el silencio que deja una hélice cuando se para.\nLa noche antes de zarpar, Emil le pregunta en qué piensa cuando oye hundirse un barco.\n«En que alguien estaba de guardia», contesta Jakob. «Como yo.»\nA la mañana siguiente, el comandante Kretschmer da la orden y el U-99 suelta amarras. Los diésel arrancan. El muelle se aleja, los martillos se apagan. Solo queda el agua.",
+    "en": "Lorient, in occupied Brittany. October, nineteen forty. On the quay there are hammers, a crane, gulls. And beneath it all, if you press your ear to the hull, you can hear the water.\nJakob Behrens always presses his ear. Before the war he tuned pianos in Lübeck. Now he is the hydrophone operator of a submarine, U-99. He sits in a space the size of a cupboard, puts on his headphones and says what is out there. A merchant ship sounds like heavy footsteps. A destroyer, like rain on a tin roof. Jakob hears everything and sees nothing.\nHis friend Emil Voss is at the helm. He is a fisherman's son from Cuxhaven, and he says the sea is nobody's enemy; it is men who bring that along.\nFrance has fallen, and from this coast the submarines can reach within days the routes that feed Britain. Grain, timber, steel and oil come along them. They are carried by old ships with civilian crews: stokers, cooks, ship's boys.\nIn the newspapers, what the submarines do is counted in tons. But inside a submarine nobody hears tons. Jakob hears an explosion, a hull groaning and then the silence a propeller leaves when it stops.\nThe night before they sail, Emil asks him what he thinks about when he hears a ship go down.\n“That someone was on watch,” Jakob answers. “Like me.”\nNext morning Commander Kretschmer gives the order and U-99 casts off. The diesels start. The quay drifts away, the hammers fade. Only the water is left."
+   },
+   "epilogo": {
+    "es": "Jakob Behrens pasó el resto de la guerra en campos de prisioneros. Volvió a Lübeck y volvió a afinar pianos. A veces, en mitad de una nota, se quedaba quieto, escuchando algo que no estaba en el piano.\nEmil Voss siguió embarcado, en otro submarino. En mayo de mil novecientos cuarenta y tres, cuando Alemania perdió más de cuarenta en un solo mes, el suyo dejó de contestar por radio. Nadie supo decirle a Jakob dónde.\nEn mil novecientos cincuenta y cinco, Donald Macintyre devolvió a Otto Kretschmer los prismáticos que le había quitado la noche del Walker. Aquel mismo año, Jakob viajó a Londres.\nEn Tower Hill hay un monumento con los nombres de los marinos mercantes que no tienen más tumba que el mar. Allí lo esperaba un fogonero jubilado de Cardiff, Owen Pritchard. Se escribían desde que acabó la guerra. Al principio, poco. Luego, mucho.\nOwen le señaló dos nombres. Kenneth Lewis y Raymond Lewis, del Fiscus. Catorce y quince años. «Se cree que falsificaron una carta de su padre para poder embarcar», le dijo.\nJakob los leyó despacio, en voz baja. No dijo que él había estado allí aquella noche, al otro lado de los auriculares. Owen ya lo sabía.\nCerca de Kiel, en Möltenort, otro monumento recuerda a unos treinta mil submarinistas alemanes muertos en la guerra. La Comisión de Tumbas de Guerra de la Commonwealth cuenta casi treinta y dos mil marinos mercantes.\nPor encima de todos ellos, el mar suena igual.",
+    "en": "Jakob Behrens spent the rest of the war in prison camps. He went back to Lübeck and back to tuning pianos. Sometimes, in the middle of a note, he would stop, listening to something that was not in the piano.\nEmil Voss stayed at sea, in another submarine. In May nineteen forty-three, when Germany lost more than forty in a single month, his stopped answering the radio. Nobody could tell Jakob where.\nIn nineteen fifty-five Donald Macintyre gave Otto Kretschmer back the binoculars he had taken from him on the night of the Walker. That same year, Jakob travelled to London.\nOn Tower Hill there is a memorial with the names of the merchant seamen who have no grave but the sea. A retired stoker from Cardiff was waiting for him there: Owen Pritchard. They had been writing to each other since the war ended. At first, a little. Later, a great deal.\nOwen pointed out two names. Kenneth Lewis and Raymond Lewis, of the Fiscus. Fourteen and fifteen years old. “They're thought to have forged a letter from their father so they could sail,” he said.\nJakob read them slowly, under his breath. He did not say that he had been there that night, on the other side of the headphones. Owen already knew.\nNear Kiel, at Möltenort, another memorial remembers some thirty thousand German submariners killed in the war. The Commonwealth War Graves Commission counts almost thirty-two thousand merchant seamen.\nAbove them all, the sea sounds the same."
    },
    "misiones": [
     {
@@ -68,7 +110,8 @@
         "ambiente": "mar",
         "descripcion": "El rumbo de vuelta a la base, en la Bretaña ocupada."
        }
-      ]
+      ],
+      "documentos": false
      },
      "plantilla": "intercepcion",
      "equipo": "A",
@@ -196,6 +239,18 @@
      "capitulo": {
       "es": "Capítulo 1",
       "en": "Chapter 1"
+     },
+     "briefing": {
+      "es": "Al este de Rockall, noche del 18 al 19 de octubre de 1940. Llevas el submarino U-99. Acércate al convoy SC 7, hunde tres mercantes y aguanta dos minutos a los escoltas. W y S mandan las máquinas; A y D, el timón. Flecha abajo se sumerge y flecha arriba sube. Espacio lanza el torpedo hacia proa, solo a 12 metros de profundidad o menos y hasta unos 450 metros de distancia: se apunta con el barco entero, un poco por delante del mercante. En superficie corres más y el sonar no te encuentra, pero de noche los escoltas te ven a unos 170 metros, y desde más lejos si disparan proyectiles iluminantes. Si te descubren, baja y navega despacio. Con la I sabes tu profundidad y tu rumbo.",
+      "en": "East of Rockall, the night of 18 to 19 October 1940. You command the submarine U-99. Close with convoy SC 7, sink three merchant ships and hold out for two minutes against the escorts. W and S work the engines; A and D, the rudder. Down arrow dives and up arrow rises. Space fires the torpedo ahead, only at a depth of 12 metres or less and out to some 450 metres: you aim with the whole boat, a little ahead of the merchant ship. On the surface you are faster and sonar cannot find you, but at night the escorts can see you at about 170 metres, and from further off if they fire star shells. If they spot you, go down and move slowly. Press I for your depth and course."
+     },
+     "narracion_inicio": {
+      "es": "Noche del dieciocho al diecinueve de octubre de mil novecientos cuarenta, al este de Rockall. Hay luna, viento del sureste y un mar rizado que golpea la torre del U-99. El submarino navega en superficie, con los diésel a media marcha.\nAbajo, en su hueco, Jakob Behrens se aprieta los auriculares. «Hélices. Muchas. Lentas.»\nEs el convoy SC 7. Salió de Nueva Escocia con unos treinta y cinco mercantes viejos, cargados de madera, acero, grano y mineral. Esta noche los acompañan dos balandras y una corbeta.\nAl timón, Emil Voss recibe el rumbo y no lo entiende. «¿Hacia dentro?», pregunta.\nHacia dentro. El comandante quiere meterse entre las columnas, de noche y en superficie, donde el sonar de los escoltas no oye nada.\nJakob distingue ya cada barco. Uno tiene una biela que golpea. Otro arrastra la hélice, como quien cojea. En todos hay hombres que llevan trece días contando lo que falta para llegar a casa.\n«A estribor, muy cerca», dice, y baja la voz, como si pudieran oírle.\nEntonces, lejos, algo estalla. Un golpe sordo que llega antes por el agua que por el aire. Y el cielo se llena de luces.",
+      "en": "The night of the eighteenth to the nineteenth of October, nineteen forty, east of Rockall. There is a moon, a south-easterly wind and a choppy sea slapping at the conning tower of U-99. The submarine runs on the surface, diesels at half speed.\nBelow, in his corner, Jakob Behrens presses the headphones to his ears. “Propellers. Lots of them. Slow.”\nIt is convoy SC 7. It left Nova Scotia with some thirty-five old merchant ships, loaded with timber, steel, grain and ore. Tonight two sloops and a corvette are with them.\nAt the helm, Emil Voss is given the course and does not understand it. “Inwards?” he asks.\nInwards. The commander means to slip between the columns, at night and on the surface, where the escorts' sonar hears nothing.\nJakob can already tell each ship apart. One has a knocking connecting rod. Another drags its propeller, like a man with a limp. In all of them there are men who have spent thirteen days counting what is left of the way home.\n“To starboard, very close,” he says, and lowers his voice, as if they could hear him.\nThen, far off, something explodes. A dull thud that comes sooner through the water than through the air. And the sky fills with lights."
+     },
+     "narracion_fin": {
+      "es": "A las cinco y media, sin torpedos, el U-99 pone rumbo a Lorient. Detrás quedan las luces pequeñas de los botes, y los escoltas, que han pasado casi toda la noche recogiendo náufragos. En unas seis horas se han hundido dieciséis barcos.\nDel Fiscus, cargado de acero, se salvó un hombre de treinta y nueve. Entre los muertos había dos hermanos de Cardiff, Kenneth y Raymond Lewis. Tenían catorce y quince años.\nEn el submarino nadie lo sabe. Alguien reparte café. Jakob sigue con los auriculares puestos, aunque ya no queda nada que oír.",
+      "en": "At half past five, out of torpedoes, U-99 sets course for Lorient. Behind her she leaves the small lights of the lifeboats, and the escorts, which have spent most of the night picking up survivors. In some six hours, sixteen ships have gone down.\nOf the thirty-nine men in the Fiscus, loaded with steel, one was saved. Among the dead were two brothers from Cardiff, Kenneth and Raymond Lewis. They were fourteen and fifteen years old.\nNobody in the submarine knows. Someone hands round coffee. Jakob still has his headphones on, though there is nothing left to hear."
      }
     },
     {
@@ -256,7 +311,8 @@
         "ambiente": "mar",
         "descripcion": "El rumbo de vuelta a Lorient."
        }
-      ]
+      ],
+      "documentos": false
      },
      "plantilla": "intercepcion",
      "equipo": "A",
@@ -332,11 +388,11 @@
          "nombre": "Franche Comte"
         },
         {
-         "tipo": "petrolero",
+         "tipo": "carguero_vapor",
          "nombre": "J. B. White"
         },
         {
-         "tipo": "carguero_vapor",
+         "tipo": "petrolero",
          "nombre": "Venetia"
         },
         {
@@ -367,6 +423,18 @@
      "capitulo": {
       "es": "Capítulo 2",
       "en": "Chapter 2"
+     },
+     "briefing": {
+      "es": "Al sureste de Islandia, noche del 16 al 17 de marzo de 1941. Llevas el U-99 en su última noche. Hunde dos barcos del convoy HX 112 con el Espacio, a 12 metros o menos, y después aguanta dos minutos y medio a los destructores. Flecha abajo te lleva hondo, hasta 60 metros; con W y S da poca máquina, porque cuanto más hondo y más despacio vayas, peor te oyen. A menos de 70 metros pierden el eco: cuando las hélices pasen por encima, cambia de rumbo con A o D. Al final no se trata de escapar: el submarino está perdido y la tripulación se entrega. Sube a la superficie con flecha arriba, suelta la W y frena con la S hasta quedar parado.",
+      "en": "South-east of Iceland, the night of 16 to 17 March 1941. You command U-99 on her last night. Sink two ships of convoy HX 112 with Space, at 12 metres or less, and then hold out for two and a half minutes against the destroyers. Down arrow takes you deep, to 60 metres; with W and S keep the engines low, because the deeper and slower you go, the worse they hear you. Within 70 metres they lose the echo: when the propellers pass overhead, change course with A or D. The end is not about escaping: the submarine is lost and the crew surrenders. Come up with up arrow, let go of W and brake with S until you stop."
+     },
+     "narracion_inicio": {
+      "es": "Noche del dieciséis al diecisiete de marzo de mil novecientos cuarenta y uno, al sureste de Islandia. El U-99 ha vuelto a colarse entre las columnas de un convoy. Es el HX 112: cuarenta y un mercantes de Halifax a Liverpool, muchos de ellos petroleros.\nAl timón ya no está Emil Voss. En invierno lo trasladaron a otro submarino, el U-123.\nHacia las diez, el primer torpedo. Jakob Behrens no necesita subir a la torre para saber que ha dado en un petrolero. Lo oye arder. Es un rugido ancho, que no se acaba, y debajo, unas hélices que se apartan.\nEn uno de esos barcos, un fogonero de Cardiff llamado Owen Pritchard sube descalzo las escaleras de la sala de calderas. Jakob y él no se conocen.\nLa escolta de esta noche es distinta. La manda Donald Macintyre, y dos de sus destructores, el Walker y el Vanoc, no sueltan el rastro.\n«Hélices rápidas», dice Jakob. «Dos. Vienen.»\nY entonces suena por primera vez ese golpe de uña contra el casco. Ping. Todos miran al techo. Ping. Alguien deja de respirar. Ping.\n«Nos oyen», dice Jakob.",
+      "en": "The night of the sixteenth to the seventeenth of March, nineteen forty-one, south-east of Iceland. U-99 has slipped between the columns of a convoy once again. It is HX 112: forty-one merchant ships from Halifax to Liverpool, many of them tankers.\nEmil Voss is no longer at the helm. In the winter he was transferred to another submarine, U-123.\nTowards ten o'clock, the first torpedo. Jakob Behrens does not need to climb the conning tower to know it has hit a tanker. He hears it burn. It is a broad roar that never ends and, beneath it, propellers turning away.\nIn one of those ships, a stoker from Cardiff called Owen Pritchard climbs barefoot up the boiler room ladders. He and Jakob have never met.\nTonight's escort is different. Donald Macintyre commands it, and two of his destroyers, the Walker and the Vanoc, will not let go of the trail.\n“Fast propellers,” says Jakob. “Two. Coming this way.”\nAnd then, for the first time, comes that tap of a fingernail against the hull. Ping. Everyone looks up. Ping. Someone stops breathing. Ping.\n“They can hear us,” says Jakob."
+     },
+     "narracion_fin": {
+      "es": "El U-99 señala que se hunde, y el Walker recoge a cuarenta hombres. Faltan tres. Uno es el jefe de máquinas, Gottfried Schröder, que bajó a abrir una escotilla y no volvió a salir. Del U-100, embestido por el Vanoc esa misma noche, murieron treinta y ocho.\nEl comandante Macintyre se queda con los prismáticos de Kretschmer.\nEn la cubierta del Walker hay también náufragos del convoy. Uno, descalzo, mira a Jakob durante mucho rato. Luego le pasa su taza. Está caliente. Ninguno de los dos dice nada.",
+      "en": "U-99 signals that she is sinking, and the Walker picks up forty men. Three are missing. One is the chief engineer, Gottfried Schröder, who went below to open a hatch and never came out. In U-100, rammed by the Vanoc that same night, thirty-eight died.\nCommander Macintyre keeps Kretschmer's binoculars.\nOn the Walker's deck there are survivors from the convoy too. One of them, barefoot, looks at Jakob for a long time. Then he passes him his mug. It is hot. Neither of them says a word."
      }
     },
     {
@@ -446,7 +514,8 @@
         "ambiente": "mar",
         "descripcion": "Hacia el este el agua por fin es profunda."
        }
-      ]
+      ],
+      "documentos": false
      },
      "plantilla": "intercepcion",
      "equipo": "A",
@@ -623,18 +692,72 @@
      "capitulo": {
       "es": "Capítulo 3",
       "en": "Chapter 3"
+     },
+     "briefing": {
+      "es": "Cabo Hatteras, Carolina del Norte, madrugada del 19 de enero de 1942. Llevas el U-123. Ve en superficie hasta la boya de Wimble Shoals, espera a los mercantes, que van solos y desarmados, y hunde tres. Espacio lanza el torpedo hacia proa; W y S son las máquinas y A y D, el timón. Hay muy poca agua: con flecha abajo apenas puedes sumergirte, y el juego te avisa si tienes el fondo cerca. Tu artillero dispara él solo el cañón de cubierta. Al final, el Kosmos II, un ballenero enorme, se lanza a embestirte justo cuando te falla un motor: escucha por dónde viene y aguanta casi tres minutos sin dejar que te alcance.",
+      "en": "Cape Hatteras, North Carolina, the small hours of 19 January 1942. You command U-123. Go on the surface to the Wimble Shoals buoy, wait for the merchant ships, which sail alone and unarmed, and sink three. Space fires the torpedo ahead; W and S are the engines and A and D, the rudder. There is very little water: with down arrow you can barely dive, and the game warns you when the bottom is close. Your gunner fires the deck gun on his own. At the end the Kosmos II, a huge whaling ship, tries to ram you just as one of your engines fails: listen for where she is coming from and hold out for almost three minutes without letting her reach you."
+     },
+     "narracion_inicio": {
+      "es": "Madrugada del diecinueve de enero de mil novecientos cuarenta y dos, frente a Carolina del Norte. Mar en calma, cielo estrellado, casi sin luna. El U-123 navega en superficie, muy cerca de tierra.\nEmil Voss lleva el timón y no se lo cree. En la costa hay luces. Boyas que parpadean, un faro, ventanas. Hace poco más de un mes que Estados Unidos y Alemania están en guerra, y aquí nadie ha apagado nada.\nLos mercantes pasan solos, sin convoy y sin cañones, con las luces de navegación encendidas. El comandante Hardegen ha visto que todos siguen las boyas. Solo hay que esperarlos.\nDebajo de la quilla hay diez metros de agua, a veces siete. Aquí no hay fondo en el que esconderse.\nEmil lleva en el bolsillo una postal de Jakob Behrens, llegada desde un campo de prisioneros. Dice poca cosa: que está vivo, que come, que algunas noches todavía oye hélices.\n«Barco a proa», avisa el vigía. «Con todas las luces.»\nEl mercante se acerca despacio. Alguien canta en la cocina, y la voz llega clara por encima del agua. Emil aprieta la rueda del timón. En ese barco nadie sabe que están aquí.",
+      "en": "The small hours of the nineteenth of January, nineteen forty-two, off North Carolina. A calm sea, a starry sky, almost no moon. U-123 runs on the surface, very close to land.\nEmil Voss is at the helm and cannot believe it. There are lights on the coast. Blinking buoys, a lighthouse, windows. The United States and Germany have been at war for little more than a month, and nobody here has switched anything off.\nThe merchant ships go by alone, with no convoy and no guns, their navigation lights burning. Commander Hardegen has seen that they all follow the buoys. All you have to do is wait for them.\nBeneath the keel there are ten metres of water, sometimes seven. Here there is no deep to hide in.\nIn his pocket Emil has a postcard from Jakob Behrens, sent from a prison camp. It does not say much: that he is alive, that he eats, that some nights he still hears propellers.\n“Ship ahead,” calls the lookout. “All her lights on.”\nThe merchant ship comes on slowly. Someone is singing in the galley, and the voice carries clearly over the water. Emil grips the wheel. Nobody in that ship knows they are here."
+     },
+     "narracion_fin": {
+      "es": "El Kosmos II se queda atrás y el U-123 gana por fin aguas profundas.\nEn el City of Atlanta iban cuarenta y seis hombres. Tres siguen vivos. Pasan seis horas agarrados a los restos, en el agua de enero, hasta que un barco los recoge. Del Norvana no se salva nadie. El Ciltvaira, un mercante letón, no se hunde: su capitán y ocho voluntarios vuelven a bordo para intentar salvarlo. No lo consiguen.\nEmil empieza una carta para Jakob. Escribe: «Aquí había luces». Se queda pensando un buen rato y no escribe nada más.",
+      "en": "The Kosmos II falls astern and U-123 reaches deep water at last.\nThere were forty-six men in the City of Atlanta. Three are still alive. They spend six hours clinging to the wreckage, in January water, until a ship picks them up. From the Norvana nobody is saved. The Ciltvaira, a Latvian freighter, does not sink: her captain and eight volunteers go back aboard to try to save her. They cannot.\nEmil starts a letter to Jakob. He writes: “There were lights here.” He thinks for a good while, and writes nothing more."
      }
     }
    ]
   },
   {
    "id": "ww2_atlantico_aliados",
-   "orden": 26,
+   "orden": 14,
    "guerra": "segunda_guerra",
    "nacion": "reino_unido",
    "nombre": {
     "es": "La escolta",
     "en": "The Escort"
+   },
+   "etiqueta": {
+    "es": "Reino Unido, batalla del Atlántico (1941-1943)",
+    "en": "United Kingdom, Battle of the Atlantic (1941-1943)"
+   },
+   "descripcion": {
+    "es": "Diciembre de 1941 a mayo de 1943. Dos hermanos y una joven del servicio naval femenino en la guerra contra los submarinos: el convoy HG 76 con el comandante Walker, el asalto a Saint-Nazaire y la niebla del convoy ONS 5. Dos misiones en el mar, al mando de un escolta, y una en tierra, con los comandos.",
+    "en": "December 1941 to May 1943. Two brothers and a young woman of the Women's Royal Naval Service in the war against the submarines: convoy HG 76 with Commander Walker, the raid on Saint-Nazaire and the fog of convoy ONS 5. Two missions at sea, commanding an escort, and one on land, with the commandos."
+   },
+   "personajes": [
+    {
+     "id": "bill",
+     "nombre": "Bill Harker",
+     "descripcion": {
+      "es": "Protagonista. Operador de ASDIC, el sonar británico, en la balandra Stork y después en la corbeta Sunflower. De niño tocaba con su padre las campanas de un pueblo de Yorkshire.",
+      "en": "Protagonist. Operator of ASDIC, the British sonar, in the sloop Stork and later in the corvette Sunflower. As a boy he rang the bells of a Yorkshire village with his father."
+     }
+    },
+    {
+     "id": "dan",
+     "nombre": "Cabo Dan Harker",
+     "descripcion": {
+      "es": "Hermano pequeño de Bill, del n.º 2 de Comandos. No soporta los barcos porque en ellos no se puede correr.",
+      "en": "Bill's younger brother, of No. 2 Commando. He can't stand ships, because you can't run in them."
+     }
+    },
+    {
+     "id": "nora",
+     "nombre": "Nora Whitlock",
+     "descripcion": {
+      "es": "Del servicio naval femenino, en la unidad táctica de Liverpool que estudia cómo atacan los submarinos. Su hermano, fogonero de un mercante, no volvió.",
+      "en": "Of the Women's Royal Naval Service, in the Liverpool tactical unit that studies how the submarines attack. Her brother, a merchant ship's stoker, never came back."
+     }
+    }
+   ],
+   "prologo": {
+    "es": "En una isla, todo llega por mar. El pan, el té, el acero, el combustible de los aviones. En el otoño de mil novecientos cuarenta y uno, Gran Bretaña vive de lo que traen unos barcos lentos que cruzan el Atlántico juntos, en columnas, como un rebaño.\nAlrededor va la escolta. Balandras, corbetas, algún destructor viejo. Son pocos, y el mar es grande.\nBill Harker es operador de ASDIC en la balandra Stork. Su trabajo consiste en lanzar un sonido al agua y esperar a que vuelva. Casi siempre no vuelve nada. De niño ayudaba a su padre a tocar las campanas del pueblo, y aprendió que lo importante no es el golpe, sino lo que queda después.\nSu hermano pequeño, Dan, se ha hecho comando. Dice que no soporta los barcos. «En un barco no se puede correr.» Se despidieron en una estación de Liverpool.\nJunto a ellos esperaba una chica con el uniforme azul del servicio naval femenino, Nora Whitlock. Tenía un hermano, fogonero en un mercante. Lo decía así, tenía. Le preguntó a Bill qué se oye ahí fuera.\n«Nada», contestó él. «La mayor parte del tiempo, nada.»\n«Pues cuando oiga algo, escríbamelo», dijo ella. «Alguien tiene que entender cómo lo hacen.»\nEl comandante Frederic John Walker, jefe del 36.º Grupo de Escolta, piensa lo mismo que Nora: que a los submarinos se los puede entender, y que lo que se entiende se puede parar.\nEn diciembre, su grupo sale de Gibraltar con treinta y dos mercantes. El convoy se llama HG 76.",
+    "en": "On an island, everything comes by sea. Bread, tea, steel, fuel for the aircraft. In the autumn of nineteen forty-one, Britain lives on what is brought by slow ships that cross the Atlantic together, in columns, like a flock.\nAround them goes the escort. Sloops, corvettes, the odd old destroyer. There are few of them, and the sea is big.\nBill Harker is an ASDIC operator in the sloop Stork. His job is to send a sound into the water and wait for it to come back. Nearly always, nothing does. As a boy he helped his father ring the village bells, and he learned that what matters is not the stroke, but what is left afterwards.\nHis younger brother, Dan, has become a commando. He says he can't stand ships. “You can't run in a ship.” They said goodbye in a Liverpool station.\nBeside them stood a girl in the blue uniform of the Women's Royal Naval Service, Nora Whitlock. She had had a brother, a stoker in a merchant ship. That was how she put it: had had. She asked Bill what you hear out there.\n“Nothing,” he answered. “Most of the time, nothing.”\n“Then when you do hear something, write and tell me,” she said. “Somebody has to understand how they do it.”\nCommander Frederic John Walker, in charge of the 36th Escort Group, thinks the same as Nora: that submarines can be understood, and that what can be understood can be stopped.\nIn December his group leaves Gibraltar with thirty-two merchant ships. The convoy is called HG 76."
+   },
+   "epilogo": {
+    "es": "Alrededor del convoy ONS 5 se hundieron seis submarinos. Llevaban trescientos dos hombres. No se salvó ninguno. El convoy había perdido trece barcos en toda la travesía.\nAquel mes, Alemania perdió más de cuarenta submarinos, y el almirante Dönitz los retiró del Atlántico Norte. La guerra en el mar no terminó ahí, pero algo había cambiado, y los que escuchaban lo notaron los primeros.\nCuando Bill Harker volvió a Liverpool, Nora Whitlock quiso saberlo todo. A qué distancia, con qué rumbo, cuánto tardó el eco. Él se lo fue contando y ella lo apuntaba. Al final le contó lo de las luces en el agua, y ella dejó el lápiz.\nDan volvió en la primavera de mil novecientos cuarenta y cinco, después de tres años en un campo de prisioneros. Bajó del tren muy delgado. Bill lo esperaba al otro extremo del andén. Dan echó a correr.\nEn Tower Hill, en Londres, un monumento guarda los nombres de los marinos mercantes que no tienen más tumba que el mar. Nora encontró el de su hermano y puso la mano encima.\nLa Comisión de Tumbas de Guerra de la Commonwealth cuenta casi treinta y dos mil marinos mercantes muertos en la guerra. Cerca de Kiel, en Möltenort, otro monumento recuerda a unos treinta mil submarinistas alemanes.\nBill volvió a tocar las campanas de su pueblo. Los domingos, después del último golpe, se quedaba un rato con la cuerda en la mano, escuchando lo que queda después.",
+    "en": "Six submarines were sunk around convoy ONS 5. There were three hundred and two men in them. Not one was saved. The convoy had lost thirteen ships over the whole crossing.\nThat month Germany lost more than forty submarines, and Admiral Dönitz withdrew them from the North Atlantic. The war at sea did not end there, but something had changed, and those who listened were the first to notice.\nWhen Bill Harker got back to Liverpool, Nora Whitlock wanted to know everything. At what range, on what bearing, how long the echo took. He told her bit by bit and she wrote it down. At the end he told her about the lights in the water, and she put down her pencil.\nDan came back in the spring of nineteen forty-five, after three years in a prison camp. He got off the train very thin. Bill was waiting at the far end of the platform. Dan broke into a run.\nOn Tower Hill, in London, a memorial keeps the names of the merchant seamen who have no grave but the sea. Nora found her brother's and laid her hand on it.\nThe Commonwealth War Graves Commission counts almost thirty-two thousand merchant seamen killed in the war. Near Kiel, at Möltenort, another memorial remembers some thirty thousand German submariners.\nBill went back to ringing his village bells. On Sundays, after the last stroke, he would stay a while with the rope in his hand, listening to what is left afterwards."
    },
    "misiones": [
     {
@@ -695,7 +818,8 @@
         "ambiente": "mar",
         "descripcion": "Hacia el norte está Inglaterra."
        }
-      ]
+      ],
+      "documentos": false
      },
      "plantilla": "intercepcion",
      "equipo": "A",
@@ -773,19 +897,11 @@
         },
         {
          "tipo": "carguero_vapor",
-         "nombre": "Empire Barracuda"
-        },
-        {
-         "tipo": "carguero_vapor",
          "nombre": "Adjutant"
         },
         {
-         "tipo": "petrolero",
-         "nombre": "Annavore"
-        },
-        {
          "tipo": "carguero_vapor",
-         "nombre": "Lisbon"
+         "nombre": "Annavore"
         },
         {
          "tipo": "carguero_vapor",
@@ -830,6 +946,76 @@
      "capitulo": {
       "es": "Capítulo 1",
       "en": "Chapter 1"
+     },
+     "briefing": {
+      "es": "Al este de las Azores, madrugada del 19 de diciembre de 1941. Mandas la balandra Stork. Protege el convoy HG 76 durante dos minutos y medio, sin perder más de tres barcos, y hunde un submarino. W y S son las máquinas; A y D, el timón. El sonar te dice solo por dónde queda el submarino y a qué profundidad. Con el 2 eliges las cargas de profundidad: caen por la popa y hacen daño a menos de 30 metros, así que pasa por encima de él y suéltalas con Espacio. Si sale a la superficie, elige el cañón con el 1, apunta con las flechas y dispara con Espacio, o embístelo. Tu artillero también dispara a lo que ve.",
+      "en": "East of the Azores, the small hours of 19 December 1941. You command the sloop Stork. Protect convoy HG 76 for two and a half minutes, losing no more than three ships, and sink a submarine. W and S are the engines; A and D, the rudder. The sonar tells you by itself where the submarine is and how deep. Press 2 for the depth charges: they drop over the stern and do damage within 30 metres, so pass over it and release them with Space. If it surfaces, pick the gun with 1, aim with the arrows and fire with Space, or ram it. Your gunner also fires at whatever he can see."
+     },
+     "narracion_inicio": {
+      "es": "Diecinueve de diciembre de mil novecientos cuarenta y uno, las cuatro de la madrugada, al este de las Azores. No hay luna. Desde el puente del Stork no se ve ni la propia proa. El convoy HG 76 lleva cinco días en el mar, y los submarinos no lo sueltan.\nBill Harker escucha el ASDIC. Un golpe, y el eco de nada.\nPor la radio habla el destructor Stanley, a popa del convoy. Ha visto un submarino. Luego, que le pasan torpedos por la popa. A las cuatro y nueve, una llamarada enciende el mar entero, y el golpe llega por el agua hasta los auriculares de Bill. El Stanley ya no contesta. Allí había más de ciento cincuenta hombres.\nEn el puente, el comandante Walker dice una palabra que suena a broma. «Buttercup.» Un botón de oro, una flor amarilla.\nEs el nombre de una maniobra. Todos los escoltas disparan proyectiles iluminantes a la vez. Si la noche se vuelve día, el submarino tendrá que sumergirse. Y debajo del agua ya no se esconde. Debajo del agua se le oye.\nEl cielo se enciende. Bill cierra los ojos, para que la luz no le moleste al oído.\nUn golpe. Y esta vez, algo vuelve.\n«Puente, aquí ASDIC. Contacto.»",
+      "en": "The nineteenth of December, nineteen forty-one, four in the morning, east of the Azores. There is no moon. From the bridge of the Stork you cannot see her own bow. Convoy HG 76 has been five days at sea, and the submarines will not let go of it.\nBill Harker listens to the ASDIC. A stroke, and the echo of nothing.\nThe destroyer Stanley, astern of the convoy, comes up on the radio. She has sighted a submarine. Then, that torpedoes are passing astern of her. At nine minutes past four a sheet of flame lights the whole sea, and the blow comes through the water into Bill's headphones. The Stanley no longer answers. There were more than a hundred and fifty men in her.\nOn the bridge, Commander Walker says a word that sounds like a joke. “Buttercup.” A little yellow flower.\nIt is the name of a manoeuvre. All the escorts fire star shells at once. If night turns into day, the submarine will have to dive. And underwater it can no longer hide. Underwater, it can be heard.\nThe sky lights up. Bill shuts his eyes, so the light won't get in the way of his ears.\nA stroke. And this time, something comes back.\n“Bridge, ASDIC here. Contact.”"
+     },
+     "narracion_fin": {
+      "es": "El U-574 sale a la superficie doscientos metros por delante. Durante once minutos, el Stork da tres vueltas completas detrás de él, tan cerca que los cañones no pueden bajar la puntería. Al final lo embiste y se destroza la proa.\nRescatan a dieciséis submarinistas. Mueren veintiocho, algunos ya en el agua. Del Stanley solo han recogido a veinticinco.\nDos noches después hunden al Audacity, el portaaviones de la escolta. Uno de sus pilotos había vuelto a bordo con un trozo de antena de un avión enemigo enganchado en la rueda de cola.\nBill se lo escribe todo a Nora. También lo del agua.",
+      "en": "U-574 comes up two hundred metres ahead. For eleven minutes the Stork makes three full circles behind her, so close that the guns cannot be lowered far enough. In the end she rams her, and wrecks her own bow.\nThey rescue sixteen submariners. Twenty-eight die, some of them already in the water. From the Stanley they have picked up only twenty-five.\nTwo nights later the Audacity, the escort carrier, is sunk. One of her pilots had come back aboard with a piece of an enemy aircraft's aerial caught in his tail wheel.\nBill writes it all down for Nora. The part about the water, too."
+     }
+    },
+    {
+     "mapa": "h_saint_nazaire",
+     "plantilla": "sabotaje",
+     "equipo": "A",
+     "dificultad": "normal",
+     "semilla": 7005,
+     "bots": 13,
+     "hora": "noche",
+     "clima": "despejado",
+     "clase_recomendada": "comando",
+     "objetivos": [
+      {
+       "tipo": "llegar",
+       "bandera": 3,
+       "radio": 35
+      },
+      {
+       "tipo": "destruir",
+       "bandera": 4,
+       "vida": 700,
+       "clase_objetivo": "deposito",
+       "nombre_objetivo": {
+        "es": "la casa de bombas",
+        "en": "the pump house"
+       }
+      },
+      {
+       "tipo": "defender",
+       "bandera": 2,
+       "segundos": 150
+      },
+      {
+       "tipo": "llegar",
+       "bandera": 5,
+       "radio": 30
+      }
+     ],
+     "nombre": {
+      "es": "La puerta del dique",
+      "en": "The Dock Gate"
+     },
+     "capitulo": {
+      "es": "Capítulo 2",
+      "en": "Chapter 2"
+     },
+     "briefing": {
+      "es": "Saint-Nazaire, madrugada del 28 de marzo de 1942. El Campbeltown se ha clavado en la compuerta del dique Normandie: hay que inutilizar lo demás antes de que lleguen refuerzos. Corre hasta el dique Normandie; la B te pone una baliza que te guía. Vuela la casa de bombas: elige la carga explosiva con el 4, colócala pegada al edificio con Espacio y aléjate, que tarda diez segundos. Después toma la Entrada Vieja y aguántala dos minutos y medio. Por último, cruza el puente D hacia la ciudad: ya no hay barcos para volver.",
+      "en": "Saint-Nazaire, the small hours of 28 March 1942. The Campbeltown has driven into the gate of the Normandie dock: the rest has to be wrecked before reinforcements arrive. Run to the Normandie dock; B sets a beacon that guides you. Blow up the pump house: pick the explosive charge with 4, set it against the target with Space and get clear, because it takes ten seconds. Then take the Old Entrance and hold it for two and a half minutes. Finally, cross bridge D towards the town: there are no ships left to go home in."
+     },
+     "narracion_inicio": {
+      "es": "Veintiocho de marzo de mil novecientos cuarenta y dos, pasada la una de la madrugada. Estuario del Loira, en la Francia ocupada. El cabo Dan Harker va agachado en la cubierta de una lancha de madera, la ML 457, entre hombres que no hablan.\nDelante navega el Campbeltown, un destructor viejo disfrazado de torpedero alemán. Lleva dentro unas cuatro toneladas de explosivo. Su trabajo es chocar.\nA la una y veintidós se encienden los reflectores. Una cañonera contesta con señales alemanas, y durante unos minutos nadie dispara. Dan oye el agua contra la madera. Oye su propio corazón.\nEntonces los barcos izan la bandera británica, y dispara todo el puerto.\nLas trazadoras pasan con un ruido de tela rasgada. Una lancha arde a babor. Luego, otra. La gasolina se extiende ardiendo por el río.\nA la una y treinta y cuatro se oye un choque largo, de hierro contra hierro. El Campbeltown se ha clavado en la compuerta del dique Normandie.\nLa lancha de Dan toca el Muelle Viejo. Es la única que consigue dejar allí a su grupo.\n«¡Fuera, fuera!» Dan salta. Tiene piedra bajo las botas. En tierra sí se puede correr.",
+      "en": "The twenty-eighth of March, nineteen forty-two, past one in the morning. The Loire estuary, in occupied France. Corporal Dan Harker crouches on the deck of a wooden launch, ML 457, among men who are not talking.\nAhead goes the Campbeltown, an old destroyer disguised as a German torpedo boat. She has some four tons of explosive inside her. Her job is to crash.\nAt twenty-two minutes past one the searchlights come on. A gunboat answers with German signals, and for a few minutes nobody fires. Dan can hear the water against the wood. He can hear his own heart.\nThen the ships hoist the British ensign, and the whole port opens fire.\nTracer goes past with a noise like tearing cloth. A launch is burning to port. Then another. Blazing petrol spreads across the river.\nAt one thirty-four there is a long crash of iron against iron. The Campbeltown has driven herself into the gate of the Normandie dock.\nDan's launch touches the Old Mole. It is the only one that manages to land its party there.\n“Out, out!” Dan jumps. There is stone under his boots. On land, you can run."
+     },
+     "narracion_fin": {
+      "es": "La casa de bombas ya no moverá más agua. Pero las lanchas arden en el río, y no queda barco para volver. El teniente coronel Newman ordena no rendirse mientras haya munición, y los comandos cruzan a la carrera el puente D, hacia la ciudad.\nA la mayoría los capturan. También a Dan. Esa misma mañana, sentado contra una pared, oye estallar el Campbeltown. El dique no volverá a servir en toda la guerra.\nHan muerto ciento sesenta y nueve británicos. También muchos alemanes, y vecinos franceses. En Inglaterra, a Bill le dicen que su hermano no ha vuelto. No le dicen nada más.",
+      "en": "The pump house will move no more water. But the launches are burning on the river, and there is no ship left to go home in. Lieutenant Colonel Newman orders his men not to surrender while they have ammunition, and the commandos run across bridge D towards the town.\nMost of them are captured. Dan too. That same morning, sitting against a wall, he hears the Campbeltown blow up. The dock will not work again for the rest of the war.\nOne hundred and sixty-nine Britons have died. So have many Germans, and French townspeople. In England, Bill is told that his brother has not come back. He is told nothing else."
      }
     },
     {
@@ -890,7 +1076,8 @@
         "ambiente": "mar",
         "descripcion": "Agua más templada: de ahí nace la niebla."
        }
-      ]
+      ],
+      "documentos": false
      },
      "plantilla": "intercepcion",
      "equipo": "A",
@@ -974,12 +1161,12 @@
          "nombre": "Campus"
         },
         {
-         "tipo": "buque_liberty",
-         "nombre": "Argos Hill"
+         "tipo": "carguero_vapor",
+         "nombre": "Director"
         },
         {
-         "tipo": "buque_liberty",
-         "nombre": "Dolius"
+         "tipo": "carguero_vapor",
+         "nombre": "Isobel"
         },
         {
          "tipo": "carguero_vapor",
@@ -1034,6 +1221,18 @@
      "capitulo": {
       "es": "Capítulo 3",
       "en": "Chapter 3"
+     },
+     "briefing": {
+      "es": "Al noreste de Terranova, noche del 5 al 6 de mayo de 1943. Mandas la corbeta Sunflower en plena niebla. Protege el convoy ONS 5 dos minutos sin perder más de dos barcos, hunde dos submarinos y aguanta otro minuto hasta que llegue el relevo. El radar te avisa de los submarinos en superficie, y el sonar, de los sumergidos. W y S, máquinas; A y D, timón; Espacio dispara lo que lleves elegido. El 1 es el cañón, para la superficie. El 2, las cargas de profundidad, que caen por la popa: pasa por encima. El 3 es el erizo, que cae a unos 210 metros por delante de la proa: pon el submarino justo delante a esa distancia y dispara. Si no oyes explosión, no has tocado nada.",
+      "en": "North-east of Newfoundland, the night of 5 to 6 May 1943. You command the corvette Sunflower in thick fog. Protect convoy ONS 5 for two minutes, losing no more than two ships, sink two submarines and hold on for one more minute until relief arrives. Radar warns you of submarines on the surface, and sonar of those below. W and S, engines; A and D, rudder; Space fires whatever you have selected. 1 is the gun, for the surface. 2 is the depth charges, which drop over the stern: pass over the target. 3 is the Hedgehog, which lands about 210 metres ahead of the bow: put the submarine dead ahead at that distance and fire. If you hear no explosion, you have hit nothing."
+     },
+     "narracion_inicio": {
+      "es": "Cinco de mayo de mil novecientos cuarenta y tres, al noreste de Terranova. El temporal ha pasado y el mar está casi en calma.\nEl convoy ONS 5 salió de Liverpool con unos cuarenta y dos mercantes. Entre ayer y hoy, los submarinos han hundido doce. El jefe de la escolta tuvo que marcharse, casi sin combustible, y ahora manda Robert Sherwood, de la reserva naval, desde la fragata Tay.\nBill Harker escucha en la corbeta Sunflower. Lleva en el bolsillo dos cartas. Una es de Dan, desde un campo de prisioneros. La otra, de Nora. «Buttercup se ha quedado vieja. Ahora hay otra maniobra mejor, y el nombre se lo puso una compañera, Jean Laidlaw: Raspberry. Frambuesa.»\nAl anochecer, la Tay cuenta siete submarinos en superficie, delante del convoy. El Almirantazgo avisa de unos veinticinco.\nY entonces entra la niebla. Se pierde el último mercante. Se pierde la popa. Al final se pierde hasta la mano que uno levanta delante de la cara.\nLos submarinos tampoco ven. Pero la Sunflower lleva radar, y al radar no le hace falta la luz.\n«Eco en superficie», dice alguien en el puente.\nBill se ajusta los auriculares. Esta noche manda el que sepa escuchar.",
+      "en": "The fifth of May, nineteen forty-three, north-east of Newfoundland. The gale has blown over and the sea is almost calm.\nConvoy ONS 5 left Liverpool with some forty-two merchant ships. Between yesterday and today the submarines have sunk twelve. The escort commander had to leave, almost out of fuel, and now Robert Sherwood, of the naval reserve, is in charge from the frigate Tay.\nBill Harker is listening in the corvette Sunflower. He has two letters in his pocket. One is from Dan, from a prison camp. The other, from Nora. “Buttercup is out of date. There's a better manoeuvre now, and it was one of the girls here, Jean Laidlaw, who named it: Raspberry.”\nAt dusk the Tay counts seven submarines on the surface, ahead of the convoy. The Admiralty warns of about twenty-five.\nAnd then the fog comes in. The last merchant ship is gone. The stern is gone. In the end even the hand you hold up before your face is gone.\nThe submarines cannot see either. But the Sunflower has radar, and radar does not need light.\n“Echo on the surface,” says someone on the bridge.\nBill settles his headphones. Tonight belongs to whoever knows how to listen."
+     },
+     "narracion_fin": {
+      "es": "Poco antes de las cuatro, la Snowflake encuentra al U-125 casi hundido. Su tripulación lo vuela y salta al agua. En la niebla se ven luces pequeñas y se oyen voces.\nLa Snowflake y la Sunflower piden permiso para recogerlos. La Tay contesta que no: hay submarinos por todas partes y faltan escoltas. Los barcos vuelven a su puesto. Mueren los cincuenta y cuatro.\nAl amanecer llega el grupo del Pelican. Esa noche ha habido unos veinticuatro intentos de ataque, y el convoy no ha perdido ni un barco más. Bill se quita los auriculares. Las voces siguen ahí.",
+      "en": "A little before four, the Snowflake finds U-125 almost sunk. Her crew blow her up and jump into the water. In the fog there are small lights, and voices.\nThe Snowflake and the Sunflower ask leave to pick them up. The Tay answers no: there are submarines everywhere, and too few escorts. The ships go back to their stations. All fifty-four men die.\nAt dawn the Pelican's group arrives. There have been some twenty-four attempted attacks that night, and the convoy has not lost one more ship. Bill takes off his headphones. The voices are still there."
      }
     }
    ]

@@ -1588,7 +1588,10 @@ class PantallaJuego(Pantalla):
 		elif t == "mision_cuenta" and e.get("equipo") == mi_eq:
 			self._cuenta_mision(e)
 		elif t == "mision_te_esperan" and e.get("equipo") == mi_eq:
-			voz.aviso(tr("Tu escuadra ya ha tomado {b}. Ve allí para seguir con la misión.").format(b=e.get("nombre", "")), 2, 12)
+			if e.get("objetivo") is not None:                # 1.4.12: los compañeros dejan el objetivo a punto; el golpe final, contigo
+				voz.aviso(tr("Tu escuadra tiene casi destruido el objetivo: {b}. Acércate para rematarlo.").format(b=tr(e.get("nombre", ""))), 2, 12)
+			else:
+				voz.aviso(tr("Tu escuadra ya ha tomado {b}. Ve allí para seguir con la misión.").format(b=e.get("nombre", "")), 2, 12)
 		elif t == "personaje" and e.get("papel") == "oficial" and self.cfg.obtener("general.detalle_voz", "normal") == "mucho":
 			voz.aviso(tr("Hay un oficial enemigo en la zona del objetivo."), 1, 6)
 		elif t == "mision_objetivo":
@@ -1893,7 +1896,6 @@ class PantallaJuego(Pantalla):
 		p = self.oyente()
 		self.decir(tr("{n} en línea recta: {r}; {a}.").format(n=b.nombre, r=ayudas.relativa(p, self.rumbo_oyente(), b.destino), a=ayudas.absoluta(p, b.destino)))
 
-	@staticmethod
 	def _decir_convoy(self, e: dict, mi_eq: str) -> None:
 		"""Lo que pasa en una batalla en el mar (1.4.12, simulacion/travesia.py)."""
 		est, n = e.get("estado"), e.get("nombre", "")
@@ -1913,6 +1915,7 @@ class PantallaJuego(Pantalla):
 		elif est == "sale" and enemigo:
 			self.voz.aviso(tr("¡El submarino sale a la superficie, {r}!").format(r=rel), 3, 5)
 
+	@staticmethod
 	def _correccion_observador(e: dict) -> str:
 		"""«Observador: largo, 20 metros; 5 a la izquierda.» o «En el blanco.», vistos desde el mortero."""
 		largo, lado = int(e.get("largo", 0)), int(e.get("lado", 0))

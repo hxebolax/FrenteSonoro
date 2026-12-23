@@ -147,6 +147,11 @@ def de_los_datos() -> dict[str, str]:
 				for n in fm.get(c) or []:
 					if isinstance(n, str) and n.strip():
 						textos.setdefault(n, f"campanas/{r.name}")
+			if not (data / "mapas" / f"{fm.get('id')}.json").exists():      # 1.4.12: un mapa que solo existe en la campaña
+				for x in [fm] + [z for z in fm.get("zonas") or [] if isinstance(z, dict)]:
+					for c in ("nombre", "descripcion"):
+						if isinstance(x.get(c), str) and x[c].strip():
+							textos.setdefault(x[c], f"campanas/{r.name}")
 			for sec in fm.get("secretos") or []:
 				for c in ("nombre", "texto"):
 					if isinstance(sec, dict) and isinstance(sec.get(c), str) and sec[c].strip():

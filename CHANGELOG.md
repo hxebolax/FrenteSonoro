@@ -6,6 +6,58 @@ Todos los cambios importantes de Frente Sonoro se anotan aquí. El formato sigue
 
 - Las novedades de la 1.4.11 ya no prometen actualizaciones más pequeñas en esa misma versión: los parches empiezan a servir desde la 1.4.11 en adelante.
 
+### La batalla del Atlántico (foro, Def-Leppard)
+
+- «travesia» en la ficha de una misión (juego/simulacion/travesia.py): convoyes, escoltas y submarinos enemigos que navegan solos, mar profundo, ASDIC, radar centimétrico, erizo, proyectiles iluminantes, embestidas y daño del casco por profundidad. Objetivos nuevos `escoltar` y `emerger`. Formato en docs/mapas_y_misiones.md.
+- Dos campañas de tres misiones: «Los que no volvieron» (ww2_atlantico_alemania: SC 7, U-99, Hatteras) y «La escolta» (ww2_atlantico_aliados: HG 76, Saint-Nazaire, ONS 5), con narración en español e inglés. Los barcos de cada convoy se contrastaron con warsailors.com y uboat.net.
+- Barcos: U-Boot VIIB y IXB, balandra Stork, corbetas Flower de 1940 y 1943, fragata River, destructor V y W, carguero, petrolero, Liberty y ballenero factoría.
+- Mapas h_saint_nazaire y h_brandeburgo_1945 (91 batallas históricas).
+
+### Corea (foro, alexelobo)
+
+- Mod guerra_de_corea: ejército del Batallón Colombia, seis mapas y la campaña corea_colombia, de seis misiones.
+
+### Partidas guardadas y trucos (GitHub, issues 24 y 23; foro, jere25)
+
+- Guardar y cargar cualquier partida sin conexión (juego/comunidad/guardado.py): archivos firmados con una clave de cada equipo, lista cerrada de clases al leer, y solo con la misma versión y los mismos mods.
+- Opciones, Trucos («trucos.*»): sin medallas ni experiencia; las campañas avanzan.
+
+### A pie y puntería (foro)
+
+- Ir a cubierto (Alt + X) y bucear (X nadando): juego/simulacion/movimientos.py.
+- «¡Esperadme!»: el vehículo aliado con sitio más cercano espera 40 segundos y el helicóptero se posa. Frases «esperadme» y «te_espero», grabadas en español e inglés.
+- «Fijado» de cerca exige la mira sobre el cuerpo; blanco tapado con lo que lo tapa; datos del blanco (Alt + T); giro progresivo; aviso al acertar; aviso de balas contra blindados.
+- Aviso de cuchillo por la espalda y tutorial 13, de sigilo. Asalto puede elegir el fusil de su ejército.
+
+### Comandante y armas (foro, Def-Leppard y tyrion-lannister)
+
+- Apoyo aéreo (juego/simulacion/apoyo_aereo.py): pasada de cazabombarderos desde 1943 y avión cañonero en Vietnam, por ejército y fecha.
+- Me 262 A-1a y A-2, con MK 108 y R4M, y la misión 10, «El silbido de Brandeburgo». M16A1 con XM148 (desde diciembre de 1966) y M203 (desde abril de 1969), y M16A1 con silenciador HEL M4 (desde junio de 1968).
+
+### Misiones (foro, tyrion-lannister, hooligan_22_25, Def-Leppard y jere25)
+
+- Todas repasadas con el robot de pruebas. Los bots no rematan un objetivo «destruir» sin quien juega («Tu escuadra tiene casi destruido el objetivo») y ninguna campaña se gana sola. Se dice la cuenta propia.
+- Rescates: la baliza y el objetivo pasan al sitio de entrega y el prisionero no se atasca. Un caza reservado por persona en las intercepciones. Vehículos por destruir en la lista de la B. Los francotiradores disparan cada cierto tiempo y el último es de quien juega. Clase recomendada contra blindados.
+
+### Red (foro, Geralt_de_rivia y Def-Leppard)
+
+- juego/red/alcance.py: dirección local, de Internet y de red privada, detección de CG-NAT y prueba del puerto, en el menú y al arrancar el servidor (`--sin-comprobar` la quita). Guía paso a paso en el manual.
+
+### Rendimiento (foro, tyrion-lannister)
+
+- El cálculo de rutas se reparte entre pasos y la visión de los bots, en cinco partes. Con 16 bots, el paso más largo baja de 100 a 24 milésimas de segundo de procesador en Stalingrado.
+
+### Ayuda, idiomas y sonido
+
+- «Lo básico en una página» y «Por dónde empezar», en el juego y en el manual. Los tutoriales permiten saltar un paso. El aterrizaje automático cuenta lo que hace y reconoce la pista en cualquier idioma (issue 20).
+- Las novedades del aviso de actualización salen en el idioma del juego (`novedades_idiomas`, issue 22).
+- Revisión completa del chino, de gxmygm-stack (petición de cambio 21). Los mapas que solo existen dentro de una campaña también se traducen.
+- 17 sonidos nuevos en los dos packs (bucear, erizo, casco, embestida, cañonero, MK 108...). Suena el cerrojo de la De Lisle. Los menús callan en «Aprender los sonidos» y en el Arsenal.
+
+### Correcciones
+
+- La baliza y el aviso de los objetivos navales; el bucle del motor del helicóptero de dos rotores, que tenía un salto.
+
 ## 1.4.11, 2026-12-17
 
 ### Estados Unidos en Vietnam (foro, Def-Leppard: «hay tres campañas de vietnamitas y solo una de americanos»)

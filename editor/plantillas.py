@@ -471,11 +471,13 @@ OBJETIVOS = {
 	"puesto_tirador": ("Objetivo: subir a un puesto de tirador", ["bandera_opcional", "pos", "nombre_objetivo"]),
 	"contener": ("Objetivo: contener oleadas desde tu puesto", ["bandera_opcional", "pos", "cantidad", "oleada", "cada", "segundos_opcional", "abandono"]),
 	"contrafrancotirador": ("Objetivo: cazar francotiradores", ["bandera_opcional", "pos", "cantidad"]),
+	"escoltar": ("Objetivo: escoltar el convoy (solo en misiones con travesía)", ["segundos", "perdidas"]),
+	"emerger": ("Objetivo: salir a la superficie y parar (solo en submarino)", []),
 }
-DEFECTOS_OBJETIVO = {"segundos": 120, "cantidad": 10, "vida": 500, "radio": 30, "oleada": 5, "cada": 30, "abandono": 45, "segundos_opcional": 0}
-DEFECTOS_POR_TIPO = {("sigilo", "radio"): 20, ("contener", "cantidad"): 8, ("contrafrancotirador", "cantidad"): 3, ("llegar", "radio"): 30}
+DEFECTOS_OBJETIVO = {"segundos": 120, "cantidad": 10, "vida": 500, "radio": 30, "oleada": 5, "cada": 30, "abandono": 45, "segundos_opcional": 0, "perdidas": 2}
+DEFECTOS_POR_TIPO = {("sigilo", "radio"): 20, ("contener", "cantidad"): 8, ("contrafrancotirador", "cantidad"): 3, ("llegar", "radio"): 30, ("escoltar", "segundos"): 180}
 ETIQUETAS_NUMERO = {"segundos": "Segundos", "cantidad": "Cantidad", "vida": "Vida del objetivo", "radio": "Radio (metros)",
-					"oleada": "Enemigos por oleada", "cada": "Segundos entre oleadas", "abandono": "Segundos fuera del puesto antes de fallar",
+					"oleada": "Enemigos por oleada", "cada": "Segundos entre oleadas", "abandono": "Segundos fuera del puesto antes de fallar", "perdidas": "Barcos que se pueden perder como mucho",
 					"segundos_opcional": "Segundos que hay que aguantar (0 para no contar el tiempo)"}
 AYUDAS_NOMBRE = {
 	"eliminar_oficial": "Nombre del oficial, por ejemplo «el coronel Weber». Vacío usa «el oficial enemigo».",

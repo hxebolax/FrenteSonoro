@@ -1,0 +1,64 @@
+{
+ "formato": 1,
+ "generador": 1,
+ "id": "h_saint_nazaire",
+ "orden": 189,
+ "nombre": "Saint-Nazaire",
+ "descripcion": "Madrugada del 28 de marzo de 1942. Un puerto francés ocupado, en la boca del Loira: el destructor Campbeltown se clava en la compuerta del dique Normandie y los comandos británicos saltan a tierra entre reflectores y cañones.",
+ "guerra": "segunda_guerra",
+ "historico": true,
+ "bioma": "puerto",
+ "paisaje": "",
+ "tamano": 1200,
+ "semilla": 14670,
+ "relieve": 0.1,
+ "num_banderas": 7,
+ "num_pueblos": 3,
+ "vegetacion": 0.15,
+ "aviacion": false,
+ "armada": true,
+ "blindados": false,
+ "nombres_banderas": [
+  "La torre de Les Morées",
+  "El Muelle Viejo",
+  "La Entrada Vieja",
+  "El dique Normandie",
+  "La casa de bombas",
+  "El puente D",
+  "La base de submarinos"
+ ],
+ "orden_banderas": true,
+ "equipos": {
+  "A": {
+   "nombre": "Reino Unido",
+   "nacion": "reino_unido",
+   "vehiculos": {
+    "destructor": "",
+    "antiaereo": "",
+    "artilleria": ""
+   }
+  },
+  "B": {
+   "nombre": "Alemania",
+   "nacion": "alemania",
+   "vehiculos": {
+    "destructor": ""
+   }
+  }
+ },
+ "nombres_pueblos": [
+  "Saint-Nazaire",
+  "Petit Maroc",
+  "Penhoët"
+ ],
+ "submarinos": false,
+ "aniversario": "1942-03-28",
+ "secretos": [
+  {
+   "tipo": "lugar",
+   "cerca": "El Muelle Viejo",
+   "nombre": "La recomendación del enemigo",
+   "texto": "A bordo de la lancha ML 306, el sargento Thomas Durrant siguió disparando su ametralladora Lewis, herido, y no quiso rendirse. Murió. El comandante del torpedero alemán Jaguar habló de su valor a los oficiales británicos prisioneros, y Durrant recibió la Cruz Victoria a título póstumo."
+  }
+ ]
+}
