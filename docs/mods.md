@@ -70,7 +70,7 @@ importa para un arma histórica nueva:
 - `base`: la familia genérica (fusil, carabina, subfusil, ametralladora, ametralladora_apoyo, precision, pistola,
   pistola_silenciada, escopeta, antitanque, granada, mortero, lanzallamas, lanzagranadas, mina, claymore, trampa...).
   Con ella el juego, los bots y el sonido saben qué es.
-- `modo`: bala, proyectil, lanzar, colocar, carga, herramienta, observar, cuerpo, llama o mortero.
+- `modo`: bala, proyectil, lanzar, colocar, carga, herramienta, observar, cuerpo, llama, mortero, torpedo, carga_profundidad o erizo.
 - `nacion`: el ejército al que pertenece (informativo).
 - `sonido`, `sonido_recarga`, `sonido_explosion`, `sonido_vacio`: claves del catálogo de sonidos.
 - Especiales: `perdigones` (escopeta), `emplazada` (ametralladora que solo es precisa agachado o tumbada), `silenciada`,

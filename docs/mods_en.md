@@ -70,7 +70,7 @@ matters for a new historical weapon:
 - `base`: the generic family (fusil, carabina, subfusil, ametralladora, ametralladora_apoyo, precision, pistola,
   pistola_silenciada, escopeta, antitanque, granada, mortero, lanzallamas, lanzagranadas, mina, claymore, trampa...).
   With it, the game, the bots and the sound know what it is.
-- `modo`: bala, proyectil, lanzar, colocar, carga, herramienta, observar, cuerpo, llama or mortero.
+- `modo`: bala, proyectil, lanzar, colocar, carga, herramienta, observar, cuerpo, llama, mortero, torpedo, carga_profundidad or erizo.
 - `nacion`: the army it belongs to (for information).
 - `sonido`, `sonido_recarga`, `sonido_explosion`, `sonido_vacio`: keys from the sound catalogue.
 - Special fields: `perdigones` (shotgun), `emplazada` (a machine gun that is only accurate when crouching or prone),

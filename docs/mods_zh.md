@@ -61,7 +61,7 @@
 最简单是从相似武器出发。字段在 `data/datos/armas.json` 的 `_info` 中说明。新历史武器的关键：
 
 - `base`：通用类别（fusil、carabina、subfusil、ametralladora、ametralladora_apoyo、precision、pistola、pistola_silenciada、escopeta、antitanque、granada、mortero、lanzallamas、lanzagranadas、mina、claymore、trampa……）。游戏、机器人和音效靠它识别。
-- `modo`：bala、proyectil、lanzar、colocar、carga、herramienta、observar、cuerpo、llama 或 mortero。
+- `modo`：bala、proyectil、lanzar、colocar、carga、herramienta、observar、cuerpo、llama、mortero、torpedo、carga_profundidad 或 erizo。
 - `nacion`：所属军队（信息性）。
 - `sonido`、`sonido_recarga`、`sonido_explosion`、`sonido_vacio`：音效目录键。
 - 特殊字段：`perdigones`（霰弹枪）、`emplazada`（只有蹲下或卧倒才精准的机枪）、`silenciada`、`ruido`（枪声能传多少米）、`napalm`（{"radio", "duracion", "daño"}）、`antipersona`、`direccional`、`activacion` 和 `sin_explosion`（地雷与陷阱）。
