@@ -49,6 +49,9 @@ def otro(eq: str) -> str:
 KIT_DURACION = 150.0     # segundos que el equipo de un caído se queda en el suelo (1.4.11, issue 19; antes 45)
 
 
+PARTES_VISTA = 5
+
+
 class Simulacion:
 	def __init__(self, mapa: Mapa, modo=None, opciones: dict | None = None, semilla: int = 1):
 		self.mapa = mapa
@@ -438,6 +441,7 @@ class Simulacion:
 			return
 		self.t += dt
 		self.ticks += 1
+		self.nav.avanzar()                               # 1.4.12: las rutas de los bots, a trozos
 		if self.ia is not None:
 			try:
 				self.ia.paso(dt)
@@ -480,8 +484,9 @@ class Simulacion:
 			travesia.paso(self, dt)
 		if self.trucos and self.ticks % 5 == 0:
 			self._paso_trucos()
+		if self.ticks % 2 == 0:
+			self._percepcion(self.ticks // 2 % PARTES_VISTA)      # 1.4.12: repartido; a cada soldado se le mira cada 10 pasos
 		if self.ticks % 10 == 0:
-			self._percepcion()
 			# 1.4.11 (issue 19): 45 segundos no daban para llegar de oído y con cuidado bajo fuego.
 			for k in [k for k, kit in self.kits.items() if self.t - kit.t > KIT_DURACION]:
 				del self.kits[k]
@@ -1383,20 +1388,26 @@ class Simulacion:
 					vehiculos_fisica.reabastecer(v)
 
 	# ------------------------------------------------------------------ percepción
-	def _percepcion(self) -> None:
-		"""Qué enemigos tiene a la vista cada equipo. Solo con línea de visión, distancia y postura: nada de omnisciencia."""
+	def _percepcion(self, parte: int | None = None) -> None:
+		"""Qué enemigos tiene a la vista cada equipo. Solo con línea de visión, distancia y postura: nada de omnisciencia.
+
+		``parte``: solo una quinta parte de los soldados, para que una batalla grande no se pare cada tres pasos (1.4.12).
+		Los guardias de una misión de sigilo miran a todos a la vez, en la parte 0."""
 		vivos = [s for s in self.soldados.values() if s.vivo]
 		for eq in EQUIPOS:
 			det = self.detectados[eq]
-			for k in [k for k, hasta in det.items() if hasta < self.t]:
-				del det[k]
+			if not parte:
+				for k in [k for k, hasta in det.items() if hasta < self.t]:
+					del det[k]
 			mios = [s for s in vivos if s.equipo == eq]
 			vigilan = eq != getattr(self.modo, "equipo", eq) and getattr(self.modo, "sigilo", False) and not getattr(self.modo, "alarma", False)
 			cerca: dict = {}                                 # a qué distancia está el guardia que de verdad te ve o te oye
 			if vigilan:
+				if parte:
+					continue
 				self.visto_a = cerca
 			for e in vivos:
-				if e.equipo == eq:
+				if e.equipo == eq or (parte is not None and not vigilan and e.id % PARTES_VISTA != parte):
 					continue
 				if e.sumergido:
 					continue                             # 1.4.12: bajo el agua ni se le ve ni se le oye

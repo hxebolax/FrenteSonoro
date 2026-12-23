@@ -16,7 +16,18 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+import threading
 import time
+
+
+def _decir_alcance(puerto: int) -> None:
+	"""1.4.12: qué dirección dar a los amigos y si se llega desde Internet."""
+	from juego.red import alcance
+	try:
+		for linea in alcance.explicar(alcance.comprobar(puerto)):
+			print(linea, flush=True)
+	except Exception as e:                                   # nunca debe tumbar la partida
+		print(f"No se pudo mirar la dirección de Internet: {e}", flush=True)
 
 
 def main(argv=None) -> int:
@@ -52,6 +63,7 @@ def main(argv=None) -> int:
 	p.add_argument("--espectadores", type=int, default=8, help="Máximo de espectadores")
 	p.add_argument("--publicar", default="", help="Dirección del listado público donde anunciar este servidor")
 	p.add_argument("--sin-descubrimiento", action="store_true", help="No responder a las búsquedas de la red local")
+	p.add_argument("--sin-comprobar", action="store_true", help="No mirar al arrancar la dirección de Internet ni si se llega desde fuera")
 	p.add_argument("--listado", action="store_true", help="En vez de una partida, servir el listado público de servidores")
 	a = p.parse_args(argv)
 	if a.listado:
@@ -74,6 +86,8 @@ def main(argv=None) -> int:
 				 max_espectadores=a.espectadores, oleadas=a.oleadas, apoyo=a.apoyo, operacion=a.operacion, operacion_bando=a.operacion_bando)
 	hilo = s.arrancar(a.duracion)
 	print(f"{NOMBRE} {VERSION}: servidor en el puerto {s.puerto}. Mapas: {', '.join(mapas)}. Reglas: {s.reglas.get('nombre')}. Control+C para cerrar.", flush=True)
+	if not a.sin_comprobar and a.duracion is None:
+		threading.Thread(target=_decir_alcance, args=(s.puerto,), name="alcance", daemon=True).start()
 	try:
 		while hilo.is_alive():
 			time.sleep(0.5)

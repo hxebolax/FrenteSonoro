@@ -47,7 +47,6 @@ def _conducir(sim, ia, pilotos, segundos, hasta=None):
 	"""Cada paso, el cerebro de cada conductor decide su Entrada, como hace Comandante.paso con los bots."""
 	eventos = []
 	for _ in range(int(segundos / PASO)):
-		ia._campos_en_paso = 0
 		for s, c in pilotos:
 			v = sim.vehiculos[s.vehiculo] if s.vehiculo is not None else None
 			if v is not None:

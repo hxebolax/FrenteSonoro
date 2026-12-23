@@ -401,7 +401,71 @@ class Mapa:
 	def vision(self, p0, p1, humo: bool = True) -> bool:
 		if humo and self.humos and self.cruza_humo(p0, p1):
 			return False
-		return self.rayo(p0, p1, paso=3.0) is None
+		return self._despejado(p0, p1)
+
+	def _despejado(self, p0, p1) -> bool:
+		"""Lo mismo que ``rayo(p0, p1, paso=3.0) is None``, pero sin buscar el primer choque: al encontrar uno, acaba. Es lo
+		que más se calcula en una batalla grande, y así cuesta mucho menos (1.4.12)."""
+		x0, y0, z0 = p0[0], p0[1], p0[2]
+		dx, dy, dz = p1[0] - x0, p1[1] - y0, p1[2] - z0
+		largo = math.sqrt(dx * dx + dy * dy + dz * dz)
+		if largo < 1e-6:
+			return True
+		d = (dx, dy, dz)
+		rejilla, celda_ant = self._rejilla_ed, None
+		pasos = int(largo // 24) + 1
+		for i in range(pasos + 1):
+			t = i / pasos
+			celda = (int((x0 + dx * t) // 32), int((y0 + dy * t) // 32))
+			if celda == celda_ant:
+				continue
+			celda_ant = celda
+			for e in rejilla.get(celda, ()):
+				dentro0 = e.dentro(x0, y0) and e.z - 0.5 <= z0 <= e.techo
+				dentro1 = e.dentro(p1[0], p1[1]) and e.z - 0.5 <= p1[2] <= e.techo
+				if dentro0 and dentro1:
+					continue
+				if (dentro0 and z0 >= e.z + ALTURA_PLANTA - 0.6 and not dentro1) or (dentro1 and p1[2] >= e.z + ALTURA_PLANTA - 0.6 and not dentro0):
+					continue
+				th = _rayo_caja(p0, d, e.x0, e.y0, e.z - 5, e.x1, e.y1, e.techo, desde_dentro=dentro0)
+				if th is None:
+					continue
+				if e.brechas and (dentro0 or dentro1):
+					hx, hy = x0 + dx * th, y0 + dy * th
+					if z0 + dz * th < e.z + ALTURA_PLANTA and any(math.hypot(hx - b[0], hy - b[1]) < 1.8 for b in e.brechas):
+						continue
+				return False
+		rejilla, celda_ant = self._rejilla_ob, None
+		pasos = int(largo // 12) + 1
+		for i in range(pasos + 1):
+			t = i / pasos
+			celda = (int((x0 + dx * t) // 16), int((y0 + dy * t) // 16))
+			if celda == celda_ant:
+				continue
+			celda_ant = celda
+			for o in rejilla.get(celda, ()):
+				if _rayo_cilindro(p0, d, o) is not None:
+					return False
+		n, a, lado, borde = self.n, self.alturas, self.celda, self.n - 1.001
+		rejilla = self._rejilla_cr
+		pasos = max(2, int(largo / 3.0) + 1)
+		for i in range(1, pasos + 1):
+			t = i / pasos
+			x, y, z = x0 + dx * t, y0 + dy * t, z0 + dz * t
+			fx, fy = x / lado, y / lado
+			fx = 0.0 if fx < 0.0 else borde if fx > borde else fx
+			fy = 0.0 if fy < 0.0 else borde if fy > borde else fy
+			ix, iy = int(fx), int(fy)
+			tx, ty = fx - ix, fy - iy
+			j = iy * n + ix
+			h = (a[j] * (1 - tx) + a[j + 1] * tx) * (1 - ty) + (a[j + n] * (1 - tx) + a[j + n + 1] * tx) * ty
+			if rejilla:
+				cr = rejilla.get((int(x // CELDA_CRATER), int(y // CELDA_CRATER)))
+				if cr:
+					h += _hoyo(cr, x, y)
+			if z < h or (z < NIVEL_MAR and h < NIVEL_MAR and self.plataforma_en(x, y) is None):
+				return False
+		return True
 
 	# ------------------------------------------------------------------ 1.4.0: humo, destrucción y obras
 	def cruza_humo(self, p0, p1) -> bool:

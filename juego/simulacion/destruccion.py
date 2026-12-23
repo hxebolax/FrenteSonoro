@@ -67,8 +67,5 @@ class Destruccion:
 	def paso(self, dt: float) -> None:
 		if self._nav_sucia and self.sim.ticks % 15 == 0:
 			self._nav_sucia = False
-			nav = self.sim.nav
-			nav._costes.clear()
-			if self._campos_sucios:
-				getattr(nav, "_campos", {}).clear()
+			self.sim.nav.mapa_cambiado(self._campos_sucios)
 			self._campos_sucios = False

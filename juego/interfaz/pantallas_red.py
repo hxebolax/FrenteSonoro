@@ -27,6 +27,8 @@ class MenuMultijugador(Menu):
 
 	def __init__(self, app):
 		self.host = app.cfg.obtener("red.ultimo_servidor", "127.0.0.1")
+		self._comprobando = False
+		self._alcance: dict | None = None
 		self.puerto = int(app.cfg.obtener("red.puerto", 27960))
 		ops = [
 			Opcion(tr("Buscar partidas"), lambda: app.poner(MenuNavegador(app)),
@@ -40,6 +42,8 @@ class MenuMultijugador(Menu):
 				   tr("Entra sin jugar: oyes la partida pegado a un soldado o con el oyente libre.")),
 			Opcion(tr("Crear una partida en este equipo"), lambda: app.poner(MenuCrearServidor(app)),
 				   tr("Abre un servidor dentro del juego para jugar en tu red local, también cooperativo contra bots, y te une a él.")),
+			Opcion(tr("Qué dirección doy a mis amigos"), self._direccion,
+				   tr("Dice la dirección de este equipo en tu red y en Internet, y si se llega a tu servidor desde fuera. Tarda unos segundos.")),
 			Opcion(tr("Cerrar el servidor de este equipo"), self._cerrar, visible=lambda: partida.servidor_activo() is not None),
 			Opcion(tr("Repeticiones"), lambda: app.poner(MenuRepeticiones(app)), tr("Vuelve a oír tus partidas grabadas: pegado a cualquier soldado o con el oyente libre.")),
 			Opcion(tr("Mi progreso y estadísticas"), lambda: app.poner(MenuProgreso(app)), tr("Tu rango en cada ejército, insignias, estadísticas, clan y variantes de época de las armas.")),
@@ -70,6 +74,36 @@ class MenuMultijugador(Menu):
 		partida.parar_servidor()
 		self.decir(tr("Servidor cerrado."))
 
+	def _direccion(self):
+		"""1.4.12 (foro): en segundo plano, que la red puede tardar varios segundos."""
+		if self._comprobando:
+			self.decir(tr("Todavía lo estoy mirando."))
+			return
+		from ..red import alcance
+		s = partida.servidor_activo()
+		puerto = s.puerto if s else self.puerto
+		self._comprobando = True
+		self._alcance = None
+		self.decir(tr("Mirando tus direcciones. Tarda unos segundos."))
+
+		def mirar():
+			try:
+				self._alcance = alcance.comprobar(puerto, s is not None)
+			except Exception:
+				log.warning("No se pudo mirar la dirección", exc_info=True)
+				self._alcance = {}
+		partida.en_hilo(mirar)
+
+	def actualizar(self, dt):
+		super().actualizar(dt)
+		if self._comprobando and self._alcance is not None:
+			from ..red import alcance
+			self._comprobando = False
+			if self._alcance:
+				self.app.poner(Dialogo(self.app, tr("Qué dirección doy a mis amigos"), alcance.explicar(self._alcance)))
+			else:
+				self.decir(tr("No he podido mirarlo. Los detalles están en el registro."))
+
 	def _eventos(self):
 		from ..comunidad import progreso
 		ev = progreso.eventos_activos()
@@ -96,7 +130,8 @@ def ayuda_servidor() -> list[str]:
 			tr("Guerra persistente: --guerra europa o --guerra pacifico. Repeticiones: --grabar. Administración: --admin con una contraseña."),
 			tr("Operaciones encadenadas: --operacion con su identificador, por ejemplo overlord; con --operacion-bando A todos juntos en el bando que ataca."),
 			tr("Para salir en el listado público: --publicar con la dirección del listado. Los jugadores de tu red local lo encuentran solos."),
-			tr("Para jugar por Internet, abre el puerto TCP en tu router hacia el equipo del servidor."),
+			tr("Para jugar por Internet, abre el puerto TCP 27960 en tu router hacia el equipo del servidor. Al arrancar, el servidor dice qué dirección dar a tus amigos y si se llega desde fuera."),
+			tr("Si tu compañía comparte la dirección entre varios clientes, abrir puertos no sirve: pídele una dirección pública propia o usad todos una red privada como Tailscale. El manual lo explica paso a paso."),
 			tr("Los jugadores se unen con Multijugador, Buscar partidas, o poniendo la dirección y el puerto.")]
 
 

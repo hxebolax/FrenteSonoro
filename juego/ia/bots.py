@@ -221,7 +221,6 @@ class Comandante:
 			self.adaptativa.paso(dt)
 		self.doctrina.paso(dt)
 		self._rutas_en_paso = 0
-		self._campos_en_paso = 0
 		sim = self.sim
 		for sid, c in list(self.cerebros.items()):
 			s = sim.soldados.get(sid)
@@ -1393,16 +1392,10 @@ class Comandante:
 			# 1.4.7: un vehículo (el camión que va al puesto, la lancha a la orilla) ya no cruza en línea recta el pueblo
 			# o el bosque que tiene delante: sigue el campo de flujo hasta el mismo destino.
 			hacia = (c.destino[0], c.destino[1])
-			if not sim.nav.tiene_campo(hacia, loc):
-				if self._campos_en_paso >= 1:
-					return c.destino
-				self._campos_en_paso += 1
 		else:
 			hacia = (round(c.destino[0] / 150) * 150, round(c.destino[1] / 150) * 150)
-			if not sim.nav.tiene_campo(hacia, loc):
-				if self._campos_en_paso >= 1:
-					return c.destino                  # este paso ya se ha calculado un campo nuevo: de momento, en línea recta
-				self._campos_en_paso += 1
+		if not sim.nav.pedir_campo(hacia, loc):
+			return c.destino                          # se está calculando a trozos (1.4.12): de momento, en línea recta
 		if loc == "pie":
 			p = sim.nav.paso_campo_recto(s.pos[0], s.pos[1], hacia, loc, adelanto=3)   # sin recortar por un seto (1.4.12)
 		else:

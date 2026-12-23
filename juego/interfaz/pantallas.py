@@ -1586,7 +1586,12 @@ def mostrar_perfil(app) -> None:
 
 class MenuAyuda(Menu):
 	def __init__(self, app):
-		ops = [Opcion(tr("Abrir el manual en el navegador"), lambda: self._abrir_doc("manual.html"),
+		from . import lo_basico
+		ops = [Opcion(tr("Lo básico en una página"), lambda: app.poner(Dialogo(app, tr("Lo básico en una página"), lo_basico.lineas(app))),
+					  tr("Las pocas teclas que hacen falta para empezar a jugar, con sus botones en el mando. Una por línea.")),
+			   Opcion(tr("Por dónde empezar"), lambda: app.poner(Dialogo(app, tr("Por dónde empezar"), lo_basico.empezar())),
+					  tr("Qué tutoriales, misiones y campañas conviene jugar primero.")),
+			   Opcion(tr("Abrir el manual en el navegador"), lambda: self._abrir_doc("manual.html"),
 					  tr("Abre el manual completo en tu navegador, con encabezados para saltar entre los apartados.")),
 			   Opcion(tr("Lista de teclas"), self._teclas, tr("Todas las teclas de la partida, por situación, para leer aquí línea a línea.")),
 			   Opcion(tr("Novedades de esta versión"), lambda: self._abrir_doc("novedades.html"), tr("Lo nuevo de esta versión, en el navegador.")),
