@@ -371,6 +371,7 @@ class Banco:
 		self.entradas = {e["clave"]: e for e in catalogo()}
 		self.faltan: list[str] = []
 		self.prestados: list[str] = []
+		self.ignorados: list[str] = []               # archivos del pack que no suenan nunca (nombre desconocido o tapado)
 		self.rutas: dict = {}
 		self.rng = random.Random()
 		self.armas_variadas = False                  # audio.tomas_variadas_armas
@@ -390,15 +391,16 @@ class Banco:
 		self._empezar("arranque", avisar=False, hilos=self.HILOS_ARRANQUE)
 		self.esperar()
 
-	def recargar(self, pack: str | None = None, motivo: str = "pack") -> bool:
+	def recargar(self, pack: str | None = None, motivo: str = "pack", forzar: bool = False) -> bool:
 		"""Vuelve a preparar los sonidos en segundo plano, sin congelar el juego: otro pack, otra ecualización u otro
 		ajuste de agudos por oído (motivo «pack», «ecualizacion» u «oido»). Si ya había una carga en marcha, se cancela
-		y empieza esta. False si no hay nada que cambiar."""
+		y empieza esta. False si no hay nada que cambiar. Con ``forzar`` se vuelve a leer todo del disco aunque el pack sea
+		el mismo: es para quien está haciendo un pack y acaba de cambiar sus archivos (foro, 1.4.12)."""
 		if pack is not None:
 			self.pack = pack
-		if (self.pack, self._ajustes()) == self._objetivo:
+		if not forzar and (self.pack, self._ajustes()) == self._objetivo:
 			return False
-		self._empezar(motivo, avisar=True)
+		self._empezar(motivo, avisar=True, releer=forzar)
 		return True
 
 	def cargando(self) -> bool:
@@ -471,7 +473,7 @@ class Banco:
 			except Exception:
 				log.exception("Fallo al avisar de la carga de sonidos")
 
-	def _empezar(self, motivo: str, avisar: bool, hilos: int | None = None) -> None:
+	def _empezar(self, motivo: str, avisar: bool, hilos: int | None = None, releer: bool = False) -> None:
 		self.cancelar()
 		self._n_cargas += 1
 		c = _Carga(self._n_cargas, self.pack, self._ajustes(), motivo, avisar, hilos or self.HILOS)
@@ -480,9 +482,9 @@ class Banco:
 									 and k not in self.AMBIENTES_SITUADOS}
 		c.claves_estereo = set(self.motor.claves_estereo)
 		c.entradas = self.entradas
-		c.puesto = dict(self._puesto)
+		c.puesto = {} if releer else dict(self._puesto)
 		c.variantes = dict(self.variantes)
-		c.formas = dict(self._formas) if getattr(self.motor, "conservar_formas", False) else {}
+		c.formas = dict(self._formas) if getattr(self.motor, "conservar_formas", False) and not releer else {}
 		self._carga = c
 		self._objetivo = (c.pack, c.ajustes)
 		threading.Thread(target=self._trabajar, args=(c,), name="carga-sonidos", daemon=True).start()
@@ -567,7 +569,22 @@ class Banco:
 				continue
 			lista = self._buscar(indice, pack if con_pack else None, mods_pack, mods_sonidos, serie, clave, entradas, prestados)
 			grupos.append((clave, [str(a) for a in lista]))
-		return {"entradas": entradas, "grupos": grupos, "prestados": prestados}
+		ignorados = self._ignorados(indice(pack), entradas) if con_pack else []
+		return {"entradas": entradas, "grupos": grupos, "prestados": prestados, "ignorados": ignorados}
+
+	@staticmethod
+	def _ignorados(ind: "_Indice", entradas: dict) -> list[str]:
+		"""Los archivos de un pack que no van a sonar nunca: los que no se llaman como ningún sonido (cerrojo_kar98k_2.ogg,
+		con un solo guion bajo) y los tapados por otro igual con otra extensión (cerrojo.wav junto a cerrojo.ogg)."""
+		claves = {k.lower() for k, e in entradas.items() if not e.get("sintetico")}
+		out = []
+		for nombre in sorted(ind.nombres):
+			raiz, ext = os.path.splitext(nombre.lower())
+			if raiz.split("__")[0] not in claves:
+				out.append(nombre)
+			elif "__" not in raiz and any(raiz + x in ind.exactos for x in EXTENSIONES[:EXTENSIONES.index(ext)]):
+				out.append(nombre)
+		return out
 
 	@staticmethod
 	def _toma(clave: str, i: int) -> str:
@@ -693,6 +710,9 @@ class Banco:
 				self.variantes.pop(clave, None)
 		self.entradas = plan["entradas"]
 		self.prestados = plan["prestados"]
+		self.ignorados = plan["ignorados"]
+		if self.ignorados:
+			log.warning("Archivos del pack %s que no suenan (nombre desconocido o tapado por otra extensión): %s", c.pack, ", ".join(self.ignorados))
 		self.rutas = {n: f[0][0] for n, f in self._puesto.items() if not f[0][0].startswith(("sint:", "sust:"))}
 		self.faltan = [g[0] for g in plan["grupos"] if str((self._puesto.get(g[0]) or (("",),))[0][0]).startswith("sust:")]
 		if self.faltan:

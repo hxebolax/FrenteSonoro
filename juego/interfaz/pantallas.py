@@ -509,6 +509,8 @@ def menu_opciones(app) -> None:
 			casilla(tr("Música"), "audio.musica_activa", tr("Activa o quita la música de los menús y de la partida. La música cambia según lo que pasa: calma, tensión o combate.")),
 			ajuste(tr("Pack de sonidos"), packs, cfg.obtener("audio.pack_sonidos"), _cambiar_pack(app),
 				   tr("Los packs están en data, sonidos, packs. Lo que un pack no trae suena con los de serie.")),
+			Opcion(tr("Volver a leer los archivos del pack"), lambda: app.banco.recargar(forzar=True),
+				   tr("Para quien hace un pack: si has añadido o cambiado archivos con el juego abierto, los carga sin cerrarlo y dice cuáles no suenan por su nombre.")),
 			ajuste(tr("Motor de sonido"), [("auto", tr("automático")), ("openal", tr("envolvente binaural con OpenAL")), ("estereo", tr("estéreo sencillo"))],
 				   cfg.obtener("audio.motor"), poner("audio.motor"), tr("El envolvente distingue delante y detrás con auriculares. Se aplica al volver a abrir el juego.")),
 			casilla(tr("HRTF binaural"), "audio.hrtf", tr("Desactívalo si usas altavoces. Se aplica al volver a abrir el juego.")),

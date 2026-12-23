@@ -600,6 +600,7 @@ class DialogoSonidosPack(wx.Dialog):
 			("detener", "&Detener", "Corta el sonido que esté sonando."),
 			("sustituir", "&Añadir o sustituir...", "Elige un archivo de sonido; sustituye en el pack lo que hubiera de esa clave."),
 			("variante", "Añadir &variante...", "Elige un archivo de sonido y lo añade como una versión más de esa clave."),
+			("arma", "Sonido &propio de un arma...", "Pone un cerrojo, una recarga, un disparo o el sonido al vaciar el cargador a un arma sola, sin tocar las demás."),
 			("quitar", "&Quitar del pack", "Borra del pack los archivos de esa clave; volverá a sonar el de serie. Pide confirmación."),
 			("resumen", "Resume&n", "Informe de lo que trae y lo que no trae el pack."),
 		):
@@ -637,6 +638,29 @@ class DialogoSonidosPack(wx.Dialog):
 			raise modelo.ErrorEdicion("Elige un sonido de la lista.")
 		return self.estados[i]
 
+	def _sonido_de_arma(self) -> None:
+		"""Tres preguntas seguidas: qué arma, qué sonido y qué archivo. El nombre del archivo lo pone el editor."""
+		from editor.accesibilidad import voz
+		armas = self.contenido.armas_con_nombre(self.data)
+		with wx.SingleChoiceDialog(self, "Elige el &arma:", "Sonido propio de un arma", [f"{n} ({i})" for i, n in armas]) as d:
+			if d.ShowModal() != wx.ID_OK:
+				return
+			arma = armas[d.GetSelection()][0]
+		tipos = self.contenido.SONIDOS_DE_ARMA
+		with wx.SingleChoiceDialog(self, "Elige el &sonido:", "Sonido propio de un arma", [t for _c, t in tipos]) as d:
+			if d.ShowModal() != wx.ID_OK:
+				return
+			clave = f"{tipos[d.GetSelection()][0]}_{arma}"
+		with wx.FileDialog(self, f"Archivo de sonido para {clave}", wildcard=self.contenido.FILTRO_AUDIO, style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST) as fd:
+			if fd.ShowModal() != wx.ID_OK:
+				return
+			origen = fd.GetPath()
+		destino = self.contenido.poner_sonido(self.carpeta, clave, origen)
+		self.filtro.SetSelection(1)              # «Los que trae el pack»: ahí está el nuevo
+		self.rellenar(clave)
+		self.lista.SetFocus()
+		voz.hablar(f"Copiado como {destino.name}.")
+
 	def _ejecutar(self, accion: str) -> None:
 		from editor import audio
 		from editor.accesibilidad import voz
@@ -647,6 +671,9 @@ class DialogoSonidosPack(wx.Dialog):
 				return
 			if accion == "resumen":
 				mostrar_informe(self, f"Resumen del pack {self.carpeta.name}", self.contenido.resumen_pack(self.carpeta, self.data))
+				return
+			if accion == "arma":
+				self._sonido_de_arma()
 				return
 			e = self._elegido()
 			if accion in ("escuchar", "serie"):

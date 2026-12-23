@@ -54,6 +54,12 @@ Todos los cambios importantes de Frente Sonoro se anotan aquí. El formato sigue
 - Revisión completa del chino, de gxmygm-stack (petición de cambio 21). Los mapas que solo existen dentro de una campaña también se traducen.
 - 17 sonidos nuevos en los dos packs (bucear, erizo, casco, embestida, cañonero, MK 108...). Suena el cerrojo de la De Lisle. Los menús callan en «Aprender los sonidos» y en el Arsenal.
 
+### Packs de sonidos y editor (foro, Def-Leppard y andres-jfsdl1827312)
+
+- `Banco.recargar(forzar=True)` y Opciones, «Volver a leer los archivos del pack»: al añadir archivos al pack que ya estaba elegido, no se leían hasta reabrir el juego. Se avisa de los archivos que no suenan (nombre desconocido o tapado por otra extensión).
+- Editor: «Sonido propio de un arma»; la cobertura y el resumen de un pack reconocen esos sonidos, que antes salían como «el juego no los usa». La lista de «base» solo ofrece familias.
+- Preguntas frecuentes en el manual; licencias y nombres de archivo en la guía de packs.
+
 ### Correcciones
 
 - La baliza y el aviso de los objetivos navales; el bucle del motor del helicóptero de dos rotores, que tenía un salto.

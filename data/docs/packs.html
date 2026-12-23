@@ -34,7 +34,15 @@
 <li><code>vacio_m1_garand.ogg</code>: lo que suena al vaciar el cargador, solo con el Garand (sustituye a su «ping»). Cualquier arma puede tener el suyo.</li>
 <li><code>disparo_m1_garand.ogg</code>: el disparo, solo con esa arma.</li>
 </ul>
-<p>Las tomas también valen: <code>cerrojo_mosin_nagant__2.ogg</code>. Si el arma tiene un arma base (por ejemplo, un fusil de precisión que deriva del fusil normal), el sonido del arma base vale para ella si no tiene el suyo. Basta con poner el archivo en el pack: el juego lo encuentra solo al cargarlo.</p>
+<p>También se puede dar a una familia entera: <code>cerrojo_precision.ogg</code> suena con todos los fusiles de precisión que no tengan el suyo. Un arma concreta no hereda el de otra: el Mosin-Nagant con visor es otra arma (<code>mosin_pu</code>) y lleva su propio archivo.</p>
+<p>Las tomas de más van con dos guiones bajos: <code>cerrojo_mosin_nagant__2.ogg</code>. Con uno solo, el juego no conoce el archivo. De fábrica cada arma usa solo su primera toma; para que las alterne, activa «Tomas distintas en cada disparo» en Opciones, Sonido y música.</p>
+<p>En el editor, la ventana de los sonidos del pack tiene el botón «Sonido propio de un arma»: eliges el arma, el sonido y tu archivo, y el editor le pone el nombre.</p>
+<h3 id="no-suena">He puesto un archivo y no suena</h3>
+<ul>
+<li>Con el juego abierto, usa Opciones, Sonido y música, «Volver a leer los archivos del pack». El juego lee la carpeta al abrirse y al cambiar de pack, no mientras juegas. Al acabar dice qué archivos no suenan por su nombre.</li>
+<li>Mira que no haya otro con el mismo nombre y otra extensión: si están <code>cerrojo.ogg</code> y <code>cerrojo.wav</code>, suena el OGG. El orden es OGG, WAV, FLAC y MP3.</li>
+<li>Trabaja en un pack tuyo, nunca dentro de «Grabaciones reales (CC0)»: al actualizar, el juego devuelve los archivos de serie a su estado original.</li>
+</ul>
 <h3>Dónde ver las claves</h3>
 <p>La lista completa de claves, con lo que significa cada sonido, está en <code>data\sonidos\catalogo.json</code>, y los archivos de <code>data\sonidos\serie</code> se llaman como sus claves. Escribe la clave tal cual: en minúsculas, con guiones bajos. En el juego compilado el catálogo va protegido (catalogo.fsd): ábrelo con el editor (FrenteSonoroEditor.exe) o consulta la copia legible en el repositorio del proyecto en GitHub. El editor también crea packs nuevos (menú Nuevo, Pack de sonidos) y tiene una ventana para ver qué sonidos trae un pack, escucharlos y añadir, sustituir o quitar archivos. Dentro del juego, «Aprender los sonidos» reproduce cada sonido con su descripción, lo que ayuda a saber qué estás sustituyendo. El catálogo de serie tiene 282 sonidos; todos se pueden cambiar con un pack salvo las 20 señales de orientación. Los mods pueden añadir sonidos nuevos al catálogo.</p>
 <h3>Consejos para los sonidos</h3>
@@ -54,6 +62,7 @@
 <li>Para volver a los sonidos generados por síntesis, elige «Sonidos generados»; para volver a las grabaciones reales, «Grabaciones reales (CC0)».</li>
 </ol>
 <h3>Compartir un pack</h3>
+<p>¿Cómo sé qué licencia tiene un sonido? Tiene que decirlo la página de donde lo bajas. Si no lo dice con claridad, no lo pongas en un pack que vayas a repartir: que se pueda descargar no quiere decir que se pueda compartir. Los sonidos sacados de otros juegos tampoco valen, aunque estén en una página de mods. Lo más sencillo es buscar en Freesound y filtrar por la licencia CC0 (Creative Commons 0). Guarda la dirección y el autor de cada uno.</p>
 <p>Usa solo sonidos que hayas hecho tú o con una licencia que permita compartirlos, como CC0 o CC BY, y pon en <code>pack.json</code> la licencia y el autor. Si la licencia pide citar a alguien, cítalo en la descripción o en un archivo de texto dentro de la carpeta. El pack de ejemplo es CC0: sus sonidos se hicieron por síntesis por modelado físico con el Generador de Sonidos Extendidos y no contienen grabaciones.</p>
 
 <h2 id="musica">Tu propia música</h2>

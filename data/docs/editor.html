@@ -68,7 +68,7 @@ kbd { font-family: inherit; font-weight: bold; }
 <ul>
 <li><strong>Arma nueva</strong>: identificador, nombre, familia (base), ejército (nación) y modo de disparo.
 <ul>
-<li>La <strong>familia</strong> es el arma genérica de la que sale: fusil, carabina, subfusil, ametralladora, mortero, lanzallamas, escopeta... Se copian todos sus valores y se le pone «base». Cada ejército usa su arma en lugar de la genérica. Elige «ninguna» para crear un arma genérica nueva.</li>
+<li>La <strong>familia</strong> es el arma genérica de la que sale: fusil, carabina, subfusil, ametralladora, mortero, lanzallamas, escopeta... Se copian todos sus valores y se le pone «base». Cada ejército usa su arma en lugar de la genérica. Elige «ninguna» para crear un arma genérica nueva. En «base» va siempre una familia, nunca un arma concreta ni ella misma: el Lee-Enfield lleva «fusil», no «lee_enfield_no4». Los valores se copian al crear el arma; cambiar «base» después no los vuelve a copiar.</li>
 <li>La <strong>nación</strong> es el ejército al que pertenece (informativo).</li>
 <li>Hay doce modos: bala, proyectil, lanzar, colocar, herramienta, observar, cuerpo (cuchillo y golpes), carga (explosivos que se colocan y se detonan), llama (lanzallamas), mortero (tiro en parábola), torpedo (el del submarino, a ras de agua) y carga_profundidad (las cargas del destructor, que estallan bajo el agua). Con una familia elegida, «el de la familia» usa el suyo; sin familia, se copia un arma del mismo modo.</li>
 </ul></li>
@@ -211,6 +211,7 @@ kbd { font-family: inherit; font-weight: bold; }
 <li><strong>Escuchar</strong> (<kbd>Alt+E</kbd>, o <kbd>Intro</kbd> en la lista): reproduce el del pack, o el de serie si el pack no lo trae. <strong>Escuchar el de serie</strong> (<kbd>Alt+R</kbd>) y <strong>Detener</strong> (<kbd>Alt+D</kbd>).</li>
 <li><strong>Añadir o sustituir</strong> (<kbd>Alt+A</kbd>): eliges un archivo de sonido y se copia al pack con el nombre de la clave, quitando lo que hubiera.</li>
 <li><strong>Añadir variante</strong> (<kbd>Alt+V</kbd>): lo copia como una versión más de esa clave.</li>
+<li><strong>Sonido propio de un arma</strong> (<kbd>Alt+P</kbd>): pregunta el arma, el sonido (cerrojo, recarga, al vaciar el cargador o disparo) y el archivo, y lo pone solo para esa arma.</li>
 <li><strong>Quitar del pack</strong> (<kbd>Alt+Q</kbd>): borra del disco los archivos de esa clave en el pack. Pide confirmación.</li>
 <li><strong>Resumen</strong> (<kbd>Alt+N</kbd>): informe de lo que trae y lo que no trae el pack, y de los archivos que no corresponden a ninguna clave.</li>
 </ul>

@@ -129,6 +129,30 @@ def crear_pack(identificador_pack: str, nombre: str, autor: str = "", version: s
 	return Path(cifrado.escribir_json(carpeta / f"pack{LEGIBLE}", info, cifrado=cifrado.COMPILADO if protegido is None else protegido))
 
 
+SONIDOS_DE_ARMA = (("cerrojo", "Cerrojo"), ("recarga", "Recarga"), ("vacio", "Al vaciar el cargador"), ("disparo", "Disparo"))
+
+
+def armas_con_nombre(data=None) -> list[tuple[str, str]]:
+	"""(identificador, nombre) de cada arma, de serie y de los mods activos, por orden alfabético."""
+	armas = dict(cifrado.leer_json(_data(data) / "datos" / f"armas{LEGIBLE}") or {})
+	try:
+		from juego.simulacion import datos
+		if data is None:
+			armas = datos.armas()
+	except Exception:
+		log.warning("No se pudieron leer las armas de los mods", exc_info=True)
+	return sorted(((k, str(a.get("nombre", k))) for k, a in armas.items() if isinstance(a, dict)), key=lambda x: x[1].lower())
+
+
+def claves_por_arma(carpeta_pack: Path, data=None) -> list[tuple[str, str]]:
+	"""(clave, descripción) de los sonidos que el pack da a un arma sola: cerrojo_mosin_nagant, recarga_kar98k..."""
+	catalogo = {s["clave"] for s in catalogo_sonidos(data)}
+	posibles = {f"{s}_{a}": f"{t}, solo con {n}" for a, n in armas_con_nombre(data) for s, t in SONIDOS_DE_ARMA}
+	bases = {p.stem.lower().split("__")[0] for p in Path(carpeta_pack).iterdir()
+			 if p.suffix.lower() in EXTENSIONES_AUDIO} if Path(carpeta_pack).is_dir() else set()
+	return [(b, posibles[b]) for b in sorted(bases) if b in posibles and b not in catalogo]
+
+
 def cobertura_pack(carpeta_pack: Path, data=None) -> list[EstadoSonido]:
 	"""El estado de cada clave del catálogo con este pack, en el orden del catálogo."""
 	serie = _data(data) / "sonidos" / "serie"
@@ -137,12 +161,14 @@ def cobertura_pack(carpeta_pack: Path, data=None) -> list[EstadoSonido]:
 		clave = s["clave"]
 		salida.append(EstadoSonido(clave, s.get("grupo", ""), s.get("descripcion", ""), archivos_de_clave(Path(carpeta_pack), clave),
 								   archivos_de_clave(serie, clave), bool(s.get("sintetico"))))
+	for clave, texto in claves_por_arma(carpeta_pack, data):
+		salida.append(EstadoSonido(clave, "armas", texto, archivos_de_clave(Path(carpeta_pack), clave)))
 	return salida
 
 
 def archivos_sobrantes(carpeta_pack: Path, data=None) -> list[Path]:
 	"""Sonidos del pack que no corresponden a ninguna clave del catálogo (el juego no los usa)."""
-	claves = {s["clave"] for s in catalogo_sonidos(data)}
+	claves = {s["clave"] for s in catalogo_sonidos(data)} | {c for c, _t in claves_por_arma(carpeta_pack, data)}
 	salida = []
 	for p in sorted(Path(carpeta_pack).iterdir()) if Path(carpeta_pack).is_dir() else []:
 		if p.suffix.lower() not in EXTENSIONES_AUDIO:

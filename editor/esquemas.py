@@ -142,6 +142,20 @@ def ids_conocidos(data: Path | None, nombre: str, ruta=None, todos_los_mods: boo
 	return salida
 
 
+def familias_conocidas(data: Path | None, nombre: str, ruta=None) -> tuple[str, ...] | None:
+	"""Las armas o los vehículos genéricos, los únicos que valen en «base». Con un arma concreta (el Lee-Enfield, por
+	ejemplo) el juego no sabría qué es: ni los bots, ni las heridas, ni el cambio por la de cada ejército (foro, 1.4.12)."""
+	todos = ids_conocidos(data, nombre, ruta)
+	if not todos:
+		return None
+	fichas: dict = {}
+	for carpeta in [Path(data), *(m for m in [raiz_mod(ruta)] if m is not None)]:
+		d = leer(carpeta / "datos" / f"{nombre}{LEGIBLE}")
+		if isinstance(d, dict):
+			fichas.update(d)
+	return tuple(sorted(k for k in todos if isinstance(fichas.get(k), dict) and not isinstance(fichas[k].get("base"), str)))
+
+
 def papeles_vehiculo(data: Path | None, ruta=None) -> set[str]:
 	"""Los papeles que cada ejército convierte en su vehículo («antiaereo_ligero», «moto»...): también valen como tipo."""
 	out: set[str] = set()
@@ -737,7 +751,7 @@ def enumeracion(tipo: str, ruta: tuple, data: Path | None, archivo: Path | None 
 	if tipo in (modelo.ARMAS, modelo.VEHICULOS) and len(ruta) == 2:
 		nombre = "armas" if tipo == modelo.ARMAS else "vehiculos"
 		if clave == "base":
-			return ids(nombre)
+			return familias_conocidas(data, nombre, archivo)      # solo genéricas: un arma concreta no vale de familia
 		if clave == "modelo" and tipo == modelo.VEHICULOS:
 			return ids("vehiculos")
 		if clave == "nacion":

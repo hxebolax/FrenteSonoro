@@ -54,6 +54,12 @@ All important changes to Sound Front are recorded here. The format follows the i
 - Complete review of the Chinese, by gxmygm-stack (pull request 21). Maps that only exist inside a campaign are translated too.
 - 17 new sounds in both packs (diving, hedgehog, hull, ramming, gunship, MK 108...). The De Lisle bolt can be heard. Menus are silent in "Learn the sounds" and the Arsenal.
 
+### Sound packs and editor (forum, Def-Leppard and andres-jfsdl1827312)
+
+- `Banco.recargar(forzar=True)` and Options, "Read the pack files again": files added to the pack already selected were not read until the game was reopened. Files that never sound (unknown name, or hidden by another extension) are announced.
+- Editor: sound for one weapon; a pack's coverage and summary recognise those sounds, which used to be listed as "not used by the game". The "base" list only offers families.
+- Frequently asked questions in the manual; licenses and file names in the packs guide.
+
 ### Fixes
 
 - The beacon and the announcement of naval objectives; the engine loop of the twin-rotor helicopter, which had a jump.

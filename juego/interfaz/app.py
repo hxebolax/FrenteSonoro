@@ -126,6 +126,9 @@ class App:
 			texto = {"pack": tr("Pack cargado."), "oido": tr("Ajuste de agudos de cada oído aplicado.")}.get(motivo, tr("Ecualización aplicada."))
 			if motivo == "pack":
 				self.sonar("ui_aceptar")
+				malos = getattr(self.banco, "ignorados", [])
+				if malos:
+					texto += " " + tr("Archivos del pack que no suenan, por su nombre: {n}. {lista}.").format(n=len(malos), lista=", ".join(malos[:5]))
 		self.__dict__.setdefault("_avisos_sonidos", []).append(texto)
 
 	def _opcion_cambiada(self, clave: str, valor) -> None:
