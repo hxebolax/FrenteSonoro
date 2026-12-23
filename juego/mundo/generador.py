@@ -139,6 +139,15 @@ class _Generador:
 			self.ocupado.append((vx, vy, 0.1 * T))
 		return h
 
+	def fondo(self, h: np.ndarray) -> None:
+		"""1.4.12: «fondo» en la ficha ahonda el mar (en metros; sin él, el mar de siempre, de 14 a 18). Cerca de la orilla
+		no cambia: solo baja lo que ya tenía más de 6 metros."""
+		fondo = float(self.f.get("fondo", 0) or 0)
+		hondo = float(-h.min())
+		if fondo <= hondo or hondo <= 7:
+			return
+		h[:] = np.where(h < -6.0, -6.0 + (h + 6.0) * (min(fondo, 200.0) - 6.0) / (hondo - 6.0), h)
+
 	def bases(self, h: np.ndarray) -> None:
 		T, f = self.T, self.f
 		self.base = {}
@@ -155,6 +164,9 @@ class _Generador:
 			if eq == "A" and self.naval_A:
 				continue
 			x, y = b["pos"]
+			if self.f.get("mar_abierto"):
+				b["z"] = 0.0                                  # 1.4.12: ni un islote; solo se aparece en los barcos
+				continue
 			if self.bioma == "islas":
 				self._isla(h, x, y, 160)
 			b["z"] = self._aplanar(h, x, y, 50)
@@ -207,6 +219,8 @@ class _Generador:
 					self.flags[-1]["dueño"] = "B"
 		for b in self.flags:
 			x, y = b["pos"]
+			if f.get("mar_abierto"):
+				continue                                      # 1.4.12: en alta mar la bandera es solo un punto del agua
 			if self.bioma == "islas":
 				self._isla(h, x, y, 110 + self.rng.uniform(0, 50))
 			if h[int(y / CELDA), int(x / CELDA)] < 1.5 and self.bioma != "islas":
@@ -771,6 +785,7 @@ class _Generador:
 		for t in self.towns:
 			self._aplanar(h, t["pos"][0], t["pos"][1], 60)
 		self.pasillos_pistas(h)
+		self.fondo(h)
 		sup = self.superficies(h)
 		self.caminos(h, sup)
 		mapa = Mapa(self.f, self.T, CELDA, [round(float(v), 2) for v in h.ravel()], [int(v) for v in sup.ravel()])

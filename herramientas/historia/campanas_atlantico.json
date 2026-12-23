@@ -1,0 +1,1042 @@
+{
+ "campanas": [
+  {
+   "id": "ww2_atlantico_alemania",
+   "orden": 27,
+   "guerra": "segunda_guerra",
+   "nacion": "alemania",
+   "nombre": {
+    "es": "Los que no volvieron",
+    "en": "The Ones Who Never Came Back"
+   },
+   "misiones": [
+    {
+     "mapa": {
+      "id": "atl_sc7",
+      "nombre": "Al este de Rockall",
+      "descripcion": "Octubre de 1940. Mar abierto a la luz de la luna, al oeste de Escocia.",
+      "guerra": "segunda_guerra",
+      "bioma": "islas",
+      "tamano": 2400,
+      "relieve": 0.1,
+      "semilla": 1940,
+      "mar_abierto": true,
+      "fondo": 110,
+      "portaaviones": false,
+      "aviacion": false,
+      "armada": false,
+      "blindados": false,
+      "logistica": false,
+      "vegetacion": 0,
+      "num_pueblos": 0,
+      "vehiculos": [],
+      "secretos": [],
+      "banderas": [
+       {
+        "nombre": "Rockall",
+        "pos": [
+         300,
+         2000
+        ],
+        "dueño": "neutral"
+       }
+      ],
+      "equipos": {
+       "A": {
+        "nombre": "Alemania",
+        "nacion": "alemania"
+       },
+       "B": {
+        "nombre": "Reino Unido",
+        "nacion": "reino_unido"
+       }
+      },
+      "zonas": [
+       {
+        "nombre": "Rockall",
+        "x": 300,
+        "y": 2000,
+        "radio": 260,
+        "ambiente": "mar",
+        "descripcion": "Hacia allí queda Rockall, un peñasco solo en medio del océano."
+       },
+       {
+        "nombre": "La ruta a Lorient",
+        "x": 2050,
+        "y": 300,
+        "radio": 260,
+        "ambiente": "mar",
+        "descripcion": "El rumbo de vuelta a la base, en la Bretaña ocupada."
+       }
+      ]
+     },
+     "plantilla": "intercepcion",
+     "equipo": "A",
+     "dificultad": "normal",
+     "semilla": 7001,
+     "bots": {
+      "A": 2,
+      "B": 0
+     },
+     "hora": "noche",
+     "clima": "viento",
+     "clase_recomendada": "asalto",
+     "objetivos": [
+      {
+       "tipo": "llegar",
+       "convoy": true,
+       "radio": 260
+      },
+      {
+       "tipo": "destruir_vehiculos",
+       "cantidad": 3,
+       "barcos": "mercantes"
+      },
+      {
+       "tipo": "sobrevivir",
+       "segundos": 120
+      }
+     ],
+     "travesia": {
+      "asdic": 0.38,
+      "barco": {
+       "tipo": "u_boot_viib",
+       "nombre": "U-99",
+       "pos": [
+        620,
+        1250
+       ],
+       "rumbo": 90
+      },
+      "convoy": {
+       "equipo": "B",
+       "pos": [
+        1250,
+        700
+       ],
+       "rumbo": 10,
+       "columnas": 3,
+       "nudos": 7,
+       "ruta": [
+        [
+         1300,
+         1900
+        ],
+        [
+         900,
+         1950
+        ],
+        [
+         900,
+         600
+        ],
+        [
+         1300,
+         600
+        ]
+       ],
+       "barcos": [
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Empire Miniver"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Niritos"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Fiscus"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Empire Brigade"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Thalia"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Snefjeld"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Clintonia"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Assyrian"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Creekirk"
+        }
+       ]
+      },
+      "escoltas": [
+       {
+        "tipo": "balandra_stork",
+        "nombre": "Leith"
+       },
+       {
+        "tipo": "balandra_stork",
+        "nombre": "Fowey"
+       },
+       {
+        "tipo": "corbeta_flower",
+        "nombre": "Bluebell"
+       }
+      ]
+     },
+     "nombre": {
+      "es": "La noche de las luces",
+      "en": "The Night of the Lights"
+     },
+     "capitulo": {
+      "es": "Capítulo 1",
+      "en": "Chapter 1"
+     }
+    },
+    {
+     "mapa": {
+      "id": "atl_hx112",
+      "nombre": "Al sureste de Islandia",
+      "descripcion": "Marzo de 1941. Mar profundo y frío, de noche.",
+      "guerra": "segunda_guerra",
+      "bioma": "islas",
+      "tamano": 2400,
+      "relieve": 0.1,
+      "semilla": 1941,
+      "mar_abierto": true,
+      "fondo": 110,
+      "portaaviones": false,
+      "aviacion": false,
+      "armada": false,
+      "blindados": false,
+      "logistica": false,
+      "vegetacion": 0,
+      "num_pueblos": 0,
+      "vehiculos": [],
+      "secretos": [],
+      "banderas": [
+       {
+        "nombre": "Las aguas de Islandia",
+        "pos": [
+         300,
+         2000
+        ],
+        "dueño": "neutral"
+       }
+      ],
+      "equipos": {
+       "A": {
+        "nombre": "Alemania",
+        "nacion": "alemania"
+       },
+       "B": {
+        "nombre": "Reino Unido",
+        "nacion": "reino_unido"
+       }
+      },
+      "zonas": [
+       {
+        "nombre": "Las aguas de Islandia",
+        "x": 300,
+        "y": 2000,
+        "radio": 260,
+        "ambiente": "mar",
+        "descripcion": "Al noroeste, a muchas millas, queda Islandia."
+       },
+       {
+        "nombre": "El camino de casa",
+        "x": 2050,
+        "y": 300,
+        "radio": 260,
+        "ambiente": "mar",
+        "descripcion": "El rumbo de vuelta a Lorient."
+       }
+      ]
+     },
+     "plantilla": "intercepcion",
+     "equipo": "A",
+     "dificultad": "dificil",
+     "semilla": 7002,
+     "bots": {
+      "A": 2,
+      "B": 0
+     },
+     "hora": "noche",
+     "clima": "despejado",
+     "clase_recomendada": "asalto",
+     "objetivos": [
+      {
+       "tipo": "destruir_vehiculos",
+       "cantidad": 2,
+       "barcos": "mercantes"
+      },
+      {
+       "tipo": "sobrevivir",
+       "segundos": 150,
+       "cazan": true
+      },
+      {
+       "tipo": "emerger"
+      }
+     ],
+     "travesia": {
+      "asdic": 0.75,
+      "barco": {
+       "tipo": "u_boot_viib",
+       "nombre": "U-99",
+       "pos": [
+        700,
+        1300
+       ],
+       "rumbo": 90
+      },
+      "convoy": {
+       "equipo": "B",
+       "pos": [
+        1250,
+        800
+       ],
+       "rumbo": 0,
+       "columnas": 3,
+       "nudos": 8,
+       "ruta": [
+        [
+         1300,
+         1900
+        ],
+        [
+         900,
+         1950
+        ],
+        [
+         900,
+         600
+        ],
+        [
+         1300,
+         600
+        ]
+       ],
+       "barcos": [
+        {
+         "tipo": "petrolero",
+         "nombre": "Ferm"
+        },
+        {
+         "tipo": "petrolero",
+         "nombre": "Franche Comte"
+        },
+        {
+         "tipo": "petrolero",
+         "nombre": "J. B. White"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Venetia"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Korshamn"
+        },
+        {
+         "tipo": "petrolero",
+         "nombre": "Beduin"
+        }
+       ]
+      },
+      "escoltas": [
+       {
+        "tipo": "destructor_vw",
+        "nombre": "Walker"
+       },
+       {
+        "tipo": "destructor_vw",
+        "nombre": "Vanoc"
+       }
+      ]
+     },
+     "nombre": {
+      "es": "El fondo",
+      "en": "The Deep"
+     },
+     "capitulo": {
+      "es": "Capítulo 2",
+      "en": "Chapter 2"
+     }
+    },
+    {
+     "mapa": {
+      "id": "atl_hatteras",
+      "nombre": "Cabo Hatteras",
+      "descripcion": "Enero de 1942. Aguas someras frente a Carolina del Norte, con las boyas y las luces de la costa encendidas.",
+      "guerra": "segunda_guerra",
+      "bioma": "costa",
+      "tamano": 2400,
+      "relieve": 0.2,
+      "semilla": 1942,
+      "portaaviones": false,
+      "aviacion": false,
+      "armada": false,
+      "blindados": false,
+      "logistica": false,
+      "vegetacion": 0.2,
+      "num_pueblos": 2,
+      "nombres_pueblos": [
+       "Hatteras",
+       "Rodanthe"
+      ],
+      "num_banderas": 2,
+      "nombres_banderas": [
+       "Oregon Inlet",
+       "El faro de Hatteras"
+      ],
+      "orden_banderas": true,
+      "vehiculos": [],
+      "bases": {
+       "A": {
+        "pos": [
+         300,
+         2100
+        ]
+       },
+       "B": {
+        "pos": [
+         2100,
+         2150
+        ]
+       }
+      },
+      "equipos": {
+       "A": {
+        "nombre": "Alemania",
+        "nacion": "alemania"
+       },
+       "B": {
+        "nombre": "Estados Unidos",
+        "nacion": "eeuu"
+       }
+      },
+      "zonas": [
+       {
+        "nombre": "La boya de Wimble Shoals",
+        "x": 700,
+        "y": 330,
+        "radio": 70,
+        "ambiente": "mar",
+        "descripcion": "Una boya luminosa: los mercantes la usan para no encallar."
+       },
+       {
+        "nombre": "Los bajos de Diamond",
+        "x": 2000,
+        "y": 330,
+        "radio": 150,
+        "ambiente": "mar",
+        "descripcion": "Los bancos de arena que salen del cabo Hatteras."
+       },
+       {
+        "nombre": "Mar adentro",
+        "x": 2150,
+        "y": 80,
+        "radio": 120,
+        "ambiente": "mar",
+        "descripcion": "Hacia el este el agua por fin es profunda."
+       }
+      ]
+     },
+     "plantilla": "intercepcion",
+     "equipo": "A",
+     "dificultad": "normal",
+     "semilla": 7003,
+     "bots": {
+      "A": 2,
+      "B": 0
+     },
+     "hora": "noche",
+     "clima": "despejado",
+     "clase_recomendada": "asalto",
+     "objetivos": [
+      {
+       "tipo": "llegar",
+       "zona": "La boya de Wimble Shoals",
+       "radio": 90
+      },
+      {
+       "tipo": "destruir_vehiculos",
+       "cantidad": 3,
+       "barcos": "mercantes"
+      },
+      {
+       "tipo": "sobrevivir",
+       "segundos": 170,
+       "embiste": true,
+       "averia": 0.75
+      }
+     ],
+     "travesia": {
+      "artillero": true,
+      "barco": {
+       "tipo": "u_boot_ixb",
+       "nombre": "U-123",
+       "pos": [
+        250,
+        120
+       ],
+       "rumbo": 70
+      },
+      "sueltos": [
+       {
+        "tipo": "carguero_vapor",
+        "nombre": "Norvana",
+        "equipo": "B",
+        "nudos": 7,
+        "ruta": [
+         [
+          1900,
+          330
+         ],
+         [
+          700,
+          300
+         ],
+         [
+          250,
+          250
+         ],
+         [
+          700,
+          220
+         ]
+        ],
+        "papel": "suelto"
+       },
+       {
+        "tipo": "carguero_vapor",
+        "nombre": "City of Atlanta",
+        "equipo": "B",
+        "nudos": 8,
+        "ruta": [
+         [
+          2200,
+          200
+         ],
+         [
+          700,
+          380
+         ],
+         [
+          300,
+          330
+         ],
+         [
+          900,
+          250
+         ]
+        ],
+        "papel": "suelto"
+       },
+       {
+        "tipo": "carguero_vapor",
+        "nombre": "Ciltvaira",
+        "equipo": "B",
+        "nudos": 7,
+        "ruta": [
+         [
+          500,
+          400
+         ],
+         [
+          1500,
+          330
+         ],
+         [
+          2100,
+          250
+         ],
+         [
+          1300,
+          250
+         ]
+        ],
+        "papel": "suelto"
+       },
+       {
+        "tipo": "petrolero",
+        "nombre": "Malay",
+        "equipo": "B",
+        "nudos": 8,
+        "ruta": [
+         [
+          2100,
+          350
+         ],
+         [
+          1200,
+          380
+         ],
+         [
+          600,
+          330
+         ],
+         [
+          1200,
+          250
+         ]
+        ],
+        "papel": "suelto"
+       },
+       {
+        "tipo": "ballenero_factoria",
+        "nombre": "Kosmos II",
+        "equipo": "B",
+        "nudos": 9,
+        "ruta": [
+         [
+          2250,
+          120
+         ],
+         [
+          1500,
+          150
+         ],
+         [
+          900,
+          120
+         ],
+         [
+          1500,
+          100
+         ]
+        ],
+        "papel": "embiste"
+       }
+      ]
+     },
+     "nombre": {
+      "es": "Las luces de la costa",
+      "en": "The Lights on the Coast"
+     },
+     "capitulo": {
+      "es": "Capítulo 3",
+      "en": "Chapter 3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ww2_atlantico_aliados",
+   "orden": 26,
+   "guerra": "segunda_guerra",
+   "nacion": "reino_unido",
+   "nombre": {
+    "es": "La escolta",
+    "en": "The Escort"
+   },
+   "misiones": [
+    {
+     "mapa": {
+      "id": "atl_hg76",
+      "nombre": "Al este de las Azores",
+      "descripcion": "Diciembre de 1941. Mar abierto, sin luna, en la ruta de Gibraltar a Inglaterra.",
+      "guerra": "segunda_guerra",
+      "bioma": "islas",
+      "tamano": 2400,
+      "relieve": 0.1,
+      "semilla": 1976,
+      "mar_abierto": true,
+      "fondo": 110,
+      "portaaviones": false,
+      "aviacion": false,
+      "armada": false,
+      "blindados": false,
+      "logistica": false,
+      "vegetacion": 0,
+      "num_pueblos": 0,
+      "vehiculos": [],
+      "secretos": [],
+      "banderas": [
+       {
+        "nombre": "La ruta de Gibraltar",
+        "pos": [
+         300,
+         300
+        ],
+        "dueño": "neutral"
+       }
+      ],
+      "equipos": {
+       "A": {
+        "nombre": "Reino Unido",
+        "nacion": "reino_unido"
+       },
+       "B": {
+        "nombre": "Alemania",
+        "nacion": "alemania"
+       }
+      },
+      "zonas": [
+       {
+        "nombre": "La ruta de Gibraltar",
+        "x": 300,
+        "y": 300,
+        "radio": 260,
+        "ambiente": "mar",
+        "descripcion": "Por allí quedó Gibraltar, cinco días atrás."
+       },
+       {
+        "nombre": "El rumbo a casa",
+        "x": 2050,
+        "y": 2050,
+        "radio": 260,
+        "ambiente": "mar",
+        "descripcion": "Hacia el norte está Inglaterra."
+       }
+      ]
+     },
+     "plantilla": "intercepcion",
+     "equipo": "A",
+     "dificultad": "normal",
+     "semilla": 7004,
+     "bots": {
+      "A": 3,
+      "B": 0
+     },
+     "hora": "noche",
+     "clima": "despejado",
+     "clase_recomendada": "asalto",
+     "objetivos": [
+      {
+       "tipo": "escoltar",
+       "segundos": 150,
+       "perdidas": 3
+      },
+      {
+       "tipo": "destruir_vehiculos",
+       "cantidad": 1,
+       "barcos": "submarinos"
+      }
+     ],
+     "travesia": {
+      "artillero": true,
+      "barco": {
+       "tipo": "balandra_stork",
+       "nombre": "Stork",
+       "pos": [
+        1250,
+        1050
+       ],
+       "rumbo": 0
+      },
+      "convoy": {
+       "equipo": "A",
+       "pos": [
+        1250,
+        800
+       ],
+       "rumbo": 0,
+       "columnas": 3,
+       "nudos": 7,
+       "ruta": [
+        [
+         1300,
+         1900
+        ],
+        [
+         900,
+         1950
+        ],
+        [
+         900,
+         600
+        ],
+        [
+         1300,
+         600
+        ]
+       ],
+       "barcos": [
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Spero"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Ruckinge"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Finland"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Empire Barracuda"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Adjutant"
+        },
+        {
+         "tipo": "petrolero",
+         "nombre": "Annavore"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Lisbon"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Ogmore Castle"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Shuna"
+        }
+       ]
+      },
+      "escoltas": [
+       {
+        "tipo": "balandra_stork",
+        "nombre": "Deptford",
+        "equipo": "A"
+       },
+       {
+        "tipo": "corbeta_flower",
+        "nombre": "Rhododendron",
+        "equipo": "A"
+       },
+       {
+        "tipo": "corbeta_flower",
+        "nombre": "Convolvulus",
+        "equipo": "A"
+       }
+      ],
+      "submarinos": {
+       "tipo": "u_boot_vii",
+       "equipo": "B",
+       "cuantos": 6,
+       "a_la_vez": 2,
+       "primero": 10,
+       "cada": 50
+      }
+     },
+     "nombre": {
+      "es": "Buttercup",
+      "en": "Buttercup"
+     },
+     "capitulo": {
+      "es": "Capítulo 1",
+      "en": "Chapter 1"
+     }
+    },
+    {
+     "mapa": {
+      "id": "atl_ons5",
+      "nombre": "Al noreste de Terranova",
+      "descripcion": "Mayo de 1943. Niebla cerrada sobre un mar en calma, donde se juntan la corriente del Golfo y la del Labrador.",
+      "guerra": "segunda_guerra",
+      "bioma": "islas",
+      "tamano": 2600,
+      "relieve": 0.1,
+      "semilla": 1943,
+      "mar_abierto": true,
+      "fondo": 110,
+      "portaaviones": false,
+      "aviacion": false,
+      "armada": false,
+      "blindados": false,
+      "logistica": false,
+      "vegetacion": 0,
+      "num_pueblos": 0,
+      "vehiculos": [],
+      "secretos": [],
+      "banderas": [
+       {
+        "nombre": "Las aguas de Terranova",
+        "pos": [
+         300,
+         2200
+        ],
+        "dueño": "neutral"
+       }
+      ],
+      "equipos": {
+       "A": {
+        "nombre": "Reino Unido",
+        "nacion": "reino_unido"
+       },
+       "B": {
+        "nombre": "Alemania",
+        "nacion": "alemania"
+       }
+      },
+      "zonas": [
+       {
+        "nombre": "Las aguas de Terranova",
+        "x": 300,
+        "y": 2200,
+        "radio": 280,
+        "ambiente": "mar",
+        "descripcion": "Hacia el oeste, a más de un día de navegación, está Terranova."
+       },
+       {
+        "nombre": "La corriente del Golfo",
+        "x": 2250,
+        "y": 350,
+        "radio": 280,
+        "ambiente": "mar",
+        "descripcion": "Agua más templada: de ahí nace la niebla."
+       }
+      ]
+     },
+     "plantilla": "intercepcion",
+     "equipo": "A",
+     "dificultad": "dificil",
+     "semilla": 7006,
+     "bots": {
+      "A": 3,
+      "B": 0
+     },
+     "hora": "noche",
+     "clima": "niebla",
+     "clase_recomendada": "asalto",
+     "objetivos": [
+      {
+       "tipo": "escoltar",
+       "segundos": 120,
+       "perdidas": 2
+      },
+      {
+       "tipo": "destruir_vehiculos",
+       "cantidad": 2,
+       "barcos": "submarinos"
+      },
+      {
+       "tipo": "escoltar",
+       "segundos": 60,
+       "perdidas": 2
+      }
+     ],
+     "travesia": {
+      "radar": true,
+      "artillero": true,
+      "fallo_torpedos": 6,
+      "barco": {
+       "tipo": "corbeta_flower_1943",
+       "nombre": "Sunflower",
+       "pos": [
+        1300,
+        1100
+       ],
+       "rumbo": 270
+      },
+      "convoy": {
+       "equipo": "A",
+       "pos": [
+        1700,
+        1300
+       ],
+       "rumbo": 270,
+       "columnas": 3,
+       "nudos": 7,
+       "ruta": [
+        [
+         600,
+         1300
+        ],
+        [
+         600,
+         900
+        ],
+        [
+         1900,
+         900
+        ],
+        [
+         1900,
+         1350
+        ]
+       ],
+       "barcos": [
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Baron Graham"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Yearby"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Campus"
+        },
+        {
+         "tipo": "buque_liberty",
+         "nombre": "Argos Hill"
+        },
+        {
+         "tipo": "buque_liberty",
+         "nombre": "Dolius"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Dunsley"
+        },
+        {
+         "tipo": "carguero_vapor",
+         "nombre": "Berkel"
+        },
+        {
+         "tipo": "petrolero",
+         "nombre": "British Lady"
+        }
+       ]
+      },
+      "escoltas": [
+       {
+        "tipo": "fragata_river",
+        "nombre": "Tay",
+        "equipo": "A"
+       },
+       {
+        "tipo": "destructor_vw",
+        "nombre": "Vidette",
+        "equipo": "A"
+       },
+       {
+        "tipo": "corbeta_flower_1943",
+        "nombre": "Snowflake",
+        "equipo": "A"
+       },
+       {
+        "tipo": "corbeta_flower_1943",
+        "nombre": "Loosestrife",
+        "equipo": "A"
+       }
+      ],
+      "submarinos": {
+       "tipo": "u_boot_vii",
+       "equipo": "B",
+       "cuantos": 8,
+       "a_la_vez": 3,
+       "primero": 8,
+       "cada": 30,
+       "superficie": true
+      }
+     },
+     "nombre": {
+      "es": "La niebla",
+      "en": "The Fog"
+     },
+     "capitulo": {
+      "es": "Capítulo 3",
+      "en": "Chapter 3"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -9,7 +9,7 @@ import math
 
 from ..mundo import geometria as geo
 from ..nucleo.i18n import tr
-from . import datos
+from . import datos, submarinos, travesia
 from .entidades import Objetivo
 
 VEL_CAPTURA = 0.07          # por segundo y por soldado de ventaja (hasta 3): unos 14 s con uno solo, desde neutral
@@ -258,8 +258,8 @@ def _capturar(sim, i, b, eq, presentes, bz) -> None:
 
 # ------------------------------------------------------------------ misión
 TIPOS_OBJETIVO = ("capturar", "defender", "destruir", "eliminar", "llegar", "sobrevivir", "proteger", "destruir_vehiculos",
-				  "sigilo", "eliminar_oficial", "rescatar", "recoger", "puesto_tirador", "contener", "contrafrancotirador")
-SIN_PUNTO = ("eliminar", "sobrevivir", "destruir_vehiculos")
+				  "sigilo", "eliminar_oficial", "rescatar", "recoger", "puesto_tirador", "contener", "contrafrancotirador", "escoltar", "emerger")
+SIN_PUNTO = ("eliminar", "sobrevivir", "destruir_vehiculos", "emerger")
 LEJOS_DE_LA_SALIDA = 200.0      # metros: en sigilo, ni guardias ni sus apariciones cerca de donde empieza el jugador
 
 
@@ -323,6 +323,8 @@ class Mision(Modo):
 		for clave in ("hora", "clima"):
 			if self.ficha.get(clave):
 				sim.opciones[clave] = self.ficha[clave]
+		if self.ficha.get("travesia"):
+			travesia.iniciar(sim, self.ficha, self.equipo)          # 1.4.12: una batalla en el mar
 		if self.ficha.get("guardias"):
 			self._poner_guardias(sim)
 		self._preparar(sim)
@@ -582,6 +584,15 @@ class Mision(Modo):
 				o["_pos_puesto"] = list(puerta_fuera(e)) + [e.z]            # la baliza lleva a la puerta; dentro, a la escalera
 				if not o.get("nombre_objetivo"):
 					o["nombre_objetivo"] = (tr("el campanario de {n}") if e.tipo == "iglesia" else "{n}").format(n=e.nombre)
+		if o.get("averia") and travesia.mi_barco(sim) is not None:
+			travesia.mi_barco(sim).__dict__["averia"] = float(o["averia"])
+			sim.evento("convoy", para=self.jugador_id, estado="averia", equipo=self.equipo, nombre=travesia.nombre(travesia.mi_barco(sim)), pos=None)
+		if o.get("embiste"):
+			for v in sim.vehiculos.values():
+				if v.__dict__.get("auto") and v.__dict__["auto"].get("papel") == "embiste":
+					v.__dict__["auto"]["suelto"] = True
+		if o["tipo"] == "escoltar":
+			o["_hundidos"] = sim.travesia["hundidos"] if sim.__dict__.get("travesia") else 0
 		if o["tipo"] == "contener":
 			self._t_oleada = sim.t + 8
 		if o["tipo"] == "contrafrancotirador":
@@ -668,6 +679,8 @@ class Mision(Modo):
 	def _punto(self, sim, o) -> list:
 		if "_pos_puesto" in o:
 			return list(o["_pos_puesto"])
+		if (o.get("convoy") or o.get("tipo") == "escoltar") and (p := travesia.punto_convoy(sim)) is not None:
+			return p                                         # el barco más cercano del convoy, que se mueve
 		if o.get("_liberado"):
 			# 1.4.12 (foro, Def-Leppard): liberado el prisionero, el objetivo es adonde hay que llevarlo, no donde estaba preso.
 			x, y = self._extraccion(sim, o.get("extraccion"))[:2]
@@ -721,6 +734,10 @@ class Mision(Modo):
 		o = self.objetivo_actual()
 		if o is None:
 			return
+		mio = travesia.mi_barco(sim)
+		if mio is not None and mio.destruido:
+			self._fallar(sim, tr("Han hundido tu barco: {n}.").format(n=travesia.nombre(mio)))
+			return
 		hecho = False
 		tipo = o["tipo"]
 		jugador = sim.soldados.get(self.jugador_id) if self.jugador_id else None
@@ -759,6 +776,14 @@ class Mision(Modo):
 		elif tipo == "llegar":
 			p = self._punto(sim, o)
 			hecho = jugador is not None and jugador.vivo and math.hypot(jugador.pos[0] - p[0], jugador.pos[1] - p[1]) < float(o.get("radio", 15))
+		elif tipo == "escoltar":
+			perdidos = sim.travesia["hundidos"] - o.get("_hundidos", 0) if sim.__dict__.get("travesia") else 0
+			if perdidos > int(o.get("perdidas", 2)):
+				self._fallar(sim, tr("Han hundido demasiados barcos del convoy."))
+				return
+			hecho = sim.t - self._t_obj >= float(o.get("segundos", 180))
+		elif tipo == "emerger":
+			hecho = mio is not None and submarinos.profundidad(mio) < 1.0 and abs(mio.velocidad) < 1.0
 		elif tipo == "sobrevivir":
 			hecho = sim.t - self._t_obj >= float(o.get("segundos", 180))
 		elif tipo == "destruir_vehiculos":
@@ -885,7 +910,7 @@ class Mision(Modo):
 			if modo == "refuerzos" and sim.ia is not None:
 				sim.ia.crear_bots(enemigo, int(self.ficha.get("refuerzos", 4)))
 
-	def contar_vehiculo_destruido(self, v, atacante) -> None:
+	def contar_vehiculo_destruido(self, sim, v, atacante) -> None:
 		if atacante is not None and atacante.equipo == self.equipo and v.equipo and v.equipo != self.equipo:
 			self._vehiculos += 1
 			tuya = not atacante.es_bot
@@ -941,8 +966,17 @@ def describir_objetivo(sim, o: dict) -> str:
 		return tr("Protege {n} durante {s} segundos.").format(n=o.get("nombre_objetivo") or tr("el depósito de munición"), s=int(o.get("segundos", 120)))
 	if tipo == "eliminar":
 		return tr("Tu equipo debe abatir a {n} enemigos.").format(n=int(o.get("cantidad", 10)))
+	if tipo == "llegar" and o.get("convoy"):
+		return tr("Acércate al convoy, a menos de {m}.").format(m=geo.metros(float(o.get("radio", 150))))
+	if tipo == "destruir_vehiculos" and o.get("barcos"):
+		return tr("Hunde {n} barcos enemigos.").format(n=int(o.get("cantidad", 2))) if o["barcos"] != "submarinos" else (
+			tr("Hunde un submarino enemigo.") if int(o.get("cantidad", 1)) == 1 else tr("Hunde {n} submarinos enemigos.").format(n=int(o["cantidad"])))
 	if tipo == "llegar":
 		return tr("Llega a {z}.").format(z=tr(o["zona"]) if o.get("zona") else (nb or tr("el punto marcado")))
+	if tipo == "escoltar":
+		return tr("Escolta el convoy durante {s} segundos: no pueden hundir más de {n} barcos.").format(s=int(o.get("segundos", 180)), n=int(o.get("perdidas", 2)))
+	if tipo == "emerger":
+		return tr("Sal a la superficie y para las máquinas.")
 	if tipo == "sobrevivir":
 		return tr("Aguanta {s} segundos.").format(s=int(o.get("segundos", 180)))
 	if tipo == "destruir_vehiculos":

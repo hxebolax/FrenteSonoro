@@ -278,6 +278,8 @@ def paso_armas_soldado(sim: "Simulacion", s: Soldado, dt: float) -> None:
 		_colocar_mina(sim, s, r.arma)
 	elif modo == "carga":
 		_colocar_carga(sim, s, r.arma, d)
+	elif modo == "erizo":
+		submarinos.lanzar_erizo(sim, s, sim.vehiculos.get(s.vehiculo) if s.vehiculo is not None else None, r.arma)
 	elif modo == "torpedo":
 		submarinos.lanzar_torpedo(sim, s, sim.vehiculos.get(s.vehiculo) if s.vehiculo is not None else None, rumbo, d, r.arma)
 	elif modo == "carga_profundidad" and s.vehiculo is not None:

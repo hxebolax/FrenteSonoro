@@ -205,7 +205,9 @@ class Orientacion:
 	@staticmethod
 	def nombre_vehiculo_enemigo(v: dict) -> str:
 		n = datos.vehiculos().get(v["tipo"], {}).get("nombre", v["tipo"])
-		vacio = not any(a[0] is not None for a in v.get("asientos", []))
+		if v.get("barco"):
+			n = f"{v['barco']}, {n}"                       # 1.4.12: los barcos de un convoy tienen nombre
+		vacio = not v.get("auto") and not any(a[0] is not None for a in v.get("asientos", []))
 		return tr("{v} enemigo, vacío").format(v=n) if vacio else tr("{v} enemigo").format(v=n)
 
 	def _nombre_soldado(self, s: dict, enemigo: bool) -> str:

@@ -21,7 +21,7 @@ from ..mundo.mapa import NIVEL_MAR, Mapa
 from ..mundo.navegacion import Navegacion
 from ..nucleo import registro
 from ..nucleo.i18n import tr
-from . import armas_sim, clima, datos, heridas, movimientos, pistas, submarinos, vehiculos_fisica
+from . import armas_sim, clima, datos, heridas, movimientos, pistas, submarinos, travesia, vehiculos_fisica
 from .entidades import (ALTURA_PECHO, EstadoAsiento, Entrada, Kit, Ranura, Soldado, Vehiculo, distancia, ranuras_de_clase)
 
 log = registro.log("simulacion")
@@ -218,6 +218,8 @@ class Simulacion:
 	# ------------------------------------------------------------------ aparición
 	def puntos_aparicion(self, equipo: str) -> list[dict]:
 		"""Dónde puede aparecer un equipo: su base, sus banderas y sus transportes blindados con sitio."""
+		if self.__dict__.get("travesia"):
+			return travesia.puntos_aparicion(self, equipo)       # 1.4.12: en alta mar solo se aparece en el barco
 		out = []
 		base = self.mapa.bases.get(equipo)
 		if base and base.get("apariciones") and not self._base_perdida(equipo):
@@ -386,9 +388,12 @@ class Simulacion:
 		s.t_aparicion = self.t
 		if elegido["id"].startswith("vehiculo"):
 			v = self.vehiculos.get(int(elegido["id"][8:]))
-			if v and v.libre() is not None:
+			i = None if v is None else travesia.asiento_para(v, s) if v.__dict__.get("mi_barco") else v.libre()
+			if i is None and v is not None and v.__dict__.get("mi_barco"):
+				return False
+			if v and i is not None:
 				s.pos = list(v.pos)
-				self._subir(s, v, v.libre())
+				self._subir(s, v, i)
 				self.evento("aparicion", quien=s.id, pos=list(s.pos), equipo=s.equipo, punto=elegido["nombre"])
 				return True
 		if elegido["id"].startswith("tunel"):
@@ -471,6 +476,8 @@ class Simulacion:
 			pistas.paso(self)
 		if self.ticks % 15 == 0:
 			submarinos.paso(self)                        # 1.4.11: cargas de profundidad, sonar y capitanes bots
+		if self.__dict__.get("travesia"):
+			travesia.paso(self, dt)
 		if self.trucos and self.ticks % 5 == 0:
 			self._paso_trucos()
 		if self.ticks % 10 == 0:
@@ -1077,6 +1084,9 @@ class Simulacion:
 	def _usar(self, s: Soldado) -> None:
 		"""Usar: salir del vehículo, subir al más cercano, hacer prisionero a un rendido, recoger un equipo caído."""
 		if s.vehiculo is not None:
+			if self.vehiculos[s.vehiculo].__dict__.get("mi_barco"):
+				self.evento("aviso", para=s.id, texto="alta_mar")      # 1.4.12: no hay adónde bajar
+				return
 			self.bajar(s)
 			return
 		for o in self.soldados.values():
@@ -1278,7 +1288,7 @@ class Simulacion:
 			return
 		if self.trucos and any(self._con_trucos(o, "invulnerable") for o in v.ocupantes()):
 			return
-		if submarinos.sumergido(v) and arma not in ("torpedo", "carga_profundidad", "choque"):
+		if submarinos.sumergido(v) and arma not in ("torpedo", "carga_profundidad", "choque", "erizo"):
 			return                                       # 1.4.11: sumergido solo le alcanzan torpedos y cargas de profundidad
 		if atacante is not None and v.equipo == atacante.equipo and v.ocupantes() and not self.opciones.get("fuego_amigo") and arma != "choque":
 			return
@@ -1309,7 +1319,8 @@ class Simulacion:
 		if atacante is not None and atacante.equipo != v.equipo and v.equipo:
 			atacante.puntos += 3
 		if self.modo is not None and hasattr(self.modo, "contar_vehiculo_destruido"):
-			self.modo.contar_vehiculo_destruido(v, atacante)
+			self.modo.contar_vehiculo_destruido(self, v, atacante)
+		travesia.al_destruir(self, v)
 		for o in v.ocupantes():
 			s = self.soldados.get(o)
 			if s is not None:

@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING
 
 from ..mundo import geometria as geo
 from ..mundo.mapa import NIVEL_MAR
-from . import blindaje, clima, datos, pistas, submarinos
+from . import blindaje, clima, datos, pistas, submarinos, travesia
 from .entidades import Entrada, Vehiculo, distancia
 
 if TYPE_CHECKING:
@@ -89,6 +89,11 @@ def apuntar(sim: "Simulacion", v: Vehiculo, s, e: Entrada, dt: float) -> None:
 	a.cabeceo = geo.limitar(a.cabeceo + geo.limitar(e.cabeceo_delta, -limite, limite), lo, hi)
 
 
+def conductor_id(sim, v: Vehiculo):
+	c = _conductor(sim, v)
+	return c.id if c is not None else None
+
+
 def _conductor(sim, v: Vehiculo):
 	if not v.asientos:
 		return None
@@ -105,7 +110,8 @@ def paso(sim: "Simulacion", v: Vehiculo, dt: float) -> None:
 		if v.tipo == "portaaviones" and v.vida <= 0:
 			sim.destruir_vehiculo(v)
 		return
-	ocupado = bool(v.ocupantes())
+	auto = travesia.es_auto(v)                       # 1.4.12: los barcos de un convoy navegan solos
+	ocupado = bool(v.ocupantes()) or auto or bool(v.__dict__.get("mi_barco"))
 	if not ocupado:
 		lejos = math.hypot(v.pos[0] - v.origen["pos"][0], v.pos[1] - v.origen["pos"][1]) > 40
 		v.t_abandonado = v.t_abandonado + dt if lejos else 0.0
@@ -117,7 +123,7 @@ def paso(sim: "Simulacion", v: Vehiculo, dt: float) -> None:
 			_reiniciar(sim, v)
 			return
 	c = _conductor(sim, v)
-	e = c.entrada if c is not None else Entrada()
+	e = c.entrada if c is not None else travesia.entrada(sim, v) if auto else Entrada()
 	if v.en_llamas and sim.ticks % 30 == 0:
 		v.vida -= v.vida_max * 0.015
 		if v.vida <= 0:
@@ -390,6 +396,7 @@ def _paso_agua(sim, v: Vehiculo, e: Entrada, dt: float) -> None:
 	sub = submarinos.es_submarino(v)
 	if sub:
 		vmax = submarinos.paso_profundidad(sim, v, e, dt, _conductor(sim, v))     # 1.4.11: sube y baja
+	vmax *= float(v.__dict__.get("averia", 1.0))      # 1.4.12: un motor parado
 	atras = float(d.get("marcha_atras", 3))
 	acel = float(d.get("aceleracion", 2))
 	calado = float(d.get("calado", 1))
@@ -432,6 +439,13 @@ def _paso_agua(sim, v: Vehiculo, e: Entrada, dt: float) -> None:
 		v.varado = False
 	otro = _otro_vehiculo(sim, v, nx, ny)
 	if otro is not None:
+		# 1.4.12: embestir de proa a un barco enemigo le abre el casco (el Stork al U-574, el Oribi al U-125); al que embiste
+		# le cuesta mucho menos.
+		if otro.categoria == "agua" and otro.equipo and v.equipo and otro.equipo != v.equipo and v.velocidad > 3.0:
+			sim.evento("embestida", vehiculo=v.id, contra=otro.id, equipo=v.equipo, pos=[round(c, 1) for c in otro.pos], tuya=conductor_id(sim, v))
+			sim.dañar_vehiculo(otro, v.velocidad * (95.0 if submarinos.es_submarino(otro) else 45.0), _conductor(sim, v), "choque", v.pos)
+			v.velocidad = -1.5
+			return
 		_choque(sim, v, abs(v.velocidad), "barco")
 		return
 	v.pos[0], v.pos[1] = nx, ny
@@ -715,6 +729,8 @@ def _dueño_bandera_cercana(sim, pos) -> str:
 
 
 def _reaparecer_si_toca(sim, v: Vehiculo) -> None:
+	if v.origen.get("travesia"):
+		return                                       # 1.4.12: el barco hundido no vuelve
 	espera = float(v.datos.get("reaparicion", 60))
 	if espera <= 0 or not sim.opciones.get("vehiculos", True):
 		return

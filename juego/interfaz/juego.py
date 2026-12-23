@@ -34,6 +34,7 @@ AVISOS = {
 	"nada_que_reparar": "No hay ningún vehículo dañado a tu alcance.", "nada_a_la_vista": "No ves enemigos en esa dirección.",
 	"limite_mapa": "Límite del campo de batalla.", "agua_profunda": "Agua demasiado profunda para este vehículo.", "pendiente": "Pendiente demasiado fuerte.",
 	"poco_fondo": "Poco fondo: el barco no puede seguir.", "fuera_zona": "Estás saliendo del campo de batalla. Da la vuelta.",
+	"alta_mar": "Estás en alta mar: no puedes dejar el barco.",
 	"torpedo_hondo": "Demasiado hondo para lanzar: sube a cota periscópica, 12 metros o menos.",
 	"sumergido_no_dispara": "Sumergido: el cañón de cubierta no dispara. Sal a la superficie.", "fondo_cerca": "¡Fondo cerca! No puedes bajar más.",
 	"municion_recogida": "Has recogido munición.", "no_sangras": "No estás sangrando.",
@@ -1376,6 +1377,22 @@ class PantallaJuego(Pantalla):
 			self.decir_aviso("sonar", tr("Sonar: submarino {r}, {q}.").format(r=rel, q=que), 3.0, 2)
 		elif t == "sonar_enemigo" and mio:
 			self.decir_aviso("sonar_enemigo", tr("¡Sonar enemigo! Un destructor te ha localizado a {d}.").format(d=geo.metros(e.get("distancia", 0))), 6.0, 3)
+		elif t == "radar_barco" and mio:
+			rel = ayudas.relativa(self.oyente(), self.rumbo_oyente(), e["pos"], False)
+			self.decir_aviso("radar_barco", tr("Radar: submarino en superficie, {r}.").format(r=rel), 7.0, 2)
+		elif t == "casco_cruje" and mio:
+			self.decir_aviso("casco_cruje", tr("Las cargas estallan cerca. El casco cruje."), 12.0, 1)
+		elif t == "erizo_lanzado" and mio:
+			self.decir_aviso("erizo", tr("Erizo lanzado: veinticuatro bombas. Escucha."), 1.0, 2)
+		elif t == "erizo" and e.get("para") == self.jid:
+			voz.decir(tr("¡Impacto! El erizo ha tocado un casco.") if e.get("acierta") else tr("Silencio: el erizo no ha tocado nada."), True, 2)
+		elif t == "embestida":
+			if e.get("tuya") == self.jid:
+				voz.decir(tr("¡Embestida! Le has abierto el casco."), True, 3)
+			elif e.get("contra") == self.yo.get("vehiculo"):
+				voz.decir(tr("¡Te han embestido!"), True, 3)
+		elif t == "convoy":
+			self._decir_convoy(e, mi_eq)
 		elif t == "torpedo" and mio:
 			self.decir_aviso("torpedo", tr("¡Torpedo lanzado!"), 1.0, 2)
 		elif t == "carga_lanzada" and mio:
@@ -1877,6 +1894,25 @@ class PantallaJuego(Pantalla):
 		self.decir(tr("{n} en línea recta: {r}; {a}.").format(n=b.nombre, r=ayudas.relativa(p, self.rumbo_oyente(), b.destino), a=ayudas.absoluta(p, b.destino)))
 
 	@staticmethod
+	def _decir_convoy(self, e: dict, mi_eq: str) -> None:
+		"""Lo que pasa en una batalla en el mar (1.4.12, simulacion/travesia.py)."""
+		est, n = e.get("estado"), e.get("nombre", "")
+		rel = ayudas.relativa(self.oyente(), self.rumbo_oyente(), e["pos"], False) if e.get("pos") else ""
+		enemigo = e.get("equipo") != mi_eq
+		if est == "hundido" and e.get("papel") != "mio":
+			quedan = tr("Quedan {n} mercantes.").format(n=e["quedan"]) if e.get("papel") in ("mercante", "suelto") else ""
+			self.voz.aviso((tr("Se hunde el {n}, enemigo.") if enemigo else tr("Hemos perdido el {n}.")).format(n=n) + " " + quedan, 2, 6)
+		elif est == "te_ven":
+			self.voz.aviso(tr("¡Te han visto! Es el {n}, {r}.").format(n=n, r=rel), 3, 4)
+		elif est == "iluminan":
+			self.voz.aviso(tr("Proyectiles iluminantes {r}: ahí se ve como de día.").format(r=rel), 2, 5)
+		elif est == "averia":
+			self.voz.aviso(tr("Avería: solo funciona un motor. El barco va más despacio."), 3, 5)
+		elif est == "alto_fuego":
+			self.voz.aviso(tr("Estamos en la superficie. Han dejado de disparar. Para las máquinas."), 3, 5)
+		elif est == "sale" and enemigo:
+			self.voz.aviso(tr("¡El submarino sale a la superficie, {r}!").format(r=rel), 3, 5)
+
 	def _correccion_observador(e: dict) -> str:
 		"""«Observador: largo, 20 metros; 5 a la izquierda.» o «En el blanco.», vistos desde el mortero."""
 		largo, lado = int(e.get("largo", 0)), int(e.get("lado", 0))

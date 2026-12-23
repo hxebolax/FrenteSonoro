@@ -8198,6 +8198,7 @@
    {
     "nombre": "cañón de cubierta",
     "armas": [
+     "canon_cubierta_88",
      "ametralladora_vehiculo"
     ],
     "torreta": true
@@ -8471,5 +8472,433 @@
   "modelo": "reactor",
   "nacion": "alemania",
   "desde": "1944-10-03"
+ },
+ "u_boot_viib": {
+  "nombre": "U-Boot tipo VIIB",
+  "categoria": "agua",
+  "locomocion": "submarino",
+  "vida": 1300,
+  "blindaje": 1,
+  "velocidad_max": 8.6,
+  "velocidad_sumergido": 4.0,
+  "marcha_atras": 2,
+  "aceleracion": 0.8,
+  "giro": 10,
+  "radio": 8,
+  "alto": 4,
+  "calado": 4,
+  "profundidad_max": 60,
+  "reaparicion": 150,
+  "motor": "motor_buque",
+  "punto_aparicion": true,
+  "descripcion": "Hermano mayor del tipo VIIC, con los mismos cinco tubos. De este tipo era el U-99 de Otto Kretschmer.",
+  "asientos": [
+   {
+    "nombre": "comandante",
+    "armas": [
+     "torpedo"
+    ],
+    "protegido": true
+   },
+   {
+    "nombre": "cañón de cubierta",
+    "armas": [
+     "canon_cubierta_88",
+     "ametralladora_vehiculo"
+    ],
+    "torreta": true
+   }
+  ],
+  "_info": "1.4.12: herramientas/datos_1412_atlantico.py (campañas del Atlántico). Gobierno automático en juego/simulacion/travesia.py.",
+  "base": "submarino",
+  "nacion": "alemania",
+  "desde": "1939-09-01"
+ },
+ "u_boot_ixb": {
+  "nombre": "U-Boot tipo IXB",
+  "categoria": "agua",
+  "locomocion": "submarino",
+  "vida": 1500,
+  "blindaje": 1,
+  "velocidad_max": 8.8,
+  "velocidad_sumergido": 4.0,
+  "marcha_atras": 2,
+  "aceleracion": 0.8,
+  "giro": 8,
+  "radio": 9,
+  "alto": 4,
+  "calado": 4,
+  "profundidad_max": 60,
+  "reaparicion": 150,
+  "motor": "motor_buque",
+  "punto_aparicion": true,
+  "descripcion": "El submarino grande, de largo alcance: podía cruzar el Atlántico y volver. Seis tubos y un cañón de cubierta de 105 milímetros. El U-123 llegó con él hasta el cabo Hatteras.",
+  "asientos": [
+   {
+    "nombre": "comandante",
+    "armas": [
+     "torpedo"
+    ],
+    "protegido": true
+   },
+   {
+    "nombre": "cañón de cubierta",
+    "armas": [
+     "canon_cubierta_105",
+     "ametralladora_vehiculo"
+    ],
+    "torreta": true
+   }
+  ],
+  "_info": "1.4.12: herramientas/datos_1412_atlantico.py (campañas del Atlántico). Gobierno automático en juego/simulacion/travesia.py.",
+  "base": "submarino",
+  "nacion": "alemania",
+  "desde": "1939-12-01"
+ },
+ "corbeta_flower": {
+  "nombre": "Corbeta clase Flower",
+  "categoria": "agua",
+  "locomocion": "agua_profunda",
+  "vida": 1500,
+  "blindaje": 2,
+  "velocidad_max": 8.2,
+  "marcha_atras": 3,
+  "aceleracion": 1.2,
+  "giro": 17,
+  "radio": 9,
+  "alto": 10,
+  "reaparicion": 120,
+  "motor": "motor_buque",
+  "calado": 4,
+  "asientos": [
+   {
+    "nombre": "capitán",
+    "armas": [
+     "canon_naval_102",
+     "carga_profundidad"
+    ],
+    "torreta": true,
+    "protegido": true
+   },
+   {
+    "nombre": "antiaéreo",
+    "armas": [
+     "canon_antiaereo"
+    ],
+    "torreta": true
+   },
+   {
+    "nombre": "ametrallador",
+    "armas": [
+     "ametralladora_vehiculo"
+    ],
+    "torreta": true
+   }
+  ],
+  "descripcion": "Un casco de ballenero con un cañón, sonar y cargas de profundidad. Se movían tanto que se decía que cabeceaban hasta sobre la hierba mojada. Ellas llevaron el peso de la escolta.",
+  "base": "destructor",
+  "modelo": "destructor",
+  "nacion": "reino_unido",
+  "_info": "1.4.12: herramientas/datos_1412_atlantico.py (campañas del Atlántico). Gobierno automático en juego/simulacion/travesia.py.",
+  "desde": "1940-04-01",
+  "canon_auto": "canon_naval_102"
+ },
+ "corbeta_flower_1943": {
+  "nombre": "Corbeta clase Flower (1943)",
+  "categoria": "agua",
+  "locomocion": "agua_profunda",
+  "vida": 1500,
+  "blindaje": 2,
+  "velocidad_max": 8.2,
+  "marcha_atras": 3,
+  "aceleracion": 1.2,
+  "giro": 17,
+  "radio": 9,
+  "alto": 10,
+  "reaparicion": 120,
+  "motor": "motor_buque",
+  "calado": 4,
+  "asientos": [
+   {
+    "nombre": "capitán",
+    "armas": [
+     "canon_naval_102",
+     "carga_profundidad",
+     "erizo"
+    ],
+    "torreta": true,
+    "protegido": true
+   },
+   {
+    "nombre": "antiaéreo",
+    "armas": [
+     "canon_antiaereo"
+    ],
+    "torreta": true
+   },
+   {
+    "nombre": "ametrallador",
+    "armas": [
+     "ametralladora_vehiculo"
+    ],
+    "torreta": true
+   }
+  ],
+  "descripcion": "La corbeta de 1940 con radar centimétrico y erizo en la proa.",
+  "base": "destructor",
+  "modelo": "destructor",
+  "nacion": "reino_unido",
+  "_info": "1.4.12: herramientas/datos_1412_atlantico.py (campañas del Atlántico). Gobierno automático en juego/simulacion/travesia.py.",
+  "desde": "1942-11-01",
+  "canon_auto": "canon_naval_102"
+ },
+ "balandra_stork": {
+  "nombre": "Balandra de escolta HMS Stork",
+  "categoria": "agua",
+  "locomocion": "agua_profunda",
+  "vida": 1900,
+  "blindaje": 2,
+  "velocidad_max": 9.6,
+  "marcha_atras": 3,
+  "aceleracion": 1.2,
+  "giro": 15,
+  "radio": 10,
+  "alto": 10,
+  "reaparicion": 120,
+  "motor": "motor_buque",
+  "calado": 4,
+  "asientos": [
+   {
+    "nombre": "capitán",
+    "armas": [
+     "canon_naval_102",
+     "carga_profundidad"
+    ],
+    "torreta": true,
+    "protegido": true
+   },
+   {
+    "nombre": "antiaéreo",
+    "armas": [
+     "canon_antiaereo"
+    ],
+    "torreta": true
+   },
+   {
+    "nombre": "ametrallador",
+    "armas": [
+     "ametralladora_vehiculo"
+    ],
+    "torreta": true
+   }
+  ],
+  "descripcion": "El buque del comandante Walker: seis cañones de 102 milímetros, sonar y muchas cargas.",
+  "base": "destructor",
+  "modelo": "destructor",
+  "nacion": "reino_unido",
+  "_info": "1.4.12: herramientas/datos_1412_atlantico.py (campañas del Atlántico). Gobierno automático en juego/simulacion/travesia.py.",
+  "desde": "1939-09-01",
+  "canon_auto": "canon_naval_102"
+ },
+ "destructor_vw": {
+  "nombre": "Destructor clase V y W",
+  "categoria": "agua",
+  "locomocion": "agua_profunda",
+  "vida": 1900,
+  "blindaje": 2,
+  "velocidad_max": 11.0,
+  "marcha_atras": 3,
+  "aceleracion": 1.2,
+  "giro": 13,
+  "radio": 11,
+  "alto": 10,
+  "reaparicion": 120,
+  "motor": "motor_buque",
+  "calado": 4,
+  "asientos": [
+   {
+    "nombre": "capitán",
+    "armas": [
+     "canon_naval_102",
+     "carga_profundidad"
+    ],
+    "torreta": true,
+    "protegido": true
+   },
+   {
+    "nombre": "antiaéreo",
+    "armas": [
+     "canon_antiaereo"
+    ],
+    "torreta": true
+   },
+   {
+    "nombre": "ametrallador",
+    "armas": [
+     "ametralladora_vehiculo"
+    ],
+    "torreta": true
+   }
+  ],
+  "descripcion": "Destructores de la Primera Guerra Mundial convertidos en escoltas, como el Walker, el Vanoc y el Vidette.",
+  "base": "destructor",
+  "modelo": "destructor",
+  "nacion": "reino_unido",
+  "_info": "1.4.12: herramientas/datos_1412_atlantico.py (campañas del Atlántico). Gobierno automático en juego/simulacion/travesia.py.",
+  "desde": "1939-09-01",
+  "canon_auto": "canon_naval_102"
+ },
+ "fragata_river": {
+  "nombre": "Fragata clase River",
+  "categoria": "agua",
+  "locomocion": "agua_profunda",
+  "vida": 1900,
+  "blindaje": 2,
+  "velocidad_max": 10.0,
+  "marcha_atras": 3,
+  "aceleracion": 1.2,
+  "giro": 14,
+  "radio": 10,
+  "alto": 10,
+  "reaparicion": 120,
+  "motor": "motor_buque",
+  "calado": 4,
+  "asientos": [
+   {
+    "nombre": "capitán",
+    "armas": [
+     "canon_naval_102",
+     "carga_profundidad",
+     "erizo"
+    ],
+    "torreta": true,
+    "protegido": true
+   },
+   {
+    "nombre": "antiaéreo",
+    "armas": [
+     "canon_antiaereo"
+    ],
+    "torreta": true
+   },
+   {
+    "nombre": "ametrallador",
+    "armas": [
+     "ametralladora_vehiculo"
+    ],
+    "torreta": true
+   }
+  ],
+  "descripcion": "Más grande y cómoda que la corbeta, hecha para cruzar el océano entero. De esta clase era la Tay.",
+  "base": "destructor",
+  "modelo": "destructor",
+  "nacion": "reino_unido",
+  "_info": "1.4.12: herramientas/datos_1412_atlantico.py (campañas del Atlántico). Gobierno automático en juego/simulacion/travesia.py.",
+  "desde": "1942-05-01",
+  "canon_auto": "canon_naval_102"
+ },
+ "carguero_vapor": {
+  "nombre": "Carguero de vapor",
+  "categoria": "agua",
+  "locomocion": "agua_profunda",
+  "vida": 900,
+  "blindaje": 0,
+  "velocidad_max": 5.5,
+  "marcha_atras": 2,
+  "aceleracion": 0.5,
+  "giro": 5,
+  "radio": 12,
+  "alto": 11,
+  "reaparicion": 0,
+  "motor": "motor_vapor",
+  "calado": 5,
+  "asientos": [
+   {
+    "nombre": "puente",
+    "armas": [],
+    "protegido": true
+   }
+  ],
+  "descripcion": "Un vapor viejo y lento, cargado de madera, acero o grano. La mayor parte de los convoyes eran barcos así, con tripulaciones civiles.",
+  "_info": "1.4.12: herramientas/datos_1412_atlantico.py (campañas del Atlántico). Gobierno automático en juego/simulacion/travesia.py.",
+  "desde": "1939-09-01"
+ },
+ "petrolero": {
+  "nombre": "Petrolero",
+  "categoria": "agua",
+  "locomocion": "agua_profunda",
+  "vida": 1500,
+  "blindaje": 0,
+  "velocidad_max": 6.2,
+  "marcha_atras": 2,
+  "aceleracion": 0.5,
+  "giro": 5,
+  "radio": 14,
+  "alto": 11,
+  "reaparicion": 0,
+  "motor": "motor_vapor",
+  "calado": 5,
+  "asientos": [
+   {
+    "nombre": "puente",
+    "armas": [],
+    "protegido": true
+   }
+  ],
+  "descripcion": "Llevaba el combustible sin el que no volaba un avión ni andaba un tanque. Cuando ardía, ardía el mar.",
+  "_info": "1.4.12: herramientas/datos_1412_atlantico.py (campañas del Atlántico). Gobierno automático en juego/simulacion/travesia.py.",
+  "desde": "1939-09-01"
+ },
+ "buque_liberty": {
+  "nombre": "Buque Liberty",
+  "categoria": "agua",
+  "locomocion": "agua_profunda",
+  "vida": 1300,
+  "blindaje": 0,
+  "velocidad_max": 5.8,
+  "marcha_atras": 2,
+  "aceleracion": 0.5,
+  "giro": 5,
+  "radio": 13,
+  "alto": 11,
+  "reaparicion": 0,
+  "motor": "motor_vapor",
+  "calado": 5,
+  "asientos": [
+   {
+    "nombre": "puente",
+    "armas": [],
+    "protegido": true
+   }
+  ],
+  "descripcion": "El carguero que los astilleros estadounidenses soldaban por secciones, algunos en pocas semanas. Más de 2.700.",
+  "_info": "1.4.12: herramientas/datos_1412_atlantico.py (campañas del Atlántico). Gobierno automático en juego/simulacion/travesia.py.",
+  "desde": "1941-09-27"
+ },
+ "ballenero_factoria": {
+  "nombre": "Ballenero factoría",
+  "categoria": "agua",
+  "locomocion": "agua_profunda",
+  "vida": 7000,
+  "blindaje": 0,
+  "velocidad_max": 7.9,
+  "marcha_atras": 2,
+  "aceleracion": 0.5,
+  "giro": 9,
+  "radio": 18,
+  "alto": 11,
+  "reaparicion": 0,
+  "motor": "motor_vapor",
+  "calado": 5,
+  "asientos": [
+   {
+    "nombre": "puente",
+    "armas": [],
+    "protegido": true
+   }
+  ],
+  "descripcion": "Un barco enorme para despedazar ballenas en alta mar. En la guerra llevaba petróleo. El Kosmos II, vacío, intentó embestir a un submarino.",
+  "_info": "1.4.12: herramientas/datos_1412_atlantico.py (campañas del Atlántico). Gobierno automático en juego/simulacion/travesia.py.",
+  "desde": "1939-09-01"
  }
 }

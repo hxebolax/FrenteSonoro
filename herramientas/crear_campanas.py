@@ -29,7 +29,8 @@ NOMBRES_NACION = {"eeuu": "Estados Unidos", "usmc": "Cuerpo de Marines", "reino_
 def construir(c: dict) -> dict:
 	salida = {"formato": 1, **{k: v for k, v in c.items() if k != "misiones"}, "misiones": []}
 	for i, m in enumerate(c["misiones"]):
-		f = catalogo.ficha(m["mapa"])
+		# 1.4.12: «mapa» puede ser también la ficha entera (los mares del Atlántico, que no salen en la lista de mapas).
+		f = m["mapa"] if isinstance(m["mapa"], dict) else catalogo.ficha(m["mapa"])
 		if f is None:
 			raise SystemExit(f"{c['id']}: el mapa {m['mapa']} no existe")
 		if m.get("naciones"):
@@ -55,9 +56,18 @@ def construir(c: dict) -> dict:
 			f["escuadrillas"] = m["escuadrillas"]
 		f = {k: v for k, v in f.items() if not k.startswith("_")}
 		nombre_es = m["nombre"]["es"] if isinstance(m["nombre"], dict) else m["nombre"]
-		ficha = gm.generar(f, m["plantilla"], m.get("equipo", "A"), m.get("dificultad", "normal"), int(m["semilla"]), int(m.get("bots", 10)), 150,
+		ficha = gm.generar(f, m["plantilla"], m.get("equipo", "A"), m.get("dificultad", "normal"), int(m["semilla"]), int(m["bots"]) if isinstance(m.get("bots"), (int, str)) else 10, 150,
 						   nombre_es)
 		ficha["id"] = f"{c['id']}_{i + 1}"
+		# 1.4.12: objetivos propios en lugar de los de la plantilla, la batalla naval («travesia»), los bots de cada bando y
+		# la clase recomendada.
+		if m.get("objetivos"):
+			ficha["objetivos"] = m["objetivos"]
+		for clave in ("travesia", "clase_recomendada", "guardias", "sigilo", "alarma", "tiempo_limite"):
+			if m.get(clave) is not None:
+				ficha[clave] = m[clave]
+		if isinstance(m.get("bots"), dict):
+			ficha["bots"] = m["bots"]
 		for clave in ("hora", "clima"):
 			if m.get(clave):
 				ficha[clave] = m[clave]

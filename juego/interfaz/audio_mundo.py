@@ -1267,6 +1267,16 @@ class AudioMundo:
 			self.sonar("sonar", None, "efectos", 0.8 if t == "sonar" else 0.6, 1.0 if t == "sonar" else 0.85)
 		elif t == "carga_lanzada" and pos:
 			self.sonar("caida_agua", pos, "efectos", 0.9, ref=8.0, maximo=300.0)
+		elif t == "casco_cruje":
+			self.sonar(self.hay("casco_cruje") or "inmersion", None, "efectos", 0.9)
+		elif t == "embestida" and pos:
+			self.sonar(self.hay("embestida") or "vehiculo_choque", pos, "vehiculos", 1.0, ref=25.0, maximo=1500.0)
+		elif t == "erizo_lanzado" and e.get("destino"):
+			self.sonar(self.hay("erizo_caen") or "caida_agua", tuple(e["destino"]), "efectos", 0.8, ref=25.0, maximo=600.0, retardo=6.6)
+		elif t == "convoy" and pos and e.get("estado") == "iluminan":
+			self.sonar(self.hay("bengala_luz") or "disparo_lejano", pos, "efectos", 1.0, ref=60.0, maximo=2000.0)
+		elif t == "convoy" and pos and e.get("estado") == "hundido":
+			self.sonar(self.hay("barco_hunde") or "explosion_submarina", pos, "efectos", 1.0, ref=45.0, maximo=2500.0)
 		elif t == "explosion_submarina" and pos:
 			self.sonar("explosion_submarina", pos, "efectos", 1.0, ref=40.0, maximo=1500.0)
 		elif t == "rendicion" and pos:

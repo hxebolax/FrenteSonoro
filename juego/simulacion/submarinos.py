@@ -124,18 +124,57 @@ def lanzar_carga(sim, s, v, arma: str = "carga_profundidad") -> None:
 	sim.evento("carga_lanzada", quien=s.id, equipo=s.equipo, pos=[round(pos[0], 1), round(pos[1], 1), NIVEL_MAR])
 
 
+ERIZO_ALCANCE = 210.0      # metros por delante de la proa
+ERIZO_VUELO = 7.0          # segundos hasta el agua
+ERIZO_RADIO = 24.0         # el corro que forman las 24 bombas
+
+
+def lanzar_erizo(sim, s, v, arma: str = "erizo") -> None:
+	"""El erizo («Hedgehog», 1.4.12): 24 bombas que caen en corro por delante de la proa. Solo estallan si tocan un casco;
+	si no se oye nada, es que no han dado."""
+	if v is None:
+		return
+	dx, dy, _ = geo.direccion(v.rumbo)
+	pos = [v.pos[0] + dx * ERIZO_ALCANCE, v.pos[1] + dy * ERIZO_ALCANCE]
+	sim.__dict__.setdefault("cargas_prof", []).append({"pos": pos, "t": sim.t + ERIZO_VUELO, "quien": s.id, "arma": arma, "erizo": True})
+	sim.evento("erizo_lanzado", quien=s.id, equipo=s.equipo, pos=[round(c, 1) for c in v.pos], destino=[round(pos[0], 1), round(pos[1], 1), NIVEL_MAR])
+
+
+def _cae_erizo(sim, c: dict) -> None:
+	atacante = sim.soldados.get(c["quien"])
+	d = datos.arma(c["arma"])
+	for v in list(sim.vehiculos.values()):
+		if v.destruido or not es_submarino(v) or (atacante is not None and v.equipo == atacante.equipo):
+			continue
+		dist = math.hypot(v.pos[0] - c["pos"][0], v.pos[1] - c["pos"][1])
+		if dist < ERIZO_RADIO + float(v.datos.get("radio", 8)):
+			sim.evento("explosion_submarina", pos=[round(c["pos"][0], 1), round(c["pos"][1], 1), NIVEL_MAR], quien=c["quien"])
+			sim.dañar_vehiculo(v, float(d.get("daño_vehiculo", 900)), atacante, c["arma"])
+			sim.evento("erizo", para=c["quien"], acierta=True)
+			return
+	sim.evento("erizo", para=c["quien"], acierta=False)
+
+
 def _estallar(sim, c: dict) -> None:
 	d = datos.arma(c["arma"])
 	radio = float(d.get("radio", 30))
-	daño = float(d.get("daño_vehiculo", 700))
-	atacante = sim.soldados.get(c["quien"])
+	daño = float(d.get("daño_vehiculo", 700)) * (0.35 if c.get("suave") else 1.0)
+	atacante = sim.soldados.get(c["quien"]) if c["quien"] is not None else None
 	sim.evento("explosion_submarina", pos=[round(c["pos"][0], 1), round(c["pos"][1], 1), NIVEL_MAR], quien=c["quien"])
 	for v in list(sim.vehiculos.values()):
-		if v.destruido or not es_submarino(v):
+		if v.destruido or not es_submarino(v) or c.get("equipo") and c["equipo"] == v.equipo:
 			continue
 		dist = math.hypot(v.pos[0] - c["pos"][0], v.pos[1] - c["pos"][1])
+		if c.get("prof") is not None:
+			dist = math.hypot(dist, profundidad(v) - c["prof"])      # 1.4.12: las de los escoltas de un convoy van graduadas
 		if dist < radio:
-			sim.dañar_vehiculo(v, daño * (1.0 - dist / radio), atacante, c["arma"])
+			golpe = daño * (1.0 - dist / radio)
+			if c.get("suave"):
+				golpe = min(golpe, v.vida - v.vida_max * 0.1)        # los escoltas amigos ayudan, pero no te quitan el submarino
+			sim.dañar_vehiculo(v, golpe, atacante, c["arma"])
+		elif dist < radio * 3:
+			for o in v.ocupantes():
+				sim.evento("casco_cruje", para=o, distancia=int(dist))
 
 
 def _sonar(sim) -> None:
@@ -146,7 +185,8 @@ def _sonar(sim) -> None:
 	for dv in sim.vehiculos.values():
 		if dv.destruido or not lleva_cargas(dv) or not dv.ocupantes():
 			continue
-		for sub in subs:
+		dicho = False
+		for sub in sorted(subs, key=lambda x: math.hypot(x.pos[0] - dv.pos[0], x.pos[1] - dv.pos[1])):       # 1.4.12: se dice el más cercano
 			equipo_dv = next((sim.soldados[o].equipo for o in dv.ocupantes() if o in sim.soldados), dv.equipo)
 			if sub.equipo == equipo_dv:
 				continue
@@ -154,9 +194,10 @@ def _sonar(sim) -> None:
 			if dist > SONAR_ALCANCE:
 				continue
 			contactos.setdefault(equipo_dv, {})[sub.id] = sim.t + SONAR_DURA
-			for o in dv.ocupantes():
+			for o in dv.ocupantes() if not dicho else ():
 				sim.evento("sonar", para=o, vehiculo=sub.id, pos=[round(c, 1) for c in sub.pos], prof=int(round(profundidad(sub))),
 						   distancia=int(dist))
+			dicho = True
 			for o in sub.ocupantes():
 				sim.evento("sonar_enemigo", para=o, pos=[round(c, 1) for c in dv.pos], distancia=int(dist))
 
@@ -187,7 +228,7 @@ def paso(sim) -> None:
 	if cargas:
 		for c in [c for c in cargas if c["t"] <= sim.t]:
 			cargas.remove(c)
-			_estallar(sim, c)
+			_cae_erizo(sim, c) if c.get("erizo") else _estallar(sim, c)
 	if sim.t - sim.__dict__.get("t_sonar", -99.0) >= SONAR_PERIODO:
 		sim.__dict__["t_sonar"] = sim.t
 		_sonar(sim)
