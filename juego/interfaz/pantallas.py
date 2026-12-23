@@ -69,7 +69,6 @@ class MenuGuardadas(Menu):
 			guardado.borrar(c["ruta"])
 			self.app.quitar(m)
 			self.app.voz.decir(tr("Partida borrada."), True)
-			self.refrescar() if hasattr(self, "refrescar") else None
 		ops = [] if c["abre"] else [Opcion(tr("Seguir la partida"), cargar, tr("La abre como la dejaste. El archivo se conserva: puedes volver a él."))]
 		ops.append(Opcion(tr("Borrar esta partida"), lambda: confirmar(self.app, tr("¿Borrar la partida guardada?"), borrar), tr("Pregunta antes.")))
 		m = Menu(self.app, c.get("titulo", ""), ops, intro=c["abre"])

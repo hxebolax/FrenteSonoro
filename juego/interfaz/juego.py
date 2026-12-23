@@ -1900,20 +1900,21 @@ class PantallaJuego(Pantalla):
 		"""Lo que pasa en una batalla en el mar (1.4.12, simulacion/travesia.py)."""
 		est, n = e.get("estado"), e.get("nombre", "")
 		rel = ayudas.relativa(self.oyente(), self.rumbo_oyente(), e["pos"], False) if e.get("pos") else ""
+		clave = f"convoy_{est}_{n}"
 		enemigo = e.get("equipo") != mi_eq
 		if est == "hundido" and e.get("papel") != "mio":
 			quedan = tr("Quedan {n} mercantes.").format(n=e["quedan"]) if e.get("papel") in ("mercante", "suelto") else ""
-			self.voz.aviso((tr("Se hunde el {n}, enemigo.") if enemigo else tr("Hemos perdido el {n}.")).format(n=n) + " " + quedan, 2, 6)
+			self.decir_aviso(clave, (tr("Se hunde el {n}, enemigo.") if enemigo else tr("Hemos perdido el {n}.")).format(n=n) + " " + quedan, 6.0, 2)
 		elif est == "te_ven":
-			self.voz.aviso(tr("¡Te han visto! Es el {n}, {r}.").format(n=n, r=rel), 3, 4)
+			self.decir_aviso(clave, tr("¡Te han visto! Es el {n}, {r}.").format(n=n, r=rel), 4.0, 3)
 		elif est == "iluminan":
-			self.voz.aviso(tr("Proyectiles iluminantes {r}: ahí se ve como de día.").format(r=rel), 2, 5)
+			self.decir_aviso(clave, tr("Proyectiles iluminantes {r}: ahí se ve como de día.").format(r=rel), 5.0, 2)
 		elif est == "averia":
-			self.voz.aviso(tr("Avería: solo funciona un motor. El barco va más despacio."), 3, 5)
+			self.decir_aviso(clave, tr("Avería: solo funciona un motor. El barco va más despacio."), 5.0, 3)
 		elif est == "alto_fuego":
-			self.voz.aviso(tr("Estamos en la superficie. Han dejado de disparar. Para las máquinas."), 3, 5)
+			self.decir_aviso(clave, tr("Estamos en la superficie. Han dejado de disparar. Para las máquinas."), 5.0, 3)
 		elif est == "sale" and enemigo:
-			self.voz.aviso(tr("¡El submarino sale a la superficie, {r}!").format(r=rel), 3, 5)
+			self.decir_aviso(clave, tr("¡El submarino sale a la superficie, {r}!").format(r=rel), 5.0, 3)
 
 	@staticmethod
 	def _correccion_observador(e: dict) -> str:
