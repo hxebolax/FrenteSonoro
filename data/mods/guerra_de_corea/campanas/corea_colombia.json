@@ -1,0 +1,1391 @@
+{
+ "formato": 1,
+ "id": "corea_colombia",
+ "orden": 301,
+ "guerra": "corea",
+ "nacion": "colombia",
+ "etiqueta": {
+  "es": "Colombia (1951-1953)",
+  "en": "Colombia (1951-1953)",
+  "zh": "哥伦比亚（1951—1953）"
+ },
+ "nombre": {
+  "es": "Lejos de Boyacá",
+  "en": "Far from Boyacá",
+  "zh": "远离博亚卡"
+ },
+ "descripcion": {
+  "es": "El Batallón Colombia en la guerra de Corea, contado por Eliécer Rincón, un cabo de Boyacá que se queda cuando sus compañeros vuelven a casa. Del cerro 851 y El Chamizo, en 1951, a la operación Bárbula y la noche de Old Baldy, en marzo de 1953.",
+  "en": "The Colombian Battalion in the Korean War, told through Eliécer Rincón, a corporal from Boyacá who stays when his comrades go home. From Hill 851 and El Chamizo in 1951 to Operation Bárbula and the night of Old Baldy in March 1953.",
+  "zh": "哥伦比亚营在朝鲜战争中的经历，主角是来自博亚卡的下士埃列塞尔·林孔——战友们回国时，他选择了留下。从1951年的851高地和查米索高地，到1953年3月的巴尔布拉行动和老秃山之夜。"
+ },
+ "personajes": [
+  {
+   "id": "rincon",
+   "nombre": "Eliécer Rincón",
+   "descripcion": {
+    "es": "Cabo segundo del Batallón Colombia, campesino de Boyacá. Llega en 1951 con el primer contingente y se queda para guiar a los que vienen detrás. Acaba la guerra de sargento segundo.",
+    "en": "A second corporal of the Colombian Battalion, a farmer from Boyacá. He arrives in 1951 with the first contingent and stays on to guide those who come after. He ends the war a second sergeant.",
+    "zh": "哥伦比亚营二等下士，博亚卡农民。1951年随首批部队抵达，此后留下来带领后来的新兵。战争结束时已是二等中士。"
+   }
+  },
+  {
+   "id": "ospina",
+   "nombre": "Benjamín Ospina",
+   "descripcion": {
+    "es": "Soldado de Antioquia. Trajo una guitarra desde Buenaventura y no la suelta ni en la trinchera. Es el primero en hacer un chiste y el último en dormirse.",
+    "en": "A private from Antioquia. He brought a guitar all the way from Buenaventura and will not let go of it even in the trenches. The first to crack a joke and the last to fall asleep.",
+    "zh": "来自安蒂奥基亚的列兵。他从布埃纳文图拉一路带来一把吉他，在战壕里也不离手。总是第一个讲笑话，最后一个睡着。"
+   }
+  },
+  {
+   "id": "buitrago",
+   "nombre": "Horacio Buitrago",
+   "descripcion": {
+    "es": "Sargento segundo, de Santander. Habla poco y oye mucho: enseña a los suyos a caminar de noche sin hacer ruido.",
+    "en": "A second sergeant from Santander. He says little and hears a lot: he teaches his men to walk at night without a sound.",
+    "zh": "来自桑坦德的二等中士。话不多，耳朵却很灵：他教手下在夜里走路不出一点声响。"
+   }
+  },
+  {
+   "id": "mahecha",
+   "nombre": "Silvestre Mahecha",
+   "descripcion": {
+    "es": "Radioperador, del Tolima. Llega con los reemplazos de 1952. Lleva la radio a la espalda y sabe quién llama solo por cómo respira.",
+    "en": "A radio operator from Tolima. He arrives with the 1952 replacements. He carries the radio on his back and knows who is calling just from the way they breathe.",
+    "zh": "来自托利马的无线电员，1952年随补充兵抵达。他背着电台，光听呼吸声就知道是谁在呼叫。"
+   }
+  },
+  {
+   "id": "rivera",
+   "nombre": "Wilfredo Rivera",
+   "descripcion": {
+    "es": "Cabo puertorriqueño del ejército estadounidense, enlace e intérprete del batallón. Traduce las órdenes y, cuando hace falta, también los silencios.",
+    "en": "A Puerto Rican corporal in the US Army, the battalion's liaison and interpreter. He translates the orders and, when need be, the silences too.",
+    "zh": "美军中的波多黎各籍下士，营里的联络员兼翻译。他翻译命令，必要时也翻译沉默。"
+   }
+  }
+ ],
+ "prologo": {
+  "es": "Escucha. La sirena de un barco, órdenes en tres idiomas y una banda que toca en un muelle. Es junio de mil novecientos cincuenta y uno y el transporte Aiken Victory acaba de atracar en Pusan, en el sur de Corea. A bordo vienen más de mil hombres que embarcaron en Buenaventura en el mes de mayo. Son el Batallón Colombia.\nEl cabo segundo Eliécer Rincón baja la pasarela con las piernas todavía blandas del mar. Es de Boyacá, de una tierra fría de papa y de niebla, y el calor de aquel puerto se le pega a la garganta. Detrás oye una guitarra que tropieza con cada escalón: es Benjamín Ospina, de Antioquia, que no ha querido guardarla en la bodega.\nDurante seis semanas se entrenan cerca del puerto, junto a etíopes y estadounidenses. Reciben el fusil Garand, las carabinas, las ametralladoras Browning. Un cabo puertorriqueño, Wilfredo Rivera, les traduce las órdenes. El sargento Buitrago les enseña lo que no viene en los manuales: a atarse bien las botas, a tiznarse la cara con corcho quemado, a no fumar en patrulla, porque el tabaco se huele desde lejos.\nLas cartas de casa tardan un mes. Rincón las lee despacio, para que duren.\nEl treinta de julio suben a los camiones, camino del norte. En el valle de Hwacheon, el primero de agosto, el motor se para y por fin se oye el frente: un trueno bajo que no termina nunca.\n«¿Y eso queda muy lejos de Boyacá?», pregunta Ospina.\nRincón escucha un rato antes de contestar. «Lo más lejos que hay.»",
+  "en": "Listen. A ship's horn, orders in three languages and a band playing on a quayside. It is June, nineteen fifty-one, and the transport Aiken Victory has just docked at Pusan, in the south of Korea. On board are more than a thousand men who embarked at Buenaventura in May. They are the Colombian Battalion.\nSecond Corporal Eliécer Rincón comes down the gangway with his legs still soft from the sea. He is from Boyacá, a cold land of potatoes and mist, and the heat of this harbour sticks in his throat. Behind him he hears a guitar bumping against every step: it is Benjamín Ospina, from Antioquia, who refused to stow it in the hold.\nFor six weeks they train near the port, alongside Ethiopians and Americans. They are given the Garand rifle, the carbines, the Browning machine guns. A Puerto Rican corporal, Wilfredo Rivera, translates the orders. Sergeant Buitrago teaches them what is not in the manuals: to tie their boots tight, to blacken their faces with burnt cork, not to smoke on patrol, because tobacco can be smelt from far away.\nLetters from home take a month. Rincón reads them slowly, to make them last.\nOn the thirtieth of July they climb into the trucks and head north. In the Hwacheon valley, on the first of August, the engine stops and at last they can hear the front: a low thunder that never ends.\n“Is that very far from Boyacá?” asks Ospina.\nRincón listens for a while before answering. “As far as it gets.”",
+  "zh": "听。轮船的汽笛，三种语言的口令，还有码头上一支乐队的演奏。1951年6月，“艾肯胜利号”运输船刚刚停靠在朝鲜半岛南端的釜山港。船上有一千多人，5月从布埃纳文图拉登船。他们就是哥伦比亚营。\n二等下士埃列塞尔·林孔走下舷梯，双腿还带着海上的绵软。他来自博亚卡，那里寒冷多雾，遍地是土豆田，而这座港口的热气黏在他的嗓子里。身后传来吉他磕碰台阶的声响：那是安蒂奥基亚人本哈明·奥斯皮纳，他说什么也不肯把琴放进货舱。\n接下来的六个星期，他们在港口附近和埃塞俄比亚人、美国人一起训练。他们领到了加兰德步枪、卡宾枪和勃朗宁机枪。波多黎各下士威尔弗雷多·里维拉为他们翻译命令。布伊特拉戈中士则教他们手册上没有的东西：靴带要系紧，脸要用烧过的软木涂黑，巡逻时不能抽烟，因为烟味老远就闻得到。\n家信要走一个月。林孔读得很慢，好让它们多陪自己一会儿。\n7月30日，他们登上卡车向北开去。8月1日，在华川谷地，发动机熄了火，他们终于听见了前线：一阵低沉的雷声，没有尽头。\n“那儿离博亚卡很远吧？”奥斯皮纳问。\n林孔听了好一会儿才回答：“再没有比这更远的地方了。”"
+ },
+ "epilogo": {
+  "es": "El último ruido de la guerra es uno que falta. En julio de mil novecientos cincuenta y tres, una noche, los cañones se callan, y el sargento segundo Eliécer Rincón se despierta porque no los oye. Sale de la trinchera. Hay grillos. A lo lejos, alguien tose al otro lado del valle, y nadie dispara.\nMás de cuatro mil colombianos pasaron por Corea en aquellos años. Las cuentas de los muertos no coinciden: unos dicen ciento treinta y uno, otros más de ciento sesenta, y en un monumento de Incheon son más de doscientos. Rincón no discute los números. Él cuenta por voces. La del sargento Buitrago, que hablaba bajo. La de los que subieron a El Chamizo y se quedaron allí. Las de aquella noche de marzo en Old Baldy, que se fueron apagando en la radio una por una.\nVuelve en barco. En la cubierta, Benjamín Ospina toca la guitarra con un brazo que ya no se dobla del todo, y desafina, y nadie se queja. Silvestre Mahecha, el radioperador, duerme con la mano en la oreja.\nEn Boyacá hace frío y huele a tierra mojada. La gente le pregunta poco. Corea queda lejos y casi nadie sabe dónde. Un vecino quiere saber si ganaron.\nRincón piensa en los cerros. En los que tomaron y devolvieron el mismo día. En el que perdieron. En los hombres del otro lado, que también tosían de noche y también tendrían una casa.\n«Volvimos», contesta. «Los que volvimos.»\nAquella noche llueve sobre el tejado. Durante un momento parece artillería. Luego es solo lluvia, y Rincón la escucha hasta quedarse dormido.",
+  "en": "The last sound of the war is one that is missing. One night in July, nineteen fifty-three, the guns fall silent, and Second Sergeant Eliécer Rincón wakes because he cannot hear them. He steps out of the trench. There are crickets. Far off, someone coughs on the other side of the valley, and nobody fires.\nMore than four thousand Colombians passed through Korea in those years. The counts of the dead do not agree: some say a hundred and thirty-one, others more than a hundred and sixty, and on a monument in Incheon there are over two hundred. Rincón does not argue about numbers. He counts by voices. Sergeant Buitrago's, always low. Those of the men who climbed El Chamizo and stayed there. Those of that March night on Old Baldy, going out on the radio one by one.\nHe goes home by ship. On deck Benjamín Ospina plays the guitar with an arm that no longer bends all the way, out of tune, and nobody complains. Silvestre Mahecha, the radio operator, sleeps with a hand over his ear.\nIn Boyacá it is cold and smells of wet earth. People ask him little. Korea is far away and hardly anyone knows where. A neighbour wants to know whether they won.\nRincón thinks of the hills. The ones they took and gave back the same day. The one they lost. The men on the other side, who also coughed at night and must also have had a home.\n“We came back,” he answers. “Those of us who came back.”\nThat night rain falls on the roof. For a moment it sounds like artillery. Then it is only rain, and Rincón listens to it until he falls asleep.",
+  "zh": "战争的最后一种声音，是一种消失了的声音。1953年7月的一个夜晚，大炮沉默了，二等中士埃列塞尔·林孔反而醒了，因为他听不见炮声。他走出战壕。有蟋蟀在叫。远处，山谷对面有人咳嗽，没有人开枪。\n那几年里，先后有四千多名哥伦比亚人来到朝鲜。阵亡人数众说不一：有人说一百三十一，有人说一百六十多，而仁川的一座纪念碑上写着两百多。林孔从不争论数字。他用声音来数。布伊特拉戈中士的声音，总是压得很低。那些冲上查米索高地、再也没有下来的人的声音。还有3月那一夜，老秃山上的声音，在电台里一个接一个地熄灭。\n他坐船回国。甲板上，本哈明·奥斯皮纳弹着吉他，一条胳膊再也弯不到底，弹走了调，却没有人抱怨。无线电员西尔维斯特雷·马埃查睡着了，手还捂在耳朵上。\n博亚卡很冷，空气里是湿泥土的气味。人们很少问他什么。朝鲜太远，几乎没人知道在哪里。一个邻居想知道他们打赢了没有。\n林孔想起那些山头。有些当天夺下，当天又放弃。有一座，他们丢了。他也想起对面的那些人，他们夜里同样会咳嗽，想必也同样有个家。\n“我们回来了，”他回答，“回得来的，都回来了。”\n那天夜里，雨打在屋顶上。有那么一刻，听起来像炮声。后来就只是雨了，林孔听着雨声，慢慢睡着了。"
+ },
+ "misiones": [
+  {
+   "formato": 1,
+   "id": "corea_colombia_1",
+   "nombre": {
+    "es": "Siete de agosto",
+    "en": "The Seventh of August",
+    "zh": "八月七日"
+   },
+   "plantilla": "golpe_de_mano",
+   "mapa": "guerra_de_corea_cerro_851",
+   "ficha_mapa": {
+    "formato": 1,
+    "generador": 1,
+    "id": "guerra_de_corea_cerro_851",
+    "orden": 306,
+    "nombre": "El cerro 851",
+    "descripcion": "Agosto de 1951. Un cerro empinado delante del paso de Heugun, en el valle de Hwacheon: el primer combate del Batallón Colombia, de noche y con once heridos.",
+    "guerra": "corea",
+    "historico": true,
+    "bioma": "campo",
+    "paisaje": "montana",
+    "tamano": 1000,
+    "semilla": 489,
+    "relieve": 0.85,
+    "num_banderas": 6,
+    "num_pueblos": 0,
+    "vegetacion": 0.35,
+    "aviacion": true,
+    "armada": false,
+    "blindados": true,
+    "nombres_banderas": [
+     "La línea Wyoming",
+     "El valle de Hwacheon",
+     "La falda del cerro 851",
+     "El paso de Heugun",
+     "La cima del cerro 851",
+     "El río Pukhan"
+    ],
+    "orden_banderas": true,
+    "banderas": [
+     {
+      "nombre": "La línea Wyoming",
+      "pos": [
+       600,
+       296
+      ],
+      "dueño": "A"
+     },
+     {
+      "nombre": "El valle de Hwacheon",
+      "pos": [
+       544,
+       440
+      ],
+      "dueño": "neutral"
+     },
+     {
+      "nombre": "La falda del cerro 851",
+      "pos": [
+       616,
+       616
+      ],
+      "dueño": "neutral"
+     },
+     {
+      "nombre": "El paso de Heugun",
+      "pos": [
+       752,
+       680
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "La cima del cerro 851",
+      "pos": [
+       616,
+       744
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "El río Pukhan",
+      "pos": [
+       288,
+       592
+      ],
+      "dueño": "neutral"
+     }
+    ],
+    "equipos": {
+     "A": {
+      "nombre": "Colombia",
+      "nacion": "colombia"
+     },
+     "B": {
+      "nombre": "Voluntarios del Pueblo Chino",
+      "nacion": "china_corea"
+     }
+    },
+    "aniversario": "1951-08-07",
+    "tipos_obra": [
+     "bunker_troncos_corea",
+     "sacos",
+     "alambrada",
+     "nido"
+    ],
+    "clima": {
+     "dinamico": true,
+     "estados": {
+      "despejado": 3,
+      "niebla": 1,
+      "lluvia": 1
+     }
+    },
+    "zonas": [
+     {
+      "nombre": "La línea Wyoming",
+      "descripcion": "La línea de partida. Desde aquí salió la compañía A a las doce y media de la noche, reforzada con hombres de la B y de la C."
+     },
+     {
+      "nombre": "La falda del cerro 851",
+      "descripcion": "Una subida dura, casi a gatas y a oscuras, bajo las granadas que caían desde posiciones cubiertas."
+     },
+     {
+      "nombre": "La cima del cerro 851",
+      "descripcion": "El puesto avanzado chino. Los colombianos rompieron su defensa a las ocho y diez de la mañana, apuntaron lo que vieron y volvieron a sus líneas."
+     },
+     {
+      "nombre": "El paso de Heugun",
+      "descripcion": "Heuguntoryong, el paso de montaña que se abre al norte del valle de Hwacheon."
+     },
+     {
+      "nombre": "El sendero del corcho quemado",
+      "x": 496,
+      "y": 472,
+      "radio": 40,
+      "ambiente": "campo",
+      "descripcion": "Por aquí se patrulla con la cara tiznada de corcho, las botas bien atadas y sin tabaco: el olor delata."
+     }
+    ],
+    "secretos": [
+     {
+      "tipo": "lugar",
+      "cerca": "La línea Wyoming",
+      "nombre": "Las banderas de Yokosuka",
+      "texto": "Aquel mismo 7 de agosto, más de setenta barcos de guerra izaron la bandera colombiana en el puerto japonés de Yokosuka, por el día de Boyacá. Lo contó el capitán de navío Manuel Torres Guzmán, que lo vivió."
+     }
+    ]
+   },
+   "equipo_jugador": "A",
+   "dificultad": "facil",
+   "bots": {
+    "A": 10,
+    "B": 5
+   },
+   "tickets": {
+    "A": 210,
+    "B": 150
+   },
+   "tiempo_limite": 0,
+   "objetivos": [
+    {
+     "tipo": "llegar",
+     "bandera": 2,
+     "radio": 35
+    },
+    {
+     "tipo": "destruir",
+     "bandera": 4,
+     "vida": 120,
+     "clase_objetivo": "puesto",
+     "nombre_objetivo": {
+      "es": "el puesto avanzado chino",
+      "en": "the Chinese outpost",
+      "zh": "中国军队的前哨"
+     }
+    },
+    {
+     "tipo": "recoger",
+     "bandera": 4,
+     "nombre_objetivo": {
+      "es": "el croquis de las posiciones chinas",
+      "en": "the sketch of the Chinese positions",
+      "zh": "中国军队阵地草图"
+     }
+    },
+    {
+     "tipo": "llegar",
+     "bandera": 0,
+     "radio": 40
+    }
+   ],
+   "semilla": 5201,
+   "sigilo": true,
+   "guardias": true,
+   "alarma": "refuerzos",
+   "refuerzos": 4,
+   "hora": "noche",
+   "clase_recomendada": "comando",
+   "briefing": {
+    "es": "Agosto de 1951, valle de Hwacheon. Es el bautismo de fuego del Batallón Colombia. Sube de noche a la falda del cerro 851, destruye el puesto avanzado chino de la cima, recoge el croquis de sus posiciones y vuelve a la línea Wyoming. Mientras no os oigan, tenéis ventaja: agáchate y no corras.",
+    "en": "August 1951, Hwacheon valley. This is the Colombian Battalion's baptism of fire. Climb the slope of Hill 851 by night, destroy the Chinese outpost on the summit, pick up the sketch of their positions and return to the Wyoming Line. You have the edge as long as they do not hear you: keep low and do not run.",
+    "zh": "1951年8月，华川谷地。这是哥伦比亚营的首次战斗。趁夜登上851高地的山坡，摧毁山顶的中国军队前哨，取得阵地草图，然后返回怀俄明线。只要没被听见，你们就占优势：压低身子，不要奔跑。"
+   },
+   "clima": "despejado",
+   "capitulo": {
+    "es": "Capítulo 1",
+    "en": "Chapter 1",
+    "zh": "第1章"
+   },
+   "narracion_inicio": {
+    "es": "Primero, el roce de la tela. Luego, el tintineo de una hebilla, y la mano del sargento Buitrago que la calla. Son las doce y media de la noche del siete de agosto de mil novecientos cincuenta y uno, y la compañía A sale de la línea Wyoming en fila, sin una luz, sin una palabra.\nEs la primera vez. Hasta hoy, el Batallón Colombia solo ha disparado contra dianas. Ahora está agregado al veintiún Regimiento de la veinticuatro División estadounidense, y le han pedido algo concreto: subir al cerro 851, delante del paso de Heugun, tomar el puesto avanzado chino, averiguar qué hay detrás y volver.\nEliécer Rincón camina con la mano en la mochila del que va delante. Huele a corcho quemado y a monte húmedo. Oye el agua en el fondo del valle, un pájaro, su propia sangre en los oídos.\n«Hoy es la fiesta de la batalla de Boyacá», susurra Ospina a su espalda. «En su tierra estarán echando cohetes, mi cabo.»\n«Aquí también los van a echar», contesta Buitrago. «Silencio.»\nLa cuesta empieza de golpe. Hay que subir con las manos. Y muy arriba, en lo oscuro, alguien carraspea y dice unas palabras en un idioma que Rincón no ha oído nunca.",
+    "en": "First, the brush of cloth. Then the clink of a buckle, and Sergeant Buitrago's hand closing over it. It is half past twelve on the night of the seventh of August, nineteen fifty-one, and A Company leaves the Wyoming Line in single file, without a light, without a word.\nIt is the first time. Until today the Colombian Battalion has only fired at targets. Now it is attached to the 21st Regiment of the American 24th Division, and it has been asked for something definite: climb Hill 851, in front of the Heugun Pass, take the Chinese outpost, find out what lies behind it, and come back.\nEliécer Rincón walks with a hand on the pack of the man in front. There is a smell of burnt cork and damp hillside. He hears the water at the bottom of the valley, a bird, his own blood in his ears.\n“Today is the feast of the Battle of Boyacá,” whispers Ospina behind him. “They'll be letting off rockets where you come from, Corporal.”\n“They'll be letting them off here too,” answers Buitrago. “Quiet.”\nThe slope begins all at once. They have to climb with their hands. And high above, in the dark, someone clears his throat and says a few words in a language Rincón has never heard.",
+    "zh": "先是布料的摩擦声。接着，皮带扣叮的一响，布伊特拉戈中士伸手按住了它。1951年8月7日凌晨零点三十分，A连排成一列纵队离开怀俄明线，没有一点光，也没有一句话。\n这是第一次。在今天以前，哥伦比亚营只对着靶子开过枪。如今，它配属美军第24师第21团，接到的任务很明确：登上黑云吐岭前方的851高地，拿下中国军队的前哨，摸清后面的情况，然后撤回来。\n埃列塞尔·林孔一只手搭在前面那人的背包上往前走。空气里是烧焦的软木和潮湿山林的气味。他听见谷底的水声、一声鸟叫，还有自己耳朵里血液的搏动。\n“今天是博亚卡战役纪念日，”奥斯皮纳在背后低声说，“下士，您老家这会儿该放烟花了。”\n“这儿也会放的，”布伊特拉戈答道，“安静。”\n山坡突然陡了起来，得手脚并用往上爬。高高的黑暗里，有人清了清嗓子，说了几句话，那种语言林孔从来没有听过。"
+   },
+   "narracion_fin": {
+    "es": "A las ocho y diez de la mañana, el puesto está roto. Rincón baja con un croquis arrugado en el bolsillo y las rodillas en carne viva. Hay once heridos. Los cuentan dos veces, porque no se lo creen: once heridos y ningún muerto. En la línea Wyoming, el cabo Rivera les sirve café y les pregunta qué han visto. Nadie sabe por dónde empezar. Ospina intenta reírse y no le sale. Buitrago limpia su fusil, muy despacio. «Hoy ha sido fácil», dice. Rincón mira el cerro, ya lejos, y piensa que ojalá no le hubiera dicho eso.",
+    "en": "By ten past eight in the morning, the outpost is broken. Rincón comes down with a crumpled sketch in his pocket and his knees skinned raw. There are eleven wounded. They count them twice, because they cannot believe it: eleven wounded and not one dead. On the Wyoming Line Corporal Rivera pours them coffee and asks what they saw. Nobody knows where to begin. Ospina tries to laugh and cannot. Buitrago cleans his rifle, very slowly. “Today was easy,” he says. Rincón looks at the hill, already far behind them, and wishes he had not said that.",
+    "zh": "早上八点十分，前哨被攻破了。林孔下山时，口袋里揣着一张揉皱的草图，两个膝盖磨得血肉模糊。十一人负伤。他们数了两遍，因为不敢相信：十一人负伤，无人阵亡。回到怀俄明线，里维拉下士给他们倒上咖啡，问他们看见了什么。谁也不知道从哪儿说起。奥斯皮纳想笑，却笑不出来。布伊特拉戈慢慢地擦着步枪。“今天算容易的。”他说。林孔望着已经远去的山头，真希望他没有说过这句话。"
+   }
+  },
+  {
+   "formato": 1,
+   "id": "corea_colombia_2",
+   "nombre": {
+    "es": "El árbol que aguantó",
+    "en": "The Tree That Held",
+    "zh": "不倒的树"
+   },
+   "plantilla": "asalto",
+   "mapa": "guerra_de_corea_el_chamizo",
+   "ficha_mapa": {
+    "formato": 1,
+    "generador": 1,
+    "id": "guerra_de_corea_el_chamizo",
+    "orden": 307,
+    "nombre": "El Chamizo",
+    "descripcion": "13 de octubre de 1951, primer día de la operación Nómada. Tres cerros al sur de Kumsong a los que los colombianos pusieron nombre: Don Polo, La Teta y El Chamizo.",
+    "guerra": "corea",
+    "historico": true,
+    "bioma": "campo",
+    "paisaje": "montana",
+    "tamano": 1100,
+    "semilla": 662,
+    "relieve": 0.8,
+    "num_banderas": 6,
+    "num_pueblos": 0,
+    "vegetacion": 0.2,
+    "aviacion": true,
+    "armada": false,
+    "blindados": true,
+    "nombres_banderas": [
+     "La línea Wyoming",
+     "Tierra de nadie",
+     "Don Polo",
+     "La Teta",
+     "El Chamizo",
+     "Las alturas de Kumsong"
+    ],
+    "orden_banderas": true,
+    "banderas": [
+     {
+      "nombre": "La línea Wyoming",
+      "pos": [
+       640,
+       272
+      ],
+      "dueño": "A"
+     },
+     {
+      "nombre": "Tierra de nadie",
+      "pos": [
+       600,
+       392
+      ],
+      "dueño": "neutral"
+     },
+     {
+      "nombre": "Don Polo",
+      "pos": [
+       384,
+       768
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "La Teta",
+      "pos": [
+       728,
+       720
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "El Chamizo",
+      "pos": [
+       656,
+       752
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "Las alturas de Kumsong",
+      "pos": [
+       552,
+       888
+      ],
+      "dueño": "B"
+     }
+    ],
+    "equipos": {
+     "A": {
+      "nombre": "Colombia",
+      "nacion": "colombia"
+     },
+     "B": {
+      "nombre": "Voluntarios del Pueblo Chino",
+      "nacion": "china_corea",
+      "tuneles": 2
+     }
+    },
+    "aniversario": "1951-10-13",
+    "tipos_obra": [
+     "bunker_troncos_corea",
+     "sacos",
+     "alambrada",
+     "nido"
+    ],
+    "clima": {
+     "dinamico": true,
+     "estados": {
+      "niebla": 3,
+      "despejado": 2
+     }
+    },
+    "zonas": [
+     {
+      "nombre": "El Chamizo",
+      "descripcion": "El cerro del árbol medio destruido que aguantó los bombardeos. Fue el primero de los tres en caer."
+     },
+     {
+      "nombre": "Don Polo",
+      "descripcion": "Lleva el nombre del comandante del batallón, el teniente coronel Jaime Polanía Puyo."
+     },
+     {
+      "nombre": "La Teta",
+      "descripcion": "Debe el nombre a su forma. Hubo varios intentos antes de tomarla."
+     },
+     {
+      "nombre": "Tierra de nadie",
+      "descripcion": "El valle entre las dos líneas. Los colombianos lo cruzaron a oscuras desde las cinco de la madrugada."
+     },
+     {
+      "nombre": "Las bocas de los túneles",
+      "x": 648,
+      "y": 632,
+      "radio": 40,
+      "ambiente": "montana",
+      "descripcion": "Agujeros en la ladera. Los defensores esperaban dentro a que pasara la artillería y salían cuando se callaba."
+     }
+    ],
+    "secretos": [
+     {
+      "tipo": "lugar",
+      "cerca": "La Teta",
+      "nombre": "El himno del cabo Ramos",
+      "texto": "El cabo primero Helio de Jesús Ramos había escrito el himno del batallón y se lo dio al teniente Puyana para que lo publicara en El Tiempo. No llegó a salir. Ramos fue de los primeros en caer."
+     },
+     {
+      "tipo": "lugar",
+      "cerca": "El Chamizo",
+      "nombre": "La ametralladora de Arango",
+      "texto": "El soldado Rodrigo Arango Quintero, con dos balas en el pecho, pidió que le colocaran el arma para seguir disparando. Recibió la Estrella de Plata, y un batallón colombiano lleva su nombre."
+     }
+    ]
+   },
+   "equipo_jugador": "A",
+   "dificultad": "normal",
+   "bots": {
+    "A": 18,
+    "B": 15
+   },
+   "tickets": {
+    "A": 150,
+    "B": 150
+   },
+   "tiempo_limite": 0,
+   "objetivos": [
+    {
+     "tipo": "capturar",
+     "bandera": 4
+    },
+    {
+     "tipo": "capturar",
+     "bandera": 2
+    },
+    {
+     "tipo": "capturar",
+     "bandera": 3
+    },
+    {
+     "tipo": "defender",
+     "bandera": 3,
+     "segundos": 90
+    }
+   ],
+   "semilla": 5202,
+   "briefing": {
+    "es": "13 de octubre de 1951, operación Nómada, al sur de Kumsong. Con las compañías de asalto del Batallón Colombia, toma El Chamizo y después Don Polo y La Teta, y aguanta el contraataque. Hay niebla: los chinos salen de sus túneles cuando se calla la artillería.",
+    "en": "13 October 1951, Operation Nomad, south of Kumsong. With the assault companies of the Colombian Battalion, take El Chamizo, then Don Polo and La Teta, and hold against the counterattack. There is fog: the Chinese come out of their tunnels when the artillery goes quiet.",
+    "zh": "1951年10月13日，金城以南，“游牧者行动”。随哥伦比亚营的突击连拿下查米索，再夺取唐波洛和拉特塔，并顶住反击。雾很大：炮声一停，中国士兵就会从坑道里出来。"
+   },
+   "hora": "dia",
+   "clima": "niebla",
+   "capitulo": {
+    "es": "Capítulo 2",
+    "en": "Chapter 2",
+    "zh": "第2章"
+   },
+   "narracion_inicio": {
+    "es": "La niebla apaga los pasos, pero no los nombres. Se los van diciendo unos a otros, en voz baja, para no perderse: aquí, Rincón; aquí, Ospina; aquí, Buitrago.\nEs el trece de octubre de mil novecientos cincuenta y uno, las cinco de la madrugada. Hoy empieza la operación Nómada, camino de Kumsong. En los mapas estadounidenses, los tres cerros de delante son números. Los colombianos les han puesto nombre. Al primero, Don Polo, por el coronel Polanía. Al segundo, La Teta, por la forma, y a nadie le ha hecho falta explicación. Al tercero, El Chamizo, por un árbol medio destrozado que sigue en pie en la cima después de todos los bombardeos.\n«Un árbol terco», dice Ospina. «Debe de ser santandereano.»\nEl sargento Buitrago, que lo es, casi sonríe. Después reparte granadas y se le va la sonrisa. Ahí arriba hay trincheras y túneles, y los hombres que los han cavado esperan dentro a que pase la artillería.\nAl otro lado de la niebla se oye una pala que rasca la piedra. Luego se detiene. Rincón aprieta el fusil. La claridad empieza a subir por el valle y, con ella, la primera ametralladora.",
+    "en": "The fog muffles their steps, but not their names. They pass them to one another in low voices so as not to get lost: here, Rincón; here, Ospina; here, Buitrago.\nIt is the thirteenth of October, nineteen fifty-one, five in the morning. Today Operation Nomad begins, on the road to Kumsong. On the American maps the three hills ahead are numbers. The Colombians have given them names. The first, Don Polo, after Colonel Polanía. The second, La Teta, the breast, for its shape, and nobody has needed an explanation. The third, El Chamizo, after a half-shattered tree that is still standing on the summit after all the bombardments.\n“A stubborn tree,” says Ospina. “It must be from Santander.”\nSergeant Buitrago, who is, almost smiles. Then he hands out grenades and the smile goes. There are trenches and tunnels up there, and the men who dug them are waiting inside for the artillery to pass.\nOn the other side of the fog a shovel scrapes on stone. Then it stops. Rincón grips his rifle. The light begins to climb the valley and, with it, the first machine gun.",
+    "zh": "雾吞掉了脚步声，却吞不掉名字。他们压低声音一个传一个，免得走散：林孔在；奥斯皮纳在；布伊特拉戈在。\n1951年10月13日，凌晨五点。通往金城的“游牧者行动”今天开始。在美军地图上，前面三座山头只有编号。哥伦比亚人给它们起了名字。第一座叫唐波洛，取自波拉尼亚中校的姓。第二座叫拉特塔，意思是“乳房”，是照着山形起的，谁也不用解释。第三座叫查米索，意思是“枯树”，因为山顶有一棵被炸掉半边的树，挨过所有轰炸，至今还立着。\n“真是棵倔树，”奥斯皮纳说，“准是桑坦德来的。”\n布伊特拉戈中士正是桑坦德人，他差点笑了出来。接着他开始分发手榴弹，笑意也没了。山上有战壕，有坑道，挖出它们的人正躲在里面，等着炮击过去。\n雾的那一头，有铁锹刮着石头。随后声音停了。林孔握紧步枪。天光顺着山谷慢慢爬上来，第一挺机枪也跟着响了。"
+   },
+   "narracion_fin": {
+    "es": "Hacia las dos y media de la tarde se hace un silencio raro. El Chamizo ha caído, y luego los otros dos. El árbol sigue en la cima, con una rama menos. Ocho muertos y veintitrés heridos, dirá el parte. El sargento Horacio Buitrago está entre los muertos. Rincón lo encuentra junto a la trinchera, con la mano abierta, como cuando pedía silencio. Ospina deja a su lado la última cantimplora que queda llena. Esa noche nadie toca la guitarra. Rincón ata bien las botas de los más jóvenes, una por una, sin decir nada, y así se enteran todos de quién manda ahora la escuadra.",
+    "en": "Around half past two in the afternoon a strange silence falls. El Chamizo has fallen, and then the other two. The tree is still on the summit, with one branch fewer. Eight dead and twenty-three wounded, the report will say. Sergeant Horacio Buitrago is among the dead. Rincón finds him beside the trench, his hand open, the way it was when he asked for silence. Ospina leaves the last full canteen at his side. Nobody plays the guitar that night. Rincón ties the boots of the youngest men, one by one, without a word, and that is how everyone learns who leads the squad now.",
+    "zh": "下午两点半左右，四周陷入一种奇怪的寂静。查米索拿下了，接着是另外两座。那棵树还立在山顶，又少了一根枝丫。战报会写：八人阵亡，二十三人负伤。奥拉西奥·布伊特拉戈中士就在阵亡者之中。林孔在战壕边找到了他，他的手张开着，就像平时示意大家安静那样。奥斯皮纳把最后一只满着的水壶放在他身旁。那天夜里，没有人弹吉他。林孔给最年轻的几个兵一个一个系紧靴带，什么也没说，大家便都明白了，现在由谁带这个班。"
+   }
+  },
+  {
+   "formato": 1,
+   "id": "corea_colombia_3",
+   "nombre": {
+    "es": "La marcha sangrienta",
+    "en": "The Bloody March",
+    "zh": "血路"
+   },
+   "plantilla": "asalto",
+   "mapa": "guerra_de_corea_cerro_552",
+   "ficha_mapa": {
+    "formato": 1,
+    "generador": 1,
+    "id": "guerra_de_corea_cerro_552",
+    "orden": 308,
+    "nombre": "El cerro 552",
+    "descripcion": "Octubre de 1951. Nueve días de avance entre la niebla, de la línea Nomad a las alturas que dominan el valle de Kumsong. Un capitán colombiano lo llamó «la marcha sangrienta».",
+    "guerra": "corea",
+    "historico": true,
+    "bioma": "campo",
+    "paisaje": "montana",
+    "tamano": 1100,
+    "semilla": 814,
+    "relieve": 0.8,
+    "num_banderas": 6,
+    "num_pueblos": 1,
+    "vegetacion": 0.25,
+    "aviacion": true,
+    "armada": false,
+    "blindados": true,
+    "nombres_banderas": [
+     "La línea Nomad",
+     "La bolsa del túnel",
+     "Chup'a-ri",
+     "Kumsong",
+     "El cerro 552",
+     "El valle de Kumsong"
+    ],
+    "orden_banderas": true,
+    "banderas": [
+     {
+      "nombre": "La línea Nomad",
+      "pos": [
+       640,
+       304
+      ],
+      "dueño": "A"
+     },
+     {
+      "nombre": "La bolsa del túnel",
+      "pos": [
+       728,
+       464
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "Chup'a-ri",
+      "pos": [
+       272,
+       464
+      ],
+      "dueño": "neutral"
+     },
+     {
+      "nombre": "Kumsong",
+      "pos": [
+       672,
+       832
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "El cerro 552",
+      "pos": [
+       272,
+       744
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "El valle de Kumsong",
+      "pos": [
+       872,
+       792
+      ],
+      "dueño": "B"
+     }
+    ],
+    "equipos": {
+     "A": {
+      "nombre": "Colombia",
+      "nacion": "colombia"
+     },
+     "B": {
+      "nombre": "Voluntarios del Pueblo Chino",
+      "nacion": "china_corea"
+     }
+    },
+    "nombres_pueblos": [
+     "Kumsong"
+    ],
+    "aniversario": "1951-10-22",
+    "tipos_obra": [
+     "bunker_troncos_corea",
+     "sacos",
+     "alambrada",
+     "nido"
+    ],
+    "clima": {
+     "dinamico": true,
+     "estados": {
+      "niebla": 3,
+      "despejado": 1,
+      "lluvia": 1
+     }
+    },
+    "zonas": [
+     {
+      "nombre": "El cerro 552",
+      "descripcion": "La altura que domina el valle de Kumsong. Los colombianos la tomaron el 22 de octubre, antes de la hora prevista."
+     },
+     {
+      "nombre": "La bolsa del túnel",
+      "descripcion": "Uno de los grupos chinos que el avance dejó atrás. Había que limpiarlos uno a uno, porque disparaban por la espalda."
+     },
+     {
+      "nombre": "Kumsong",
+      "descripcion": "La ciudad que los chinos abandonaron hacia el 23 de octubre. El día 20, carros aliados habían llegado hasta sus afueras."
+     },
+     {
+      "nombre": "Chup'a-ri",
+      "descripcion": "Unas casas junto a las posiciones colombianas de aquel otoño."
+     },
+     {
+      "nombre": "La ladera de los carros",
+      "x": 472,
+      "y": 360,
+      "radio": 45,
+      "ambiente": "montana",
+      "descripcion": "Con la niebla espesa, los tripulantes no veían ni el camino: los carros se guiaban por el oído y por los hombres de a pie."
+     }
+    ],
+    "secretos": [
+     {
+      "tipo": "lugar",
+      "cerca": "La línea Nomad",
+      "nombre": "El helicóptero del coronel",
+      "texto": "Al teniente coronel Polanía, herido en aquellos días, lo sacaron en helicóptero. Según la revista Semana, siguió dando órdenes por radio.",
+      "sonido": "rotor_h13"
+     },
+     {
+      "tipo": "lugar",
+      "cerca": "El cerro 552",
+      "nombre": "El soldado Patacón",
+      "texto": "Así llamaban al guardaespaldas del coronel, un campesino del Huila. Con el pómulo destrozado, no quiso separarse de él."
+     }
+    ]
+   },
+   "equipo_jugador": "A",
+   "dificultad": "normal",
+   "bots": {
+    "A": 19,
+    "B": 15
+   },
+   "tickets": {
+    "A": 150,
+    "B": 150
+   },
+   "tiempo_limite": 0,
+   "objetivos": [
+    {
+     "tipo": "capturar",
+     "bandera": 1
+    },
+    {
+     "tipo": "capturar",
+     "bandera": 4
+    },
+    {
+     "tipo": "defender",
+     "bandera": 4,
+     "segundos": 120
+    }
+   ],
+   "semilla": 5203,
+   "briefing": {
+    "es": "Del 14 al 23 de octubre de 1951, camino de Kumsong. Limpia la bolsa que ha quedado en la retaguardia, toma el cerro 552, que domina el valle, y resiste los contraataques chinos. Tras nueve días de marcha, la escuadra está agotada: no te adelantes solo entre la niebla.",
+    "en": "14 to 23 October 1951, on the road to Kumsong. Clear the pocket left behind the lines, take Hill 552, which commands the valley, and hold out against the Chinese counterattacks. After nine days on the march the squad is exhausted: do not get ahead of them alone in the fog.",
+    "zh": "1951年10月14日至23日，通往金城的路上。肃清留在后方的残敌，拿下控制谷地的552高地，并顶住中国军队的反击。连续行军九天，全班已筋疲力尽：不要独自冲进雾里。"
+   },
+   "hora": "dia",
+   "clima": "niebla",
+   "capitulo": {
+    "es": "Capítulo 3",
+    "en": "Chapter 3",
+    "zh": "第3章"
+   },
+   "narracion_inicio": {
+    "es": "Nueve días. Rincón los cuenta por el ruido de sus botas, que ya no suenan a cuero, sino a barro. Desde El Chamizo no han parado: limpiar una loma, bajar a un valle, limpiar la siguiente. Detrás quedan bolsas de soldados chinos que nadie ha visto y que disparan por la espalda. Un capitán del batallón ha llamado a estos días «la marcha sangrienta», y a nadie le parece exagerado.\nEs el veintidós de octubre de mil novecientos cincuenta y uno. Hace frío y la niebla es tan espesa que los carros, ahí abajo, avanzan a tientas: se oyen sus motores ir y venir, como animales perdidos.\nAl coronel Polanía lo han herido. Se lo llevaron en un helicóptero. Dicen que siguió dando órdenes por radio, y Ospina asegura que hasta en la camilla le riñó a alguien por no llevar el casco.\n«Queda uno», dice el cabo Rivera, con el auricular en la oreja. «El cerro 552. Desde arriba se domina todo el valle de Kumsong. Quieren que caiga hoy.»\n«¿Y después?», pregunta un soldado que llegó hace una semana.\nRincón le aprieta la correa de la mochila. «Después, aguantarlo.»\nEntre la niebla, de una loma que creían vacía, sale una ráfaga.",
+    "en": "Nine days. Rincón counts them by the sound of his boots, which no longer sound of leather but of mud. They have not stopped since El Chamizo: clear a knoll, go down into a valley, clear the next one. Behind them are pockets of Chinese soldiers nobody has seen, who fire at their backs. One of the battalion's captains has called these days “the bloody march”, and nobody thinks he exaggerates.\nIt is the twenty-second of October, nineteen fifty-one. It is cold, and the fog is so thick that the tanks down below are feeling their way: their engines can be heard coming and going like lost animals.\nColonel Polanía has been wounded. He was taken away in a helicopter. They say he went on giving orders by radio, and Ospina swears that even from the stretcher he told someone off for not wearing a helmet.\n“One left,” says Corporal Rivera, the handset to his ear. “Hill 552. From the top you command the whole Kumsong valley. They want it taken today.”\n“And then?” asks a soldier who arrived a week ago.\nRincón tightens the strap of his pack. “Then we hold it.”\nOut of the fog, from a knoll they thought was empty, comes a burst of fire.",
+    "zh": "九天了。林孔靠靴子的声音来数日子，那声音早已不像皮革，只像烂泥。从查米索下来，他们就没有停过：肃清一个山包，下到谷底，再肃清下一个。身后还留着一股股谁也没见过的中国士兵，从背后朝他们开枪。营里一位上尉把这些日子叫作“血路”，没有人觉得他夸张。\n1951年10月22日。天很冷，雾浓得连山下的坦克都在摸索着前进：引擎声忽远忽近，像走失的野兽。\n波拉尼亚中校负伤了，被直升机接走。听说他还在用电台下命令，奥斯皮纳一口咬定，他躺在担架上都不忘训斥一个没戴钢盔的人。\n“还剩一座，”里维拉下士把听筒贴在耳边说，“552高地。从山顶能控制整个金城谷地。他们要今天就拿下来。”\n“然后呢？”一个来了才一星期的士兵问。\n林孔替他勒紧背包带。“然后，守住它。”\n雾里，一座他们以为没有人的山包上，突然扫来一梭子弹。"
+   },
+   "narracion_fin": {
+    "es": "El cerro cae antes de la hora prevista. Desde arriba, cuando la niebla se abre un momento, se ve por fin Kumsong: tejados rotos y humo. Los chinos lo dejarán en un día o dos. Nadie grita victoria. En la compañía de Rincón falta tanta gente que las raciones sobran, y nadie quiere repetir. Al batallón no le quedan fuerzas para otro ataque. Ospina saca la guitarra, toca tres notas y la vuelve a guardar. «Está desafinada por el frío», dice. Rincón escucha el valle. Por primera vez en diez días, lo único que se oye es el viento.",
+    "en": "The hill falls ahead of schedule. From the top, when the fog opens for a moment, they can see Kumsong at last: broken roofs and smoke. The Chinese will leave it within a day or two. Nobody shouts victory. So many men are missing from Rincón's company that there are rations to spare, and nobody wants seconds. The battalion has no strength left for another attack. Ospina takes out the guitar, plays three notes and puts it away again. “The cold's put it out of tune,” he says. Rincón listens to the valley. For the first time in ten days, all he can hear is the wind.",
+    "zh": "高地比预定时间更早拿下了。站在山顶，雾散开的那一刻，终于能看见金城：残破的屋顶和烟。再过一两天，中国军队就会撤出那里。没有人欢呼胜利。林孔的连队少了太多人，口粮都有了剩余，却没有谁想多吃一份。全营已经没有力气再发动一次进攻。奥斯皮纳取出吉他，弹了三个音，又收了起来。“天冷，走调了。”他说。林孔听着山谷。十天来头一次，耳边只有风声。"
+   }
+  },
+  {
+   "formato": 1,
+   "id": "corea_colombia_4",
+   "nombre": {
+    "es": "Humo verde, humo lavanda",
+    "en": "Green Smoke, Lavender Smoke",
+    "zh": "绿烟，紫烟"
+   },
+   "plantilla": "asalto",
+   "mapa": "guerra_de_corea_cerro_400",
+   "ficha_mapa": {
+    "formato": 1,
+    "generador": 1,
+    "id": "guerra_de_corea_cerro_400",
+    "orden": 309,
+    "nombre": "El cerro 400",
+    "descripcion": "21 de junio de 1952, Triángulo de Hierro. Un cerro pelado y rocoso con un puesto de observación chino en la cima. La orden de la operación Climber era destruirlo y volver.",
+    "guerra": "corea",
+    "historico": true,
+    "bioma": "campo",
+    "paisaje": "montana",
+    "tamano": 900,
+    "semilla": 465,
+    "relieve": 0.75,
+    "num_banderas": 6,
+    "num_pueblos": 0,
+    "vegetacion": 0.1,
+    "aviacion": true,
+    "armada": false,
+    "blindados": true,
+    "nombres_banderas": [
+     "El puesto avanzado aliado",
+     "La línea de partida",
+     "La línea de fase cinco",
+     "Las trincheras del cerro 400",
+     "La cima del cerro 400",
+     "El cerro Y"
+    ],
+    "orden_banderas": true,
+    "banderas": [
+     {
+      "nombre": "El puesto avanzado aliado",
+      "pos": [
+       448,
+       208
+      ],
+      "dueño": "A"
+     },
+     {
+      "nombre": "La línea de partida",
+      "pos": [
+       544,
+       336
+      ],
+      "dueño": "neutral"
+     },
+     {
+      "nombre": "La línea de fase cinco",
+      "pos": [
+       376,
+       552
+      ],
+      "dueño": "neutral"
+     },
+     {
+      "nombre": "Las trincheras del cerro 400",
+      "pos": [
+       560,
+       624
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "La cima del cerro 400",
+      "pos": [
+       440,
+       720
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "El cerro Y",
+      "pos": [
+       104,
+       656
+      ],
+      "dueño": "B"
+     }
+    ],
+    "equipos": {
+     "A": {
+      "nombre": "Colombia",
+      "nacion": "colombia"
+     },
+     "B": {
+      "nombre": "Voluntarios del Pueblo Chino",
+      "nacion": "china_corea",
+      "vehiculos": {
+       "caza": "",
+       "reactor": ""
+      }
+     }
+    },
+    "aniversario": "1952-06-21",
+    "tipos_obra": [
+     "bunker_troncos_corea",
+     "sacos",
+     "alambrada",
+     "nido"
+    ],
+    "clima": {
+     "dinamico": true,
+     "estados": {
+      "despejado": 3,
+      "niebla": 1,
+      "lluvia": 1
+     }
+    },
+    "zonas": [
+     {
+      "nombre": "La cima del cerro 400",
+      "descripcion": "El puesto desde el que los observadores chinos dirigían su artillería. Un subteniente de Sogamoso mandó el asalto a la bayoneta."
+     },
+     {
+      "nombre": "Las trincheras del cerro 400",
+      "descripcion": "Trincheras de unos tres metros de hondo. Quien saltaba dentro peleaba cuerpo a cuerpo."
+     },
+     {
+      "nombre": "El cerro Y",
+      "descripcion": "El cerro vecino del oeste. Desde aquí los chinos batían de costado a los que subían."
+     },
+     {
+      "nombre": "La línea de fase cinco",
+      "descripcion": "Subían por líneas de fase, cada cincuenta metros: parar, contar a los hombres, seguir."
+     },
+     {
+      "nombre": "El claro del humo",
+      "x": 488,
+      "y": 352,
+      "radio": 40,
+      "ambiente": "campo",
+      "descripcion": "Humo verde para abrir el fuego de apoyo, humo lavanda para decir que todos habían vuelto."
+     }
+    ],
+    "secretos": [
+     {
+      "tipo": "lugar",
+      "cerca": "La cima del cerro 400",
+      "nombre": "Ni un tiro",
+      "texto": "El subteniente Mario Nel Bernal Avella mandó el asalto con la bayoneta calada y contaba que no disparó ni una vez. Aquel día era el cumpleaños de su madre."
+     },
+     {
+      "tipo": "lugar",
+      "cerca": "La línea de partida",
+      "nombre": "¡Están locos!",
+      "texto": "La frase se atribuye a militares estadounidenses que vieron combatir a los colombianos. El historiador Sebastián Quiroga la sitúa en este cerro."
+     }
+    ]
+   },
+   "equipo_jugador": "A",
+   "dificultad": "normal",
+   "bots": {
+    "A": 18,
+    "B": 8
+   },
+   "tickets": {
+    "A": 150,
+    "B": 150
+   },
+   "tiempo_limite": 0,
+   "objetivos": [
+    {
+     "tipo": "llegar",
+     "bandera": 2,
+     "radio": 60
+    },
+    {
+     "tipo": "capturar",
+     "bandera": 3
+    },
+    {
+     "tipo": "destruir",
+     "bandera": 4,
+     "vida": 150,
+     "clase_objetivo": "puesto",
+     "nombre_objetivo": {
+      "es": "el puesto de observación chino",
+      "en": "the Chinese observation post",
+      "zh": "中国军队的观察所"
+     }
+    },
+    {
+     "tipo": "llegar",
+     "bandera": 0,
+     "radio": 40
+    }
+   ],
+   "semilla": 5204,
+   "briefing": {
+    "es": "21 de junio de 1952, operación Climber, sector de Kumhwa. Avanza por las líneas de fase, toma las trincheras del cerro 400, vuela el puesto de observación chino de la cima y regresa al puesto avanzado. Desde el cerro Y os disparan de costado: no te quedes quieto en la ladera.",
+    "en": "21 June 1952, Operation Climber, Kumhwa sector. Advance along the phase lines, take the trenches on Hill 400, blow up the Chinese observation post at the top and return to the outpost. You will take fire from the flank, from Hill Y: do not stand still on the slope.",
+    "zh": "1952年6月21日，金化地区，“攀登者行动”。沿各阶段线推进，夺取400高地的战壕，炸毁山顶上中国军队的观察所，然后返回前哨。Y高地会从侧面向你们射击：不要在山坡上停留。"
+   },
+   "clase_recomendada": "ingeniero",
+   "hora": "noche",
+   "clima": "despejado",
+   "capitulo": {
+    "es": "Capítulo 4",
+    "en": "Chapter 4",
+    "zh": "第4章"
+   },
+   "narracion_inicio": {
+    "es": "«Verde, para que empiecen. Lavanda, para que paren.» Rincón lo repite como un rezo. Una granada de humo verde abrirá el fuego de la artillería. Un bote de humo lavanda dirá que todos han vuelto. Entre un color y el otro, el cerro 400.\nEs el veintiuno de junio de mil novecientos cincuenta y dos. Los del primer contingente ya están en casa. A Eliécer Rincón le ofrecieron el barco y dijo que no. Alguien tenía que enseñar a los nuevos a caminar de noche. Ahora es cabo primero, y el batallón sirve con el treinta y uno Regimiento, en el Triángulo de Hierro.\nSesenta y ocho hombres cruzan la línea a las cuatro y diez de la madrugada. Llevan chalecos de nailon y la bayoneta calada. Manda un subteniente de Sogamoso, paisano de Rincón. Enfrente hay una mole pelada de roca desde la que los observadores chinos dirigen sus cañones. Y a la izquierda, otro cerro, el que llaman Y, que los verá pasar.\nSilvestre Mahecha, el nuevo radioperador, respira demasiado fuerte.\n«Cuente los pasos», le dice Rincón. «Cincuenta y para. Cincuenta y para.»\nAmanece. Una piedra rueda cuesta abajo. Arriba, una voz pregunta algo.\nNadie contesta.",
+    "en": "“Green to make them start. Lavender to make them stop.” Rincón repeats it like a prayer. A green smoke grenade will open the artillery fire. A canister of lavender smoke will say that everyone is back. Between one colour and the other, Hill 400.\nIt is the twenty-first of June, nineteen fifty-two. The men of the first contingent are home by now. Eliécer Rincón was offered the ship and said no. Someone had to teach the new men to walk at night. He is a first corporal now, and the battalion serves with the 31st Regiment, in the Iron Triangle.\nSixty-eight men cross the line at ten past four in the morning. They wear nylon vests and have their bayonets fixed. Their leader is a second lieutenant from Sogamoso, from the same province as Rincón. Ahead is a bare mass of rock from which Chinese observers direct their guns. And to the left, another hill, the one they call Y, which will see them go by.\nSilvestre Mahecha, the new radio operator, is breathing too hard.\n“Count your steps,” Rincón tells him. “Fifty and stop. Fifty and stop.”\nDay is breaking. A stone rolls down the slope. Up above, a voice asks something.\nNobody answers.",
+    "zh": "“绿烟，开火。紫烟，停火。”林孔像念祷词一样反复念着。一枚绿色烟幕弹会召来炮兵的火力。一罐淡紫色的烟会告诉大家，人都回来了。两种颜色之间，就是400高地。\n1952年6月21日。首批部队的弟兄们早已回到家乡。埃列塞尔·林孔也可以上船，但他说了不。总得有人教新兵怎么在夜里走路。如今他是一等下士，全营随美军第31团驻守在“铁三角”。\n凌晨四点十分，六十八个人越过战线。他们穿着尼龙防弹背心，上好了刺刀。带队的少尉来自索加莫索，是林孔的同乡。前方是一座光秃秃的石山，中国观察员就在山上指挥火炮。左边还有一座山，他们叫它Y高地，那上面的人会看着他们经过。\n新来的无线电员西尔维斯特雷·马埃查喘得太重了。\n“数步子，”林孔对他说，“五十步，停。五十步，停。”\n天快亮了。一块石头顺着山坡滚下去。上面，有个声音问了句什么。\n没有人回答。"
+   },
+   "narracion_fin": {
+    "es": "El humo lavanda sube derecho, casi bonito, y los cañones se callan. Rincón cuenta a los suyos a medida que saltan a la trinchera. Faltan dos, y no van a llegar. Hay quince heridos. En el cerro 400 ya no queda puesto de observación, y tampoco queda nadie de los nuestros: la orden era destruirlo y volver. Un oficial estadounidense los mira pasar, negros de polvo, y dice algo moviendo la cabeza. «¿Qué ha dicho?», pregunta Mahecha. Rivera se encoge de hombros. «Que están locos.» Mahecha se ríe hasta que se da cuenta de que le tiemblan las manos.",
+    "en": "The lavender smoke rises straight up, almost pretty, and the guns fall silent. Rincón counts his men as they jump down into the trench. Two are missing, and they are not going to come. There are fifteen wounded. There is no observation post left on Hill 400, and none of ours either: the order was to destroy it and return. An American officer watches them go by, black with dust, and says something, shaking his head. “What did he say?” asks Mahecha. Rivera shrugs. “That you're crazy.” Mahecha laughs until he realises his hands are shaking.",
+    "zh": "淡紫色的烟笔直升起，几乎有几分好看，炮声随之停了。弟兄们一个个跳进战壕，林孔一个个地数。少了两个，他们不会回来了。还有十五人负伤。400高地上的观察所已经不复存在，我们的人也一个没留：命令就是摧毁它，然后撤回。一名美国军官看着他们满身黑灰地走过，摇着头说了句什么。“他说什么？”马埃查问。里维拉耸耸肩。“说你们疯了。”马埃查笑了起来，笑着笑着，才发现自己的手在抖。"
+   }
+  },
+  {
+   "formato": 1,
+   "id": "corea_colombia_5",
+   "nombre": {
+    "es": "La radio muda",
+    "en": "The Silent Radio",
+    "zh": "沉默的电台"
+   },
+   "plantilla": "asalto",
+   "mapa": "guerra_de_corea_cerro_180",
+   "ficha_mapa": {
+    "formato": 1,
+    "generador": 1,
+    "id": "guerra_de_corea_cerro_180",
+    "orden": 310,
+    "nombre": "El cerro 180 (operación Bárbula)",
+    "descripcion": "10 de marzo de 1953, al noroeste de Yeoncheon. Dos puntos fuertes chinos al otro lado de un valle estrecho: un asalto a la bayoneta al amanecer y una retirada con los heridos a cuestas.",
+    "guerra": "corea",
+    "historico": true,
+    "bioma": "campo",
+    "paisaje": "montana",
+    "tamano": 900,
+    "semilla": 272,
+    "relieve": 0.6,
+    "num_banderas": 6,
+    "num_pueblos": 0,
+    "vegetacion": 0.12,
+    "aviacion": true,
+    "armada": false,
+    "blindados": true,
+    "nombres_banderas": [
+     "El puesto de socorro",
+     "La línea principal",
+     "El valle de Togun-gol",
+     "El punto fuerte A",
+     "El punto fuerte B",
+     "La cima del cerro 180"
+    ],
+    "orden_banderas": true,
+    "banderas": [
+     {
+      "nombre": "El puesto de socorro",
+      "pos": [
+       352,
+       192
+      ],
+      "dueño": "A"
+     },
+     {
+      "nombre": "La línea principal",
+      "pos": [
+       488,
+       248
+      ],
+      "dueño": "A"
+     },
+     {
+      "nombre": "El valle de Togun-gol",
+      "pos": [
+       352,
+       384
+      ],
+      "dueño": "neutral"
+     },
+     {
+      "nombre": "El punto fuerte A",
+      "pos": [
+       264,
+       624
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "El punto fuerte B",
+      "pos": [
+       672,
+       648
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "La cima del cerro 180",
+      "pos": [
+       376,
+       680
+      ],
+      "dueño": "B"
+     }
+    ],
+    "equipos": {
+     "A": {
+      "nombre": "Colombia",
+      "nacion": "colombia"
+     },
+     "B": {
+      "nombre": "Voluntarios del Pueblo Chino",
+      "nacion": "china_corea",
+      "vehiculos": {
+       "caza": "",
+       "reactor": ""
+      }
+     }
+    },
+    "aniversario": "1953-03-10",
+    "tipos_obra": [
+     "bunker_troncos_corea",
+     "sacos",
+     "alambrada",
+     "nido"
+    ],
+    "clima": {
+     "dinamico": true,
+     "estados": {
+      "despejado": 3,
+      "niebla": 1,
+      "lluvia": 1
+     }
+    },
+    "zonas": [
+     {
+      "nombre": "El punto fuerte A",
+      "descripcion": "Aquí se quedó un pelotón sin radio. La orden de retirada llegó a las diez menos diez, y no la oyó."
+     },
+     {
+      "nombre": "El punto fuerte B",
+      "descripcion": "El segundo objetivo del asalto, defendido por otro pelotón chino atrincherado."
+     },
+     {
+      "nombre": "El valle de Togun-gol",
+      "descripcion": "Un valle estrecho entre las dos líneas. Los atacantes lo cruzaron de noche hasta quedar a unos cincuenta metros de los centinelas."
+     },
+     {
+      "nombre": "El puesto de socorro",
+      "descripcion": "Hacia las once de la mañana, la mayoría de los supervivientes estaba aquí."
+     },
+     {
+      "nombre": "La vereda de los camilleros",
+      "x": 520,
+      "y": 512,
+      "radio": 35,
+      "ambiente": "campo",
+      "descripcion": "El tercer pelotón, el de reserva, corrió por aquí para sacar a los heridos y a los muertos."
+     }
+    ],
+    "secretos": [
+     {
+      "tipo": "lugar",
+      "cerca": "El punto fuerte A",
+      "nombre": "La radio de Andrade",
+      "texto": "Al subteniente Andrade le falló la radio en pleno combate. No supo que había orden de retirarse, siguió luchando y cayó herido."
+     },
+     {
+      "tipo": "lugar",
+      "cerca": "La cima del cerro 180",
+      "nombre": "El prisionero Silva",
+      "texto": "El soldado Benedicto Silva García, herido y capturado, contó que sus captores lo tiraron al suelo y lo cubrieron para salvarlo de una granada."
+     }
+    ]
+   },
+   "equipo_jugador": "A",
+   "dificultad": "normal",
+   "bots": {
+    "A": 18,
+    "B": 7
+   },
+   "tickets": {
+    "A": 150,
+    "B": 150
+   },
+   "tiempo_limite": 0,
+   "objetivos": [
+    {
+     "tipo": "llegar",
+     "bandera": 2,
+     "radio": 35
+    },
+    {
+     "tipo": "capturar",
+     "bandera": 4
+    },
+    {
+     "tipo": "capturar",
+     "bandera": 3
+    },
+    {
+     "tipo": "rescatar",
+     "pos": [
+      288,
+      582
+     ],
+     "radio": 200,
+     "nombre_objetivo": {
+      "es": "Silvestre Mahecha",
+      "en": "Silvestre Mahecha",
+      "zh": "西尔维斯特雷·马埃查"
+     }
+    }
+   ],
+   "semilla": 5205,
+   "briefing": {
+    "es": "10 de marzo de 1953, operación Bárbula. Cruza el valle de Togun-gol antes de que amanezca y toma el punto fuerte B y después el A, donde lucha el otro pelotón. Entonces llega la orden de volver, pero en el punto A nadie contesta: encuentra a Silvestre Mahecha y tráelo de vuelta a tus líneas. El cerro no se conserva.",
+    "en": "10 March 1953, Operation Bárbula. Cross the Togun-gol valley before daybreak and take Strongpoint B, then Strongpoint A, where the other platoon is fighting. Then the order comes to return, but at Point A nobody is answering: find Silvestre Mahecha and bring him back to your lines. The hill is not to be held.",
+    "zh": "1953年3月10日，“巴尔布拉行动”。在天亮前穿过托贡谷，先夺取B支撑点，再夺取另一个排正在战斗的A支撑点。随后会传来撤回的命令，但A点无人应答：找到西尔维斯特雷·马埃查，把他带回己方战线。这座高地不会固守。"
+   },
+   "clase_recomendada": "comando",
+   "hora": "noche",
+   "clima": "despejado",
+   "capitulo": {
+    "es": "Capítulo 5",
+    "en": "Chapter 5",
+    "zh": "第5章"
+   },
+   "narracion_inicio": {
+    "es": "Cincuenta metros. Tan cerca están que Rincón oye a un centinela chino soplarse las manos.\nEs el diez de marzo de mil novecientos cincuenta y tres, todavía de noche. La compañía C ha cruzado el valle arrastrándose, sin que nadie la oiga. Delante, el cerro 180, con dos puntos fuertes, A y B. Los colombianos llaman a esto operación Bárbula. Un pelotón irá contra cada punto, a la bayoneta, y otro espera en reserva.\nRincón es ya sargento segundo. Lleva veinte meses en Corea y conoce el silencio como otros conocen un camino. Este no le gusta.\nA su lado, Benjamín Ospina, que también se ha quedado, mastica un trozo de corcho quemado. Silvestre Mahecha va con el otro pelotón, el del punto A, con la radio a la espalda. Antes de separarse le ha dado a Rincón dos golpecitos en el casco. Es su manera de decir que hay señal.\n«Si algo va mal, me llama», le ha dicho Rincón.\n«Si algo va mal, usted lo oirá, mi sargento.»\nEn el valle, muy despacio, el cielo empieza a clarear. El centinela deja de soplarse las manos. Hay un momento entero en el que nadie respira. Después, alguien grita, y la ladera se pone en pie.",
+    "en": "Fifty metres. They are so close that Rincón can hear a Chinese sentry blowing on his hands.\nIt is the tenth of March, nineteen fifty-three, still night. C Company has crawled across the valley without anyone hearing it. Ahead is Hill 180, with two strongpoints, A and B. The Colombians call this Operation Bárbula. One platoon will go for each point, with the bayonet, and another waits in reserve.\nRincón is a second sergeant now. He has been in Korea for twenty months and knows silence the way others know a road. He does not like this one.\nBeside him Benjamín Ospina, who also stayed, is chewing a piece of burnt cork. Silvestre Mahecha is with the other platoon, the one for Point A, the radio on his back. Before they parted he gave Rincón two little taps on the helmet. It is his way of saying there is a signal.\n“If anything goes wrong, call me,” Rincón told him.\n“If anything goes wrong, you'll hear it, Sergeant.”\nIn the valley, very slowly, the sky begins to pale. The sentry stops blowing on his hands. There is one whole moment in which nobody breathes. Then someone shouts, and the hillside rises to its feet.",
+    "zh": "五十米。近得林孔能听见一个中国哨兵在往手上哈气。\n1953年3月10日，天还没亮。C连匍匐穿过山谷，没有被任何人听见。前方就是180高地，上面有A、B两个支撑点。哥伦比亚人把这次行动叫作“巴尔布拉行动”。两个排各攻一处，上刺刀冲锋，另一个排留作预备队。\n林孔已经是二等中士。他在朝鲜待了二十个月，熟悉寂静，就像别人熟悉一条路。而眼前这种寂静，他不喜欢。\n身边是同样留了下来的本哈明·奥斯皮纳，嘴里嚼着一小块烧焦的软木。西尔维斯特雷·马埃查跟着另一个排去打A点，背着电台。分手前，他在林孔的钢盔上轻轻敲了两下。这是他的暗号，意思是信号正常。\n“要是出了事，就呼叫我。”林孔对他说。\n“要是出了事，您会听见的，中士。”\n山谷上方，天色极慢地泛白。哨兵不再往手上哈气。有那么一瞬，所有人都屏住了呼吸。接着，有人大喊一声，整面山坡都站了起来。"
+   },
+   "narracion_fin": {
+    "es": "La orden de retirada llegó a las diez menos diez. Se oyó en todas las radios menos en una. En el punto A nadie contestaba, y el pelotón seguía allí, luchando, porque nadie había podido decirle que volviera. Rincón fue a buscarlo por el camino más corto. Ahora está en el puesto de socorro, con la espalda empapada de sangre que no es suya. Mahecha, en la camilla, levanta una mano y le da dos golpecitos en el casco. Más de la mitad de los que atacaron no han vuelto por su pie. El cerro 180 vuelve a ser de los chinos. Ospina pregunta para qué ha servido. Nadie le contesta tampoco.",
+    "en": "The order to withdraw came at ten to ten. It was heard on every radio but one. At Point A nobody was answering, and the platoon was still there, fighting, because no one had been able to tell it to come back. Rincón went to look for it by the shortest way. Now he is at the aid post, his back soaked in blood that is not his own. Mahecha, on the stretcher, raises a hand and gives him two little taps on the helmet. More than half of those who attacked did not come back on their feet. Hill 180 belongs to the Chinese again. Ospina asks what it was for. Nobody answers him either.",
+    "zh": "撤退命令是九点五十分下达的。所有电台都听见了，只有一部没有。A点没有人应答，那个排还在上面苦战，因为没有人能告诉他们该回来了。林孔抄最近的路去找他们。现在他站在急救站里，后背浸透了血，却不是他自己的。担架上的马埃查抬起一只手，在他的钢盔上轻轻敲了两下。参加进攻的人，有一半以上没能自己走回来。180高地又回到了中国军队手中。奥斯皮纳问，这一切是为了什么。同样没有人回答他。"
+   }
+  },
+  {
+   "formato": 1,
+   "id": "corea_colombia_6",
+   "nombre": {
+    "es": "La noche del Viejo Calvo",
+    "en": "The Night of Old Baldy",
+    "zh": "老秃山之夜"
+   },
+   "plantilla": "supervivencia",
+   "mapa": "guerra_de_corea_old_baldy",
+   "ficha_mapa": {
+    "formato": 1,
+    "generador": 1,
+    "id": "guerra_de_corea_old_baldy",
+    "orden": 311,
+    "nombre": "Old Baldy, el Viejo Calvo",
+    "descripcion": "Noche del 23 de marzo de 1953. Un cerro sin un solo árbol junto a Pork Chop, atacado en pleno relevo por oleadas chinas: doscientas veintidós bajas colombianas en una noche.",
+    "guerra": "corea",
+    "historico": true,
+    "bioma": "campo",
+    "paisaje": "montana",
+    "tamano": 900,
+    "semilla": 757,
+    "relieve": 0.7,
+    "num_banderas": 6,
+    "num_pueblos": 0,
+    "vegetacion": 0.03,
+    "aviacion": true,
+    "armada": false,
+    "blindados": true,
+    "nombres_banderas": [
+     "Las trincheras de Old Baldy",
+     "El búnker de mando",
+     "Pork Chop",
+     "La cresta del abastecimiento",
+     "El puesto Dale",
+     "West View"
+    ],
+    "orden_banderas": true,
+    "banderas": [
+     {
+      "nombre": "Las trincheras de Old Baldy",
+      "pos": [
+       448,
+       272
+      ],
+      "dueño": "neutral"
+     },
+     {
+      "nombre": "El búnker de mando",
+      "pos": [
+       456,
+       344
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "Pork Chop",
+      "pos": [
+       264,
+       320
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "La cresta del abastecimiento",
+      "pos": [
+       504,
+       576
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "El puesto Dale",
+      "pos": [
+       240,
+       544
+      ],
+      "dueño": "B"
+     },
+     {
+      "nombre": "West View",
+      "pos": [
+       448,
+       736
+      ],
+      "dueño": "B"
+     }
+    ],
+    "equipos": {
+     "A": {
+      "nombre": "Voluntarios del Pueblo Chino",
+      "nacion": "china_corea",
+      "tuneles": 2
+     },
+     "B": {
+      "nombre": "Colombia",
+      "nacion": "colombia",
+      "aliados": [
+       {
+        "nacion": "eeuu_corea",
+        "proporcion": 0.25
+       }
+      ]
+     }
+    },
+    "aniversario": "1953-03-23",
+    "tipos_obra": [
+     "bunker_troncos_corea",
+     "sacos",
+     "alambrada",
+     "nido"
+    ],
+    "clima": {
+     "dinamico": true,
+     "estados": {
+      "despejado": 3,
+      "niebla": 1,
+      "lluvia": 1
+     }
+    },
+    "zonas": [
+     {
+      "nombre": "Las trincheras de Old Baldy",
+      "descripcion": "El cerro 266. Once días de bombardeo habían deshecho las trincheras antes del asalto."
+     },
+     {
+      "nombre": "El búnker de mando",
+      "descripcion": "Un impacto cortó aquí las comunicaciones con el batallón en plena batalla."
+     },
+     {
+      "nombre": "La cresta del abastecimiento",
+      "descripcion": "El único camino al cerro: una cresta estrecha y pelada, batida por la artillería. Por ella no llegaba la munición."
+     },
+     {
+      "nombre": "El puesto Dale",
+      "descripcion": "Lo defendía la compañía A, la primera en ser atacada aquella noche, hacia las ocho y media."
+     },
+     {
+      "nombre": "West View",
+      "descripcion": "La posición propia al pie del cerro. Hasta aquí bajaron los que pudieron."
+     },
+     {
+      "nombre": "La arruga de la ladera",
+      "x": 472,
+      "y": 560,
+      "radio": 35,
+      "ambiente": "montana",
+      "descripcion": "Un pliegue del terreno donde apenas cabe un hombre tumbado."
+     }
+    ],
+    "secretos": [
+     {
+      "tipo": "lugar",
+      "cerca": "La cresta del abastecimiento",
+      "nombre": "Cuatro días en la ladera",
+      "texto": "El teniente Pedro Caicedo Yacup, herido, pasó cuatro días escondido en la ladera, bajo el fuego de los dos bandos. Lo rescató una patrulla estadounidense. Contaron que el pelo se le había vuelto blanco."
+     },
+     {
+      "tipo": "lugar",
+      "cerca": "Las trincheras de Old Baldy",
+      "nombre": "Las cantimploras",
+      "texto": "Algunos soldados, muertos de sed, cogieron las cantimploras de los chinos caídos. Dentro no había agua, sino licor."
+     }
+    ]
+   },
+   "equipo_jugador": "B",
+   "dificultad": "dificil",
+   "bots": {
+    "A": 16,
+    "B": 16
+   },
+   "tickets": {
+    "B": 112,
+    "A": 150
+   },
+   "tiempo_limite": 0,
+   "objetivos": [
+    {
+     "tipo": "sobrevivir",
+     "segundos": 180
+    },
+    {
+     "tipo": "eliminar",
+     "cantidad": 14
+    },
+    {
+     "tipo": "rescatar",
+     "pos": [
+      480,
+      392
+     ],
+     "radio": 85,
+     "extraccion": "West View",
+     "nombre_objetivo": {
+      "es": "Benjamín Ospina",
+      "en": "Benjamín Ospina",
+      "zh": "本哈明·奥斯皮纳"
+     }
+    }
+   ],
+   "semilla": 5206,
+   "briefing": {
+    "es": "Noche del 23 de marzo de 1953, Old Baldy. El ataque llega en pleno relevo y el cerro no se puede conservar. Aguanta las oleadas en las trincheras para que los demás puedan bajar, busca a Benjamín Ospina, herido junto al búnker de mando, y llévalo a West View. Las cornetas te dicen por dónde vienen.",
+    "en": "Night of 23 March 1953, Old Baldy. The attack comes in the middle of the relief, and the hill cannot be held. Hold off the waves in the trenches so the others can get down, find Benjamín Ospina, wounded beside the command bunker, and take him to West View. The bugles tell you where they are coming from.",
+    "zh": "1953年3月23日夜，老秃山。换防途中遭到进攻，山头已经守不住了。在战壕里顶住一波波冲锋，让其他人撤下山去；找到在指挥掩体旁负伤的本哈明·奥斯皮纳，把他带到西景哨所。军号声会告诉你敌人从哪边来。"
+   },
+   "clase_recomendada": "apoyo",
+   "hora": "noche",
+   "clima": "despejado",
+   "capitulo": {
+    "es": "Capítulo 6",
+    "en": "Chapter 6",
+    "zh": "第6章"
+   },
+   "narracion_inicio": {
+    "es": "Once días lleva el cerro recibiendo golpes. Los hombres ya no dicen «explosión»; dicen «otra». Old Baldy, el Viejo Calvo, se llama así porque no le queda un árbol. Ahora tampoco le quedan trincheras enteras.\nEs el veintitrés de marzo de mil novecientos cincuenta y tres, casi las nueve de la noche. La compañía C sube a relevar a la compañía B, con un pelotón estadounidense. El comandante del batallón veía venir el ataque y pidió que se aplazara el relevo. La orden fue hacerlo igual. Así que en la única vereda, una cresta estrecha y pelada, se cruzan los que suben y los que bajan, a oscuras, con las mochilas puestas.\n«Mal sitio para encontrarse», dice Ospina. Ha dejado la guitarra abajo por primera vez.\nEl sargento Rincón no contesta. Escucha. La artillería china se ha callado, y él sabe lo que significa.\nUna bengala se abre arriba y todo se vuelve blanco. La ladera se mueve. No es la tierra: son hombres, centenares, que suben en silencio.\nEntonces, desde la oscuridad, suena la primera corneta. Le contesta otra a la izquierda. Y otra, detrás.",
+    "en": "For eleven days the hill has been taking blows. The men no longer say “explosion”; they say “another”. Old Baldy got its name because there is not a tree left on it. Now there is not a whole trench left either.\nIt is the twenty-third of March, nineteen fifty-three, almost nine at night. C Company is climbing to relieve B Company, along with an American platoon. The battalion commander could see the attack coming and asked for the relief to be postponed. The order was to do it anyway. So on the only path, a narrow, bare ridge, those going up and those coming down pass one another in the dark with their packs on.\n“Bad place to meet,” says Ospina. He has left the guitar below for the first time.\nSergeant Rincón does not answer. He is listening. The Chinese artillery has gone quiet, and he knows what that means.\nA flare opens overhead and everything turns white. The slope is moving. It is not the earth: it is men, hundreds of them, climbing in silence.\nThen, out of the darkness, the first bugle sounds. Another answers on the left. And another, behind.",
+    "zh": "这座山已经挨了十一天的炮击。士兵们不再说“爆炸”，只说“又一发”。老秃山得了这个名字，是因为山上一棵树也不剩。如今，连一条完整的战壕也不剩了。\n1953年3月23日，将近晚上九点。C连正上山接替B连，同行的还有一个美军排。营长看得出进攻就要来了，请求推迟换防。得到的命令是照常进行。于是，在唯一的通路上，一道又窄又秃的山脊，上山的和下山的背着背包，在黑暗里擦身而过。\n“真不是个碰面的好地方。”奥斯皮纳说。他头一次把吉他留在了山下。\n林孔中士没有回答。他在听。中国军队的炮停了，他知道那意味着什么。\n一颗照明弹在头顶绽开，一切都成了白色。山坡在动。动的不是泥土，是人，成百上千的人，正无声地往上爬。\n这时，黑暗中响起第一声军号。左边有一声应和。接着，身后又是一声。"
+   },
+   "narracion_fin": {
+    "es": "En West View, al pie del cerro, un sanitario le quita a Ospina de los brazos. «Está vivo», dice, y Rincón se sienta en el suelo, de golpe. Por la ladera siguen bajando sombras, de dos en dos, sosteniéndose. Arriba ya no queda nadie a quien esperar, y la artillería propia empieza a caer sobre el Viejo Calvo. Doscientas veintidós bajas, dirán los papeles, entre muertos, heridos y desaparecidos. El cerro no se recuperará. Mahecha, con el brazo en cabestrillo, sigue junto a la radio, llamando a los que faltan por su nombre. Rincón se sienta a su lado y escucha con él hasta que amanece.",
+    "en": "At West View, at the foot of the hill, a medic takes Ospina out of his arms. “He's alive,” he says, and Rincón sits down on the ground, all at once. Shadows are still coming down the slope, two by two, holding each other up. There is nobody left up there to wait for, and their own artillery begins to fall on Old Baldy. Two hundred and twenty-two casualties, the papers will say, dead, wounded and missing. The hill will not be retaken. Mahecha, his arm in a sling, is still at the radio, calling the missing by name. Rincón sits down beside him and listens with him until dawn.",
+    "zh": "在山脚下的西景哨所，一名卫生员从林孔怀里接过奥斯皮纳。“他还活着。”卫生员说。林孔一下子瘫坐在地上。山坡上还有人影陆续下来，两个两个地互相搀扶着。山上再也没有要等的人了，己方的炮弹开始落在老秃山上。文件上会写：阵亡、负伤和失踪共二百二十二人。这座山再也没有夺回来。马埃查一条胳膊吊着绷带，仍守在电台旁，一个一个呼叫着失踪者的名字。林孔在他身边坐下，陪他一起听，直到天亮。"
+   }
+  }
+ ]
+}

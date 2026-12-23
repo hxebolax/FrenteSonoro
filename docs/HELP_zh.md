@@ -38,7 +38,7 @@
 | --- | --- | ---: | --- |
 | `sonido_de_epoca` | 时代之声 | 34 | — |
 | `ultima_trinchera` | 最后一道战壕：波次生存 | 106 | `cinco_noches`（5 关） |
-| `guerra_de_corea` | 朝鲜战争（1950—1953） | 221 | `corea_calma_matutina`（7 关） |
+| `guerra_de_corea` | 朝鲜战争（1950—1953） | 339 | `corea_calma_matutina`（7 关）、`corea_colombia`（6 关） |
 | `guerra_de_invierno` | 冬季战争（芬兰，1939—1940） | 224 | `invierno_finlandia`（7 关） |
 | `filipinas` | 应许之岛（菲律宾，1941—1945） | 236 | `islas_de_la_promesa`（7 关） |
 | `archipielago_de_ceniza` | 灰烬群岛（1943—1947） | 240 | `ac_la_ultima_campana`（7 关） |

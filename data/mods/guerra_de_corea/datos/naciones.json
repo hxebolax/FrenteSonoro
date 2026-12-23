@@ -1,5 +1,5 @@
 {
- "_info": "Los cuatro ejércitos de la Guerra de Corea (época nueva «corea»). armas: familia genérica -> armas del ejército (la primera es la de serie; las demás se eligen al aparecer). vehiculos: vehículo genérico de los mapas -> el del ejército; null = no lo tiene y no se pone.",
+ "_info": "Los cinco ejércitos de la Guerra de Corea (época nueva «corea»). armas: familia genérica -> armas del ejército (la primera es la de serie; las demás se eligen al aparecer). vehiculos: vehículo genérico de los mapas -> el del ejército; null = no lo tiene y no se pone.",
  "eeuu_corea": {
   "nombre": "Estados Unidos y la ONU",
   "ejercito": "Mando de las Naciones Unidas",
@@ -316,5 +316,88 @@
    "barca": null
   },
   "nombres_bot": ["Wang", "Li", "Zhang", "Liu", "Chen", "Yang", "Huang", "Zhao", "Wu", "Zhou", "Xu", "Sun", "Ma", "Zhu", "Hu", "Guo", "He", "Gao", "Lin", "Luo", "Zheng", "Liang", "Xie", "Song", "Tang", "Han", "Feng", "Deng", "Cao", "Peng", "Zeng", "Xiao", "Tian", "Dong", "Yuan", "Pan", "Jiang", "Cai", "Lu", "Wei"]
+ },
+ "colombia": {
+  "nombre": "Colombia",
+  "ejercito": "Batallón Colombia",
+  "gentilicio": "colombianos",
+  "bando": "onu",
+  "era": "corea",
+  "era_nombre": "Guerra de Corea",
+  "grito": "clamor_colombia",
+  "idioma_gritos": "es",
+  "descripcion": "El batallón que Colombia envió a la guerra de Corea en 1951. Combatía agregado a regimientos estadounidenses y con su material: M1 Garand, carabinas M1 y M2, BAR, ametralladoras Browning, superbazuca M20 y lanzallamas. Los carros, los aviones y los helicópteros son de la ONU. Tenía fama de cargar a la bayoneta.",
+  "armas": {
+   "fusil": [
+    "m1_garand"
+   ],
+   "carabina": [
+    "m2_carbine",
+    "m1_carbine"
+   ],
+   "subfusil": [
+    "m3_grease_gun",
+    "thompson"
+   ],
+   "ametralladora": [
+    "bar_m1918"
+   ],
+   "ametralladora_apoyo": [
+    "browning_m1919"
+   ],
+   "precision": [
+    "m1c_garand",
+    "springfield_m1903a4"
+   ],
+   "pistola": [
+    "colt_m1911"
+   ],
+   "pistola_silenciada": [
+    "hdm_silenciada"
+   ],
+   "antitanque": [
+    "bazuca_m20"
+   ],
+   "granada": [
+    "mk2"
+   ],
+   "mortero": [
+    "mortero_m2"
+   ],
+   "lanzallamas": [
+    "lanzallamas_m2"
+   ],
+   "escopeta": [
+    "winchester_m1897"
+   ],
+   "ametralladora_vehiculo": [
+    "m2_browning_50"
+   ],
+   "lanzagranadas": [],
+   "claymore": [],
+   "trampa": [],
+   "ametralladora_puerta": [],
+   "lanzagranadas_torreta": []
+  },
+  "vehiculos": {
+   "jeep": "willys_mb",
+   "blindado": "m3_semioruga",
+   "tanque": "m46_patton",
+   "tanque_pesado": "m26_pershing",
+   "caza": "f86_sabre",
+   "reactor": "f86_sabre",
+   "bombardero": "f4u4_corsair",
+   "antiaereo": "quad50_fr",
+   "artilleria": "m2a1_105",
+   "ametralladora_fija": "nido_m1919",
+   "helicoptero": "h13_sioux",
+   "helicoptero_ataque": null,
+   "lancha": "lvt_amtrac",
+   "destructor": "fletcher",
+   "lanzacohetes_movil": null,
+   "barca": null
+  },
+  "nombres_bot": ["Quintero", "Giraldo", "Cárdenas", "Ospina", "Mahecha", "Salazar", "Buitrago", "Restrepo", "Velasco", "Osorio", "Narváez", "Echeverri", "Bermúdez", "Pinzón", "Suárez", "Ardila", "Mosquera", "Zapata", "Cifuentes", "Rodríguez", "Gómez", "González", "Martínez", "García", "López", "Hernández", "Ramírez", "Sánchez", "Rojas", "Moreno", "Castro", "Vargas", "Gutiérrez", "Jiménez", "Romero", "Álvarez", "Castillo", "Valencia", "Muñoz", "Duarte"],
+  "rangos_bot": ["Soldado", "Soldado", "Soldado", "Cabo segundo", "Cabo primero", "Sargento segundo"]
  }
 }

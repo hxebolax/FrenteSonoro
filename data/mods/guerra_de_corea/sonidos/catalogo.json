@@ -176,6 +176,29 @@
    "respaldo": "clamor_eeuu"
   },
   {
+   "clave": "clamor_colombia",
+   "categoria": "efectos",
+   "grupo": "Voces",
+   "bucle": false,
+   "descripcion": "Gritos de una sección colombiana que se lanza a la bayoneta.",
+   "receta": {
+    "familia": "multitud",
+    "params": {
+     "personas": 18,
+     "emocion": "animo",
+     "distancia": 22.0,
+     "sala": "valle",
+     "mezcla_sala": 0.25
+    }
+   },
+   "params": {
+    "duracion": 2.2,
+    "lufs": -18.0
+   },
+   "variantes": 2,
+   "respaldo": "clamor_corea_sur"
+  },
+  {
    "clave": "disparo_bazuca_35",
    "categoria": "efectos",
    "grupo": "Armas",

@@ -1,0 +1,145 @@
+{
+ "formato": 1,
+ "generador": 1,
+ "id": "guerra_de_corea_cerro_180",
+ "orden": 310,
+ "nombre": "El cerro 180 (operación Bárbula)",
+ "descripcion": "10 de marzo de 1953, al noroeste de Yeoncheon. Dos puntos fuertes chinos al otro lado de un valle estrecho: un asalto a la bayoneta al amanecer y una retirada con los heridos a cuestas.",
+ "guerra": "corea",
+ "historico": true,
+ "bioma": "campo",
+ "paisaje": "montana",
+ "tamano": 900,
+ "semilla": 272,
+ "relieve": 0.6,
+ "num_banderas": 6,
+ "num_pueblos": 0,
+ "vegetacion": 0.12,
+ "aviacion": true,
+ "armada": false,
+ "blindados": true,
+ "nombres_banderas": [
+  "El puesto de socorro",
+  "La línea principal",
+  "El valle de Togun-gol",
+  "El punto fuerte A",
+  "El punto fuerte B",
+  "La cima del cerro 180"
+ ],
+ "orden_banderas": true,
+ "banderas": [
+  {
+   "nombre": "El puesto de socorro",
+   "pos": [
+    352,
+    192
+   ],
+   "dueño": "A"
+  },
+  {
+   "nombre": "La línea principal",
+   "pos": [
+    488,
+    248
+   ],
+   "dueño": "A"
+  },
+  {
+   "nombre": "El valle de Togun-gol",
+   "pos": [
+    352,
+    384
+   ],
+   "dueño": "neutral"
+  },
+  {
+   "nombre": "El punto fuerte A",
+   "pos": [
+    264,
+    624
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "El punto fuerte B",
+   "pos": [
+    672,
+    648
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "La cima del cerro 180",
+   "pos": [
+    376,
+    680
+   ],
+   "dueño": "B"
+  }
+ ],
+ "equipos": {
+  "A": {
+   "nombre": "Colombia",
+   "nacion": "colombia"
+  },
+  "B": {
+   "nombre": "Voluntarios del Pueblo Chino",
+   "nacion": "china_corea"
+  }
+ },
+ "aniversario": "1953-03-10",
+ "tipos_obra": [
+  "bunker_troncos_corea",
+  "sacos",
+  "alambrada",
+  "nido"
+ ],
+ "clima": {
+  "dinamico": true,
+  "estados": {
+   "despejado": 3,
+   "niebla": 1,
+   "lluvia": 1
+  }
+ },
+ "zonas": [
+  {
+   "nombre": "El punto fuerte A",
+   "descripcion": "Aquí se quedó un pelotón sin radio. La orden de retirada llegó a las diez menos diez, y no la oyó."
+  },
+  {
+   "nombre": "El punto fuerte B",
+   "descripcion": "El segundo objetivo del asalto, defendido por otro pelotón chino atrincherado."
+  },
+  {
+   "nombre": "El valle de Togun-gol",
+   "descripcion": "Un valle estrecho entre las dos líneas. Los atacantes lo cruzaron de noche hasta quedar a unos cincuenta metros de los centinelas."
+  },
+  {
+   "nombre": "El puesto de socorro",
+   "descripcion": "Hacia las once de la mañana, la mayoría de los supervivientes estaba aquí."
+  },
+  {
+   "nombre": "La vereda de los camilleros",
+   "x": 520,
+   "y": 512,
+   "radio": 35,
+   "ambiente": "campo",
+   "descripcion": "El tercer pelotón, el de reserva, corrió por aquí para sacar a los heridos y a los muertos."
+  }
+ ],
+ "secretos": [
+  {
+   "tipo": "lugar",
+   "cerca": "El punto fuerte A",
+   "nombre": "La radio de Andrade",
+   "texto": "Al subteniente Andrade le falló la radio en pleno combate. No supo que había orden de retirarse, siguió luchando y cayó herido."
+  },
+  {
+   "tipo": "lugar",
+   "cerca": "La cima del cerro 180",
+   "nombre": "El prisionero Silva",
+   "texto": "El soldado Benedicto Silva García, herido y capturado, contó que sus captores lo tiraron al suelo y lo cubrieron para salvarlo de una granada."
+  }
+ ]
+}

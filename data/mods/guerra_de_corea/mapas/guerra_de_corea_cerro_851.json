@@ -1,0 +1,139 @@
+{
+ "formato": 1,
+ "generador": 1,
+ "id": "guerra_de_corea_cerro_851",
+ "orden": 306,
+ "nombre": "El cerro 851",
+ "descripcion": "Agosto de 1951. Un cerro empinado delante del paso de Heugun, en el valle de Hwacheon: el primer combate del Batallón Colombia, de noche y con once heridos.",
+ "guerra": "corea",
+ "historico": true,
+ "bioma": "campo",
+ "paisaje": "montana",
+ "tamano": 1000,
+ "semilla": 489,
+ "relieve": 0.85,
+ "num_banderas": 6,
+ "num_pueblos": 0,
+ "vegetacion": 0.35,
+ "aviacion": true,
+ "armada": false,
+ "blindados": true,
+ "nombres_banderas": [
+  "La línea Wyoming",
+  "El valle de Hwacheon",
+  "La falda del cerro 851",
+  "El paso de Heugun",
+  "La cima del cerro 851",
+  "El río Pukhan"
+ ],
+ "orden_banderas": true,
+ "banderas": [
+  {
+   "nombre": "La línea Wyoming",
+   "pos": [
+    600,
+    296
+   ],
+   "dueño": "A"
+  },
+  {
+   "nombre": "El valle de Hwacheon",
+   "pos": [
+    544,
+    440
+   ],
+   "dueño": "neutral"
+  },
+  {
+   "nombre": "La falda del cerro 851",
+   "pos": [
+    616,
+    616
+   ],
+   "dueño": "neutral"
+  },
+  {
+   "nombre": "El paso de Heugun",
+   "pos": [
+    752,
+    680
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "La cima del cerro 851",
+   "pos": [
+    616,
+    744
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "El río Pukhan",
+   "pos": [
+    288,
+    592
+   ],
+   "dueño": "neutral"
+  }
+ ],
+ "equipos": {
+  "A": {
+   "nombre": "Colombia",
+   "nacion": "colombia"
+  },
+  "B": {
+   "nombre": "Voluntarios del Pueblo Chino",
+   "nacion": "china_corea"
+  }
+ },
+ "aniversario": "1951-08-07",
+ "tipos_obra": [
+  "bunker_troncos_corea",
+  "sacos",
+  "alambrada",
+  "nido"
+ ],
+ "clima": {
+  "dinamico": true,
+  "estados": {
+   "despejado": 3,
+   "niebla": 1,
+   "lluvia": 1
+  }
+ },
+ "zonas": [
+  {
+   "nombre": "La línea Wyoming",
+   "descripcion": "La línea de partida. Desde aquí salió la compañía A a las doce y media de la noche, reforzada con hombres de la B y de la C."
+  },
+  {
+   "nombre": "La falda del cerro 851",
+   "descripcion": "Una subida dura, casi a gatas y a oscuras, bajo las granadas que caían desde posiciones cubiertas."
+  },
+  {
+   "nombre": "La cima del cerro 851",
+   "descripcion": "El puesto avanzado chino. Los colombianos rompieron su defensa a las ocho y diez de la mañana, apuntaron lo que vieron y volvieron a sus líneas."
+  },
+  {
+   "nombre": "El paso de Heugun",
+   "descripcion": "Heuguntoryong, el paso de montaña que se abre al norte del valle de Hwacheon."
+  },
+  {
+   "nombre": "El sendero del corcho quemado",
+   "x": 496,
+   "y": 472,
+   "radio": 40,
+   "ambiente": "campo",
+   "descripcion": "Por aquí se patrulla con la cara tiznada de corcho, las botas bien atadas y sin tabaco: el olor delata."
+  }
+ ],
+ "secretos": [
+  {
+   "tipo": "lugar",
+   "cerca": "La línea Wyoming",
+   "nombre": "Las banderas de Yokosuka",
+   "texto": "Aquel mismo 7 de agosto, más de setenta barcos de guerra izaron la bandera colombiana en el puerto japonés de Yokosuka, por el día de Boyacá. Lo contó el capitán de navío Manuel Torres Guzmán, que lo vivió."
+  }
+ ]
+}

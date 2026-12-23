@@ -1,0 +1,145 @@
+{
+ "formato": 1,
+ "generador": 1,
+ "id": "guerra_de_corea_cerro_400",
+ "orden": 309,
+ "nombre": "El cerro 400",
+ "descripcion": "21 de junio de 1952, Triángulo de Hierro. Un cerro pelado y rocoso con un puesto de observación chino en la cima. La orden de la operación Climber era destruirlo y volver.",
+ "guerra": "corea",
+ "historico": true,
+ "bioma": "campo",
+ "paisaje": "montana",
+ "tamano": 900,
+ "semilla": 465,
+ "relieve": 0.75,
+ "num_banderas": 6,
+ "num_pueblos": 0,
+ "vegetacion": 0.1,
+ "aviacion": true,
+ "armada": false,
+ "blindados": true,
+ "nombres_banderas": [
+  "El puesto avanzado aliado",
+  "La línea de partida",
+  "La línea de fase cinco",
+  "Las trincheras del cerro 400",
+  "La cima del cerro 400",
+  "El cerro Y"
+ ],
+ "orden_banderas": true,
+ "banderas": [
+  {
+   "nombre": "El puesto avanzado aliado",
+   "pos": [
+    448,
+    208
+   ],
+   "dueño": "A"
+  },
+  {
+   "nombre": "La línea de partida",
+   "pos": [
+    544,
+    336
+   ],
+   "dueño": "neutral"
+  },
+  {
+   "nombre": "La línea de fase cinco",
+   "pos": [
+    376,
+    552
+   ],
+   "dueño": "neutral"
+  },
+  {
+   "nombre": "Las trincheras del cerro 400",
+   "pos": [
+    560,
+    624
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "La cima del cerro 400",
+   "pos": [
+    440,
+    720
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "El cerro Y",
+   "pos": [
+    104,
+    656
+   ],
+   "dueño": "B"
+  }
+ ],
+ "equipos": {
+  "A": {
+   "nombre": "Colombia",
+   "nacion": "colombia"
+  },
+  "B": {
+   "nombre": "Voluntarios del Pueblo Chino",
+   "nacion": "china_corea"
+  }
+ },
+ "aniversario": "1952-06-21",
+ "tipos_obra": [
+  "bunker_troncos_corea",
+  "sacos",
+  "alambrada",
+  "nido"
+ ],
+ "clima": {
+  "dinamico": true,
+  "estados": {
+   "despejado": 3,
+   "niebla": 1,
+   "lluvia": 1
+  }
+ },
+ "zonas": [
+  {
+   "nombre": "La cima del cerro 400",
+   "descripcion": "El puesto desde el que los observadores chinos dirigían su artillería. Un subteniente de Sogamoso mandó el asalto a la bayoneta."
+  },
+  {
+   "nombre": "Las trincheras del cerro 400",
+   "descripcion": "Trincheras de unos tres metros de hondo. Quien saltaba dentro peleaba cuerpo a cuerpo."
+  },
+  {
+   "nombre": "El cerro Y",
+   "descripcion": "El cerro vecino del oeste. Desde aquí los chinos batían de costado a los que subían."
+  },
+  {
+   "nombre": "La línea de fase cinco",
+   "descripcion": "Subían por líneas de fase, cada cincuenta metros: parar, contar a los hombres, seguir."
+  },
+  {
+   "nombre": "El claro del humo",
+   "x": 488,
+   "y": 352,
+   "radio": 40,
+   "ambiente": "campo",
+   "descripcion": "Humo verde para abrir el fuego de apoyo, humo lavanda para decir que todos habían vuelto."
+  }
+ ],
+ "secretos": [
+  {
+   "tipo": "lugar",
+   "cerca": "La cima del cerro 400",
+   "nombre": "Ni un tiro",
+   "texto": "El subteniente Mario Nel Bernal Avella mandó el asalto con la bayoneta calada y contaba que no disparó ni una vez. Aquel día era el cumpleaños de su madre."
+  },
+  {
+   "tipo": "lugar",
+   "cerca": "La línea de partida",
+   "nombre": "¡Están locos!",
+   "texto": "La frase se atribuye a militares estadounidenses que vieron combatir a los colombianos. El historiador Sebastián Quiroga la sitúa en este cerro."
+  }
+ ]
+}

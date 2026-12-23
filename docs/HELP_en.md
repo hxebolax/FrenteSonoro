@@ -38,7 +38,7 @@ The ten mods and their entry counts:
 | --- | --- | ---: | --- |
 | `sonido_de_epoca` | 时代之声 (Period Sound) | 34 | — |
 | `ultima_trinchera` | 最后一道战壕：波次生存 (The Last Trench: wave survival) | 106 | `cinco_noches` (5 missions) |
-| `guerra_de_corea` | 朝鲜战争（1950—1953）(Korean War) | 221 | `corea_calma_matutina` (7 missions) |
+| `guerra_de_corea` | 朝鲜战争（1950—1953）(Korean War) | 339 | `corea_calma_matutina` (7 missions), `corea_colombia` (6 missions) |
 | `guerra_de_invierno` | 冬季战争（芬兰，1939—1940）(Winter War) | 224 | `invierno_finlandia` (7 missions) |
 | `filipinas` | 应许之岛（菲律宾，1941—1945）(The Islands of the Promise) | 236 | `islas_de_la_promesa` (7 missions) |
 | `archipielago_de_ceniza` | 灰烬群岛（1943—1947）(The Archipelago of Ash) | 240 | `ac_la_ultima_campana` (7 missions) |

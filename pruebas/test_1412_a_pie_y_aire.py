@@ -156,3 +156,14 @@ def test_las_escuadrillas_despegan_sin_estrellarse():
 	assert sum(e["tipo"] == "despegue" for e in ev) >= 14
 	guardado = [sim.vehiculos[i] for i, s in sim.modo._reservados.items() if s == j.id]
 	assert len(guardado) == 1 and datos.tipo_base(guardado[0].tipo) == "caza" and not sim.modo._estorba(sim, guardado[0])[0]
+
+
+def test_el_fuego_propio_no_destruye_tu_deposito(valle):
+	from juego.simulacion.entidades import Objetivo
+	sim, j = valle
+	enemigo = sim.añadir_soldado("E", "B", True)
+	ob = Objetivo(sim.nuevo_id(), "Depósito", "deposito", [j.pos[0] + 9, j.pos[1], j.pos[2]], 600.0, 600.0, "A", 5.0)
+	armas_sim._dañar_objetivo(sim, ob, 100, j)
+	assert ob.vida == 600
+	armas_sim._dañar_objetivo(sim, ob, 100, enemigo)
+	assert ob.vida == 500

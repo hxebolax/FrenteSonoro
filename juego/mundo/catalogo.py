@@ -8,6 +8,7 @@ from functools import lru_cache
 from ..nucleo import registro, rutas
 from ..nucleo import cifrado
 from ..nucleo.cifrado import escribir_json, leer_json
+from ..nucleo import i18n
 from ..nucleo.i18n import tr
 from . import generador
 
@@ -81,13 +82,13 @@ def _clave(ficha: dict) -> str:
 
 
 @lru_cache(maxsize=4)
-def _generar_cache(clave: str):
+def _generar_cache(clave: str, idioma: str = ""):          # el idioma: los nombres del mapa van traducidos
 	return generador.generar(json.loads(clave))
 
 
 def construir(ficha: dict):
 	"""El mapa de una ficha (en caché: el mismo mapa no se genera dos veces seguidas)."""
-	return _generar_cache(_clave(ficha))
+	return _generar_cache(_clave(ficha), i18n.actual())
 
 
 def nombre_archivo(nombre: str) -> str:

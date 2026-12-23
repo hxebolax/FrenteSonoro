@@ -44,6 +44,17 @@
    "Lianzhang",
    "Fuyingzhang",
    "Yingzhang"
+  ],
+  "colombia": [
+   "Soldado",
+   "Cabo segundo",
+   "Cabo primero",
+   "Sargento segundo",
+   "Sargento primero",
+   "Subteniente",
+   "Teniente",
+   "Capitán",
+   "Mayor"
   ]
  }
 }

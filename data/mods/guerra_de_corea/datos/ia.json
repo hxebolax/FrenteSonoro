@@ -1,5 +1,5 @@
 {
- "_info": "Doctrina de los cuatro ejércitos: se suma a la dificultad del bot (los números comunes se suman; el resto se toma tal cual). Mismas claves que las doctrinas de serie de data/datos/ia.json.",
+ "_info": "Doctrina de los cinco ejércitos: se suma a la dificultad del bot (los números comunes se suman; el resto se toma tal cual). Mismas claves que las doctrinas de serie de data/datos/ia.json.",
  "doctrina": {
   "eeuu_corea": {
    "agresividad": 0.0,
@@ -72,6 +72,24 @@
    ],
    "defensa_profundidad": 0.9,
    "carga_banzai": false
+  },
+  "colombia": {
+   "agresividad": 0.15,
+   "prudencia": 0.0,
+   "moral_base": 0.1,
+   "umbral_retirada": -0.05,
+   "eje_ametralladora": 0.5,
+   "fuego_y_movimiento": 0.7,
+   "llamar_artilleria": 0.7,
+   "ataque_nocturno": 0.5,
+   "emboscada": 0.25,
+   "infiltracion": 0.4,
+   "distancia_preferida_m": [
+    20,
+    140
+   ],
+   "defensa_profundidad": 0.6,
+   "granadas": 0.2
   }
  }
 }

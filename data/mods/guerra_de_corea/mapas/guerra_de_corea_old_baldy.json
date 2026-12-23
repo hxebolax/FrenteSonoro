@@ -1,0 +1,150 @@
+{
+ "formato": 1,
+ "generador": 1,
+ "id": "guerra_de_corea_old_baldy",
+ "orden": 311,
+ "nombre": "Old Baldy, el Viejo Calvo",
+ "descripcion": "Noche del 23 de marzo de 1953. Un cerro sin un solo árbol junto a Pork Chop, atacado en pleno relevo por oleadas chinas: doscientas veintidós bajas colombianas en una noche.",
+ "guerra": "corea",
+ "historico": true,
+ "bioma": "campo",
+ "paisaje": "montana",
+ "tamano": 900,
+ "semilla": 757,
+ "relieve": 0.7,
+ "num_banderas": 6,
+ "num_pueblos": 0,
+ "vegetacion": 0.03,
+ "aviacion": true,
+ "armada": false,
+ "blindados": true,
+ "nombres_banderas": [
+  "Las trincheras de Old Baldy",
+  "El búnker de mando",
+  "Pork Chop",
+  "La cresta del abastecimiento",
+  "El puesto Dale",
+  "West View"
+ ],
+ "orden_banderas": true,
+ "banderas": [
+  {
+   "nombre": "Las trincheras de Old Baldy",
+   "pos": [
+    448,
+    272
+   ],
+   "dueño": "neutral"
+  },
+  {
+   "nombre": "El búnker de mando",
+   "pos": [
+    456,
+    344
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "Pork Chop",
+   "pos": [
+    264,
+    320
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "La cresta del abastecimiento",
+   "pos": [
+    504,
+    576
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "El puesto Dale",
+   "pos": [
+    240,
+    544
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "West View",
+   "pos": [
+    448,
+    736
+   ],
+   "dueño": "B"
+  }
+ ],
+ "equipos": {
+  "A": {
+   "nombre": "Voluntarios del Pueblo Chino",
+   "nacion": "china_corea",
+   "tuneles": 2
+  },
+  "B": {
+   "nombre": "Colombia",
+   "nacion": "colombia"
+  }
+ },
+ "aniversario": "1953-03-23",
+ "tipos_obra": [
+  "bunker_troncos_corea",
+  "sacos",
+  "alambrada",
+  "nido"
+ ],
+ "clima": {
+  "dinamico": true,
+  "estados": {
+   "despejado": 3,
+   "niebla": 1,
+   "lluvia": 1
+  }
+ },
+ "zonas": [
+  {
+   "nombre": "Las trincheras de Old Baldy",
+   "descripcion": "El cerro 266. Once días de bombardeo habían deshecho las trincheras antes del asalto."
+  },
+  {
+   "nombre": "El búnker de mando",
+   "descripcion": "Un impacto cortó aquí las comunicaciones con el batallón en plena batalla."
+  },
+  {
+   "nombre": "La cresta del abastecimiento",
+   "descripcion": "El único camino al cerro: una cresta estrecha y pelada, batida por la artillería. Por ella no llegaba la munición."
+  },
+  {
+   "nombre": "El puesto Dale",
+   "descripcion": "Lo defendía la compañía A, la primera en ser atacada aquella noche, hacia las ocho y media."
+  },
+  {
+   "nombre": "West View",
+   "descripcion": "La posición propia al pie del cerro. Hasta aquí bajaron los que pudieron."
+  },
+  {
+   "nombre": "La arruga de la ladera",
+   "x": 472,
+   "y": 560,
+   "radio": 35,
+   "ambiente": "montana",
+   "descripcion": "Un pliegue del terreno donde apenas cabe un hombre tumbado."
+  }
+ ],
+ "secretos": [
+  {
+   "tipo": "lugar",
+   "cerca": "La cresta del abastecimiento",
+   "nombre": "Cuatro días en la ladera",
+   "texto": "El teniente Pedro Caicedo Yacup, herido, pasó cuatro días escondido en la ladera, bajo el fuego de los dos bandos. Lo rescató una patrulla estadounidense. Contaron que el pelo se le había vuelto blanco."
+  },
+  {
+   "tipo": "lugar",
+   "cerca": "Las trincheras de Old Baldy",
+   "nombre": "Las cantimploras",
+   "texto": "Algunos soldados, muertos de sed, cogieron las cantimploras de los chinos caídos. Dentro no había agua, sino licor."
+  }
+ ]
+}

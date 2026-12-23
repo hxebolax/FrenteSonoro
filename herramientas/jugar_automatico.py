@@ -127,7 +127,7 @@ def jugar(mision_id: str | None = None, mapa_id: str | None = None, modo: str = 
 				elif o["tipo"] == "rescatar":
 					pr = sim.soldados.get(m._personaje)
 					if pr is not None and pr.orden is None:
-						jugador.orden = {"tipo": "defender", "dato": "", "de": jugador.id, "pos": list(pr.pos), "t": sim.t}
+						jugador.orden = {"tipo": "defender", "dato": "", "de": jugador.id, "pos": list(pr.pos), "t": sim.t, "exacto": True}
 					else:
 						jugador.orden = {"tipo": "defender", "dato": "", "de": jugador.id, "pos": m._extraccion(sim, o.get("extraccion")), "t": sim.t}
 				else:

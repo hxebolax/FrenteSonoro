@@ -6,6 +6,7 @@ en una Misión. Ninguno sabe nada de sonido ni de teclado: solo emite eventos.
 from __future__ import annotations
 
 import math
+import re
 
 from ..mundo import geometria as geo
 from ..nucleo.i18n import tr
@@ -257,6 +258,21 @@ def _capturar(sim, i, b, eq, presentes, bz) -> None:
 
 
 # ------------------------------------------------------------------ misión
+def es_zona(z, zona: str) -> bool:
+	"""¿Es esta zona del mapa la que nombra (en español) el objetivo?"""
+	return z.nombre in (zona, tr(zona), nombre_zona(zona))
+
+
+def nombre_zona(zona: str) -> str:
+	"""1.4.12: el nombre de una zona en el idioma del juego. Las misiones la guardan en español y el mapa la compone ya
+	traducida («Base of the United States»): sin esto, en inglés y en chino «vuelve a la base» mandaba a la base enemiga."""
+	zona = str(zona)
+	if zona.startswith("Base de "):
+		return tr("Base de {e}").format(e=tr(zona[8:]))
+	m = re.fullmatch(r"La playa (\d+)", zona)
+	return tr("La playa {n}").format(n=m.group(1)) if m else tr(zona)
+
+
 TIPOS_OBJETIVO = ("capturar", "defender", "destruir", "eliminar", "llegar", "sobrevivir", "proteger", "destruir_vehiculos",
 				  "sigilo", "eliminar_oficial", "rescatar", "recoger", "puesto_tirador", "contener", "contrafrancotirador", "escoltar", "emerger")
 SIN_PUNTO = ("eliminar", "sobrevivir", "destruir_vehiculos", "emerger")
@@ -729,7 +745,7 @@ class Mision(Modo):
 			return [x, y, sim.mapa.altura(x, y) + 1]
 		if "zona" in o:
 			for z in sim.mapa.zonas:
-				if z.nombre == o["zona"]:
+				if es_zona(z, o["zona"]):
 					return [z.x, z.y, sim.mapa.altura(z.x, z.y) + 1]
 		base = sim.mapa.bases.get("B" if self.equipo == "A" else "A", {"pos": [sim.mapa.tamano / 2, sim.mapa.tamano / 2]})
 		return [base["pos"][0], base["pos"][1], sim.mapa.altura(*base["pos"]) + 1]
@@ -893,7 +909,7 @@ class Mision(Modo):
 	def _extraccion(self, sim, zona) -> list:
 		if zona:
 			for z in sim.mapa.zonas:
-				if z.nombre == zona:
+				if es_zona(z, zona):
 					return [z.x, z.y, 0.0]
 		base = sim.mapa.bases.get(self.equipo)
 		return [base["pos"][0], base["pos"][1], 0.0] if base else [0.0, 0.0, 0.0]
@@ -1003,7 +1019,7 @@ def describir_objetivo(sim, o: dict) -> str:
 		return tr("Hunde {n} barcos enemigos.").format(n=int(o.get("cantidad", 2))) if o["barcos"] != "submarinos" else (
 			tr("Hunde un submarino enemigo.") if int(o.get("cantidad", 1)) == 1 else tr("Hunde {n} submarinos enemigos.").format(n=int(o["cantidad"])))
 	if tipo == "llegar":
-		return tr("Llega a {z}.").format(z=tr(o["zona"]) if o.get("zona") else (nb or tr("el punto marcado")))
+		return tr("Llega a {z}.").format(z=nombre_zona(o["zona"]) if o.get("zona") else (nb or tr("el punto marcado")))
 	if tipo == "escoltar":
 		return tr("Escolta el convoy durante {s} segundos: no pueden hundir más de {n} barcos.").format(s=int(o.get("segundos", 180)), n=int(o.get("perdidas", 2)))
 	if tipo == "emerger":
@@ -1013,7 +1029,7 @@ def describir_objetivo(sim, o: dict) -> str:
 	if tipo == "destruir_vehiculos":
 		return tr("Destruye {n} vehículos enemigos.").format(n=int(o.get("cantidad", 2)))
 	if tipo == "sigilo":
-		return tr("Llega a {z} sin que te descubran.").format(z=tr(o["zona"]) if o.get("zona") else (nb or tr("el punto marcado")))
+		return tr("Llega a {z} sin que te descubran.").format(z=nombre_zona(o["zona"]) if o.get("zona") else (nb or tr("el punto marcado")))
 	if tipo == "eliminar_oficial":
 		return tr("Elimina a {n}. Mejor en silencio, con el cuchillo por la espalda.").format(n=o.get("nombre_objetivo") or tr("el oficial enemigo"))
 	if tipo == "rescatar" and o.get("_liberado"):

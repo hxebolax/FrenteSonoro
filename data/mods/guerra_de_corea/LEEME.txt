@@ -1,5 +1,5 @@
 GUERRA DE COREA (1950-1953)
-Mod de ejemplo de Frente Sonoro. Versión 1.1. Autor: Frente Sonoro (mod de ejemplo). Necesita la versión 1.4.0 del juego o posterior.
+Mod de ejemplo de Frente Sonoro. Versión 1.2. Autor: Frente Sonoro (mod de ejemplo). Necesita la versión 1.4.0 del juego o posterior.
 
 Este mod añade al juego una época nueva, la Guerra de Corea, del 25 de junio de 1950 al armisticio del 27 de julio de 1953. Sirve también como ejemplo completo de cómo se hace un mod que crea una época entera: al final de este texto se explica, archivo por archivo y orden por orden, cómo está hecho.
 
@@ -8,7 +8,7 @@ PRIMERA PARTE: QUÉ TRAE
 
 Una época nueva, «corea», que sale con su nombre, Guerra de Corea, en la Partida rápida, en Batallas históricas y en Campañas.
 
-Cuatro ejércitos nuevos.
+Cinco ejércitos nuevos.
 
 Estados Unidos y la ONU, el Mando de las Naciones Unidas. Sus armas:
 - Fusil M1 Garand.
@@ -46,9 +46,16 @@ Voluntarios del Pueblo Chino, el Ejército Popular de Voluntarios. Sus armas:
 - Bazuca de 2,36 capturada, granada de mango y mortero Tipo 31 de 60 milímetros (nuevo).
 Vehículos: casi nada. Un GAZ-67, el reactor MiG-15, la ametralladora antiaérea DShK, el mortero de 82 y el nido de ametralladora. Sin carros, sin transporte blindado y sin bombarderos. Su «grito» en combate es la corneta de asalto con los silbatos.
 
-Doctrina de los bots: los estadounidenses avanzan con fuego y movimiento y piden mucha artillería; los surcoreanos son prudentes; los norcoreanos atacan en oleadas y de noche; los voluntarios chinos se infiltran de noche, rodean, se pegan al enemigo para que no pueda usar su artillería y lanzan muchas granadas.
+Colombia, el Batallón Colombia. Combatía agregado a regimientos estadounidenses y con su material. Sus armas:
+- Fusil M1 Garand y carabinas M1 y M2.
+- Fusil automático Browning BAR y ametralladora Browning M1919.
+- Superbazuca M20, granada Mk 2, mortero de 60 milímetros y lanzallamas M2.
+- Pistola Colt M1911, subfusiles y fusiles de tirador del ejército estadounidense.
+Vehículos: los de la ONU, que lo apoyaba con sus carros, aviones y helicópteros. Los soldados llevan apellidos colombianos y los rangos son los de su ejército, de soldado a mayor. Tiene su propio grito de carga.
 
-Seis mapas históricos:
+Doctrina de los bots: los estadounidenses avanzan con fuego y movimiento y piden mucha artillería; los surcoreanos son prudentes; los norcoreanos atacan en oleadas y de noche; los colombianos se acercan más, patrullan de noche y no temen el asalto cuerpo a cuerpo; los voluntarios chinos se infiltran de noche, rodean, se pegan al enemigo para que no pueda usar su artillería y lanzan muchas granadas.
+
+Doce mapas históricos:
 - Inchon (15 de septiembre de 1950): el desembarco desde el mar, de Wolmido a la playa Azul.
 - Seúl (septiembre de 1950): barricadas, el río Han y el palacio.
 - El perímetro de Pusan (agosto de 1950): el río Naktong y el «callejón de los bolos».
@@ -56,7 +63,14 @@ Seis mapas históricos:
 - La Cresta del Corazón Roto (septiembre y octubre de 1951): picos de granito y búnkeres.
 - La colina Pork Chop (abril y julio de 1953): trincheras; los voluntarios chinos aparecen también por dos entradas de túnel.
 
-Una campaña, «La tierra de la calma matutina», de siete misiones, que alterna los puntos de vista de los dos bandos. Personajes ficticios: el cabo Han Min-su y su hermana Han Sun-hee, el sargento de marines Ray Delgado, el voluntario chino Liu Wenbin, el recluta norcoreano Ri Chol-jin y el soldado Eddie Brooks. Las misiones:
+- El cerro 851 (agosto de 1951): el bautismo de fuego del Batallón Colombia, de noche, en el valle de Hwacheon.
+- El Chamizo (13 de octubre de 1951): tres cerros al sur de Kumsong, Don Polo, La Teta y El Chamizo, con dos túneles chinos.
+- El cerro 552 (octubre de 1951): «la marcha sangrienta» entre la niebla, hasta dominar el valle de Kumsong.
+- El cerro 400 (21 de junio de 1952): un puesto de observación chino en el Triángulo de Hierro.
+- El cerro 180 (10 de marzo de 1953): la operación Bárbula, dos puntos fuertes al otro lado de un valle estrecho.
+- Old Baldy, el Viejo Calvo (23 de marzo de 1953): un cerro sin un árbol, junto a Pork Chop, con dos túneles chinos.
+
+Dos campañas. La primera, «La tierra de la calma matutina», de siete misiones, que alterna los puntos de vista de los dos bandos. Personajes ficticios: el cabo Han Min-su y su hermana Han Sun-hee, el sargento de marines Ray Delgado, el voluntario chino Liu Wenbin, el recluta norcoreano Ri Chol-jin y el soldado Eddie Brooks. Las misiones:
 1. Domingo de lluvia: con el ejército surcoreano, defender Seúl en junio de 1950 mientras los civiles cruzan el río Han.
 2. El callejón de los bolos: con la 1.ª División surcoreana, cazar carros de noche en Tabu-dong con la superbazuca.
 3. Marea de septiembre: con los marines, el desembarco de Inchon.
@@ -65,11 +79,19 @@ Una campaña, «La tierra de la calma matutina», de siete misiones, que alterna
 6. La colina 931: con el ejército norcoreano, defender la Cresta del Corazón Roto.
 7. La última colina: con la 7.ª División, aguantar la noche en Pork Chop.
 
+La segunda, «Lejos de Boyacá», de seis misiones, sigue al Batallón Colombia de 1951 a 1953. Personajes ficticios: Eliécer Rincón, un cabo de Boyacá que se queda cuando sus compañeros vuelven a casa, el soldado Benjamín Ospina y su guitarra, el sargento Horacio Buitrago, el radioperador Silvestre Mahecha y el cabo puertorriqueño Wilfredo Rivera. Las misiones:
+1. Siete de agosto: de noche, subir al cerro 851, destruir el puesto avanzado chino y volver.
+2. El árbol que aguantó: el asalto a El Chamizo, Don Polo y La Teta.
+3. La marcha sangrienta: limpiar una bolsa en la retaguardia y tomar y aguantar el cerro 552.
+4. Humo verde, humo lavanda: tomar las trincheras, destruir el puesto de observación del cerro 400 y regresar.
+5. La radio muda: la operación Bárbula, con el asalto a dos puntos fuertes, y la búsqueda de un pelotón que no oye la orden de retirada.
+6. La noche del Viejo Calvo: aguantar en Old Baldy y sacar a un compañero herido. El cerro no se puede conservar.
+
 Dos misiones sueltas, en el menú Misiones:
 - Las barricadas de Seúl: asalto con los marines en septiembre de 1950.
 - Patrulla nocturna en Pork Chop: emboscada en la tierra de nadie en 1953.
 
-Quince sonidos nuevos: la corneta china de asalto con silbatos, los silbatos de mando, los gritos de asalto norcoreanos y surcoreanos, el disparo de la superbazuca, del Tipo 50, del ZB vz. 26 y de la SG-43, los cañones del MiG-15, las turbinas del F-86 y del MiG-15, el rotor del H-13, el motor V12 del M46, el viento helado de Chosin y los pasos sobre hielo.
+Dieciséis sonidos nuevos: la corneta china de asalto con silbatos, los silbatos de mando, los gritos de asalto norcoreanos, surcoreanos y colombianos, el disparo de la superbazuca, del Tipo 50, del ZB vz. 26 y de la SG-43, los cañones del MiG-15, las turbinas del F-86 y del MiG-15, el rotor del H-13, el motor V12 del M46, el viento helado de Chosin y los pasos sobre hielo.
 
 Cuatro pistas de música originales que solo suenan en las batallas de la Guerra de Corea: combate en calma (colinas con una flauta pentatónica), combate en tensión (llamadas de trompa como cornetas lejanas), combate intenso (asalto a la cresta) y sigilo (noche helada en Chosin).
 
@@ -95,18 +117,18 @@ Todo está en la carpeta data\mods\guerra_de_corea. El nombre de la carpeta es e
 
 5. datos\ia.json. Solo la parte «doctrina», con un apartado por ejército y las mismas claves que las doctrinas de serie de data\datos\ia.json. Los números que también existen en la dificultad se suman; el resto se toma tal cual. Por ejemplo, los voluntarios chinos tienen «ataque_nocturno»: 0,95, «infiltracion»: 0,85, «oleadas»: true y «agarrar_cinturon_m»: 40 (se acercan a cuarenta metros para que el enemigo no pueda pedir artillería sin darse a sí mismo).
 
-6. mapas\*.json. Seis fichas cortas; el generador del juego construye el terreno. Cada una tiene:
-- «id» que empieza por guerra_de_corea_ y «orden» del 300 al 305.
+6. mapas\*.json. Doce fichas cortas; el generador del juego construye el terreno. Cada una tiene:
+- «id» que empieza por guerra_de_corea_ y «orden» del 300 al 311.
 - «historico»: true para salir en Batallas históricas y «guerra»: "corea".
 - «bioma»: costa en Inchon (el bando A llega desde el mar, con portaaviones, lanchas y destructor) y campo en el resto (con relieve, el campo lleva un río: el Han o el Naktong).
-- «paisaje»: nieve en Chosin, ruinas en Seúl, montaña en la Cresta del Corazón Roto y en Pork Chop.
+- «paisaje»: nieve en Chosin, ruinas en Seúl, montaña en la Cresta del Corazón Roto, en Pork Chop y en los seis cerros de la campaña de Colombia.
 - «nombres_banderas» con lugares reales ordenados desde la base del bando A hasta la del bando B, y «orden_banderas»: true para que el generador respete ese orden.
 - «equipos»: el bando A es el que ataca. Un equipo puede cambiar un vehículo solo en ese mapa: en Seúl, los norcoreanos llevan el cañón de asalto SU-76 («vehiculos»: {"tanque": "su76"}). Y puede tener túneles solo en ese mapa: en Pork Chop, los voluntarios chinos llevan «tuneles»: 2, porque en 1953 habían excavado redes de túneles bajo las colinas.
 - «helicopteros»: true en Inchon y Chosin, para que haya helipuertos (con el H-13).
 
 7. fuentes\campanas_guerra_de_corea.json. El guion de la campaña, escrito siguiendo docs\guia_guion_campanas.md: todos los textos en español y en inglés, el prólogo y el epílogo, los personajes y, por misión, el mapa, el bando («equipo»), la plantilla, la dificultad, la semilla, los bots, la hora, el clima, la narración de inicio y de fin y el briefing. Esta campaña no tiene «nacion» porque cada capítulo es de un bando: el truco es «naciones», que cambia el ejército de un bando solo en esa misión. Por ejemplo, el capítulo 1 usa el mapa de Seúl con {"A": "corea_sur", "B": "corea_norte"}, y el capítulo 2 pone a Corea del Sur en el bando B del perímetro de Pusan. La campaña se construye con esta orden, desde la carpeta del juego:
     .venv\Scripts\python.exe herramientas\crear_campanas.py --mod data\mods\guerra_de_corea
-La herramienta genera los objetivos con la semilla de cada misión y escribe campanas\corea_calma_matutina.json. Si un mapa o una plantilla está mal escrito, lo dice y no escribe nada. Las pruebas del proyecto piden que cada campaña tenga al menos siete misiones.
+La herramienta genera los objetivos con la semilla de cada misión y escribe campanas\corea_calma_matutina.json. Si un mapa o una plantilla está mal escrito, lo dice y no escribe nada. Las pruebas del proyecto piden que cada campaña tenga al menos cinco misiones.
 
 8. misiones\*.json. Las dos misiones sueltas se generaron con un pequeño programa que usa el generador de misiones del juego: juego.simulacion.generador_misiones.generar(ficha del mapa, plantilla, equipo, dificultad, semilla, bots, 150, nombre). Después se les puso el nombre y el briefing en español, la hora y el clima, y se guardaron como JSON. También se pueden crear desde el juego, con Crear y Generador de misiones, y copiar desde data\misiones_usuario a la carpeta misiones del mod.
 
@@ -180,6 +202,20 @@ Cómo está hecho:
 21. datos\glosario.json. «terminos»: cada término con su «id» y sus textos en español («termino», «definicion», «ejemplo») y en inglés («term», «definition», «example»). Se añaden al glosario de Aprender y ayuda.
 
 Los textos nuevos en español (zonas, secretos, habilidades, tiempos, obras y operaciones) tienen su traducción en idiomas\en\textos.json; el glosario y los eventos ya se escriben en los dos idiomas. Este mod no añade sonidos ni frases de voz nuevas: usa los suyos y los de serie.
+
+
+QUINTA PARTE: NOVEDADES DE LA 1.4.12
+
+La versión 1.2 del mod añade a Colombia: un ejército, seis mapas y una campaña de seis misiones.
+
+22. fuentes\campanas_colombia.json. El guion de «Lejos de Boyacá». Esta campaña sí tiene «nacion»: "colombia", porque la cuenta un solo ejército, y «etiqueta», que es lo que se oye detrás del nombre en la lista de campañas. Cada misión lleva sus propios «objetivos», en lugar de los de la plantilla, y así se puede pedir la vuelta a las líneas propias. «nombres_objetivos» les pone nombre, «bots» dice los soldados de cada bando y «aliados» mete en Old Baldy una escuadra estadounidense entre los colombianos. Se construye con:
+    .venv\Scripts\python.exe herramientas\crear_campanas.py corea_colombia --mod data\mods\guerra_de_corea
+
+23. Los seis mapas nuevos escriben sus banderas a mano, en «banderas»: nombre, posición y dueño de cada una. Así las cimas están en lo alto, los valles abajo y ninguna cae en el agua, y El Chamizo puede tener tres cerros uno al lado del otro. Un secreto del cerro 552 lleva «sonido»: se oye de cerca el rotor de un helicóptero y se encuentra siguiéndolo.
+
+24. datos\naciones.json, datos\progresion.json y datos\ia.json tienen el ejército «colombia», con sus apellidos, sus rangos y su doctrina, y sonidos\catalogo.json, su grito, clamor_colombia.
+
+Sobre la historia: las fechas, las unidades, los lugares y las bajas salen de fuentes colombianas, coreanas y estadounidenses, que no siempre coinciden. Los muertos colombianos de toda la guerra son 131 en unas, 163 en otras y 213 en el monumento de Incheon; por eso la campaña no da una sola cifra. El asalto al cerro 851 se fecha el 6 o el 7 de agosto de 1951, y aquí se ha elegido el 7, día de la batalla de Boyacá. El mando real aparece solo de paso y los protagonistas son inventados. Los secretos de los mapas cuentan hechos de personas reales, con su nombre.
 
 
 LICENCIA

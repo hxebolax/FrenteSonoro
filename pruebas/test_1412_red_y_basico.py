@@ -94,3 +94,26 @@ def test_se_abren_las_misiones_sueltas_y_el_creador_de_objetivos(app_robot):
 	for m in gm.listar():
 		app_robot.poner(MenuMision(app_robot, m))
 		assert app_robot.pila[-1].opciones
+
+
+def test_las_zonas_de_los_objetivos_existen_en_cada_idioma(monkeypatch):
+	"""En inglés y en chino «vuelve a la base» mandaba a la base enemiga: la zona no se encontraba por su nombre."""
+	from juego.mundo import catalogo
+	from juego.nucleo import i18n
+	from juego.simulacion import campanas, generador_misiones as gm
+	from juego.simulacion.modos import es_zona
+	monkeypatch.setenv("FRENTE_TODOS_LOS_MODS", "1")
+	antes = i18n.actual()
+	try:
+		for idioma in ("es", "en", "zh"):
+			i18n.cargar(idioma)
+			ms = [m for c in campanas.listar() for m in c["misiones"]] + [m for m in gm.listar() if not m.get("_usuario")]
+			malas = []
+			for m in ms:
+				zonas = {z for o in m["objetivos"] for z in (o.get("zona"), o.get("extraccion")) if z and "pos" not in o or z and z == o.get("extraccion")}
+				if zonas:
+					hay = catalogo.construir(m.get("ficha_mapa") or catalogo.ficha(m["mapa"])).zonas
+					malas += [(m["id"], z) for z in zonas if not any(es_zona(h, z) for h in hay)]
+			assert malas == [], idioma
+	finally:
+		i18n.cargar(antes)

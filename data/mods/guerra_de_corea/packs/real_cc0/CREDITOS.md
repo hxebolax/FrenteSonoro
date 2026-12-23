@@ -84,6 +84,26 @@ Todas proceden de Freesound (freesound.org) y su página indica la licencia Crea
 - Cambios: recortado desde el segundo 4,50, 5,20 segundos de duración; silencio inicial quitado y fundido de salida; volumen ajustado (+7,55 dB, pico a -4,71 dBFS).
 - Nota: Grupo de hombres gritando en un idioma que no es inglés (biblioteca antigua); no es coreano.
 
+## clamor_colombia.ogg
+
+- Clave: clamor_colombia (Gritos de una sección colombiana que se lanza a la bayoneta.)
+- Original: People screaming in agony when charging into battle
+- Autor: florianreichelt
+- Página: https://freesound.org/people/florianreichelt/sounds/563011/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado hacia el segundo 2,00, 4,00 segundos de duración; mono; fundidos de entrada y salida; volumen ajustado (pico a -5,81 dBFS). Se partió de la toma ya preparada para el mod «Resistencia».
+- Nota: Grupo de gente que grita al lanzarse a la carga, sin palabras reconocibles; no son soldados colombianos.
+
+## clamor_colombia__2.ogg
+
+- Clave: clamor_colombia (Gritos de una sección colombiana que se lanza a la bayoneta.)
+- Original: People screaming in agony when charging into battle
+- Autor: florianreichelt
+- Página: https://freesound.org/people/florianreichelt/sounds/563011/
+- Licencia: Creative Commons 0 (http://creativecommons.org/publicdomain/zero/1.0/)
+- Cambios: recortado hacia el segundo 13,80, 4,30 segundos de duración; mono; fundidos de entrada y salida; volumen ajustado (pico a -5,23 dBFS). Se partió de la toma ya preparada para el mod «Resistencia».
+- Nota: Grupo de gente que grita al lanzarse a la carga, sin palabras reconocibles; no son soldados colombianos.
+
 ## disparo_bazuca_35.ogg
 
 - Clave: disparo_bazuca_35 (Salida del cohete de 89 milímetros de la superbazuca: un golpe sordo y un siseo largo y grave.)

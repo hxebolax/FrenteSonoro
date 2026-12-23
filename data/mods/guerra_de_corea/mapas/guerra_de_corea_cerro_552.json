@@ -1,0 +1,149 @@
+{
+ "formato": 1,
+ "generador": 1,
+ "id": "guerra_de_corea_cerro_552",
+ "orden": 308,
+ "nombre": "El cerro 552",
+ "descripcion": "Octubre de 1951. Nueve días de avance entre la niebla, de la línea Nomad a las alturas que dominan el valle de Kumsong. Un capitán colombiano lo llamó «la marcha sangrienta».",
+ "guerra": "corea",
+ "historico": true,
+ "bioma": "campo",
+ "paisaje": "montana",
+ "tamano": 1100,
+ "semilla": 814,
+ "relieve": 0.8,
+ "num_banderas": 6,
+ "num_pueblos": 1,
+ "vegetacion": 0.25,
+ "aviacion": true,
+ "armada": false,
+ "blindados": true,
+ "nombres_banderas": [
+  "La línea Nomad",
+  "La bolsa del túnel",
+  "Chup'a-ri",
+  "Kumsong",
+  "El cerro 552",
+  "El valle de Kumsong"
+ ],
+ "orden_banderas": true,
+ "banderas": [
+  {
+   "nombre": "La línea Nomad",
+   "pos": [
+    640,
+    304
+   ],
+   "dueño": "A"
+  },
+  {
+   "nombre": "La bolsa del túnel",
+   "pos": [
+    728,
+    464
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "Chup'a-ri",
+   "pos": [
+    272,
+    464
+   ],
+   "dueño": "neutral"
+  },
+  {
+   "nombre": "Kumsong",
+   "pos": [
+    672,
+    832
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "El cerro 552",
+   "pos": [
+    272,
+    744
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "El valle de Kumsong",
+   "pos": [
+    872,
+    792
+   ],
+   "dueño": "B"
+  }
+ ],
+ "equipos": {
+  "A": {
+   "nombre": "Colombia",
+   "nacion": "colombia"
+  },
+  "B": {
+   "nombre": "Voluntarios del Pueblo Chino",
+   "nacion": "china_corea"
+  }
+ },
+ "nombres_pueblos": [
+  "Kumsong"
+ ],
+ "aniversario": "1951-10-22",
+ "tipos_obra": [
+  "bunker_troncos_corea",
+  "sacos",
+  "alambrada",
+  "nido"
+ ],
+ "clima": {
+  "dinamico": true,
+  "estados": {
+   "niebla": 3,
+   "despejado": 1,
+   "lluvia": 1
+  }
+ },
+ "zonas": [
+  {
+   "nombre": "El cerro 552",
+   "descripcion": "La altura que domina el valle de Kumsong. Los colombianos la tomaron el 22 de octubre, antes de la hora prevista."
+  },
+  {
+   "nombre": "La bolsa del túnel",
+   "descripcion": "Uno de los grupos chinos que el avance dejó atrás. Había que limpiarlos uno a uno, porque disparaban por la espalda."
+  },
+  {
+   "nombre": "Kumsong",
+   "descripcion": "La ciudad que los chinos abandonaron hacia el 23 de octubre. El día 20, carros aliados habían llegado hasta sus afueras."
+  },
+  {
+   "nombre": "Chup'a-ri",
+   "descripcion": "Unas casas junto a las posiciones colombianas de aquel otoño."
+  },
+  {
+   "nombre": "La ladera de los carros",
+   "x": 472,
+   "y": 360,
+   "radio": 45,
+   "ambiente": "montana",
+   "descripcion": "Con la niebla espesa, los tripulantes no veían ni el camino: los carros se guiaban por el oído y por los hombres de a pie."
+  }
+ ],
+ "secretos": [
+  {
+   "tipo": "lugar",
+   "cerca": "La línea Nomad",
+   "nombre": "El helicóptero del coronel",
+   "texto": "Al teniente coronel Polanía, herido en aquellos días, lo sacaron en helicóptero. Según la revista Semana, siguió dando órdenes por radio.",
+   "sonido": "rotor_h13"
+  },
+  {
+   "tipo": "lugar",
+   "cerca": "El cerro 552",
+   "nombre": "El soldado Patacón",
+   "texto": "Así llamaban al guardaespaldas del coronel, un campesino del Huila. Con el pómulo destrozado, no quiso separarse de él."
+  }
+ ]
+}

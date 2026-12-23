@@ -1,5 +1,5 @@
 KOREAN WAR (1950-1953)
-Example mod for Frente Sonoro. Version 1.1. Author: Frente Sonoro (example mod). Requires game version 1.4.0 or later.
+Example mod for Frente Sonoro. Version 1.2. Author: Frente Sonoro (example mod). Requires game version 1.4.0 or later.
 
 This mod adds a new era to the game, the Korean War, from 25 June 1950 to the armistice of 27 July 1953. It is also a complete example of how to make a mod that creates a whole era: the end of this text explains, file by file and command by command, how it was made.
 
@@ -8,7 +8,7 @@ PART ONE: WHAT IT CONTAINS
 
 A new era, «corea», which appears under its name, Korean War, in Quick game, Historical battles and Campaigns.
 
-Four new armies.
+Five new armies.
 
 United States and the UN, the United Nations Command. Weapons:
 - M1 Garand rifle.
@@ -46,9 +46,16 @@ Chinese People's Volunteers, the People's Volunteer Army. Weapons:
 - Captured 2.36-inch bazooka, stick grenade and Type 31 60 mm mortar (new).
 Vehicles: almost none. A GAZ-67, the MiG-15 jet, the DShK anti-aircraft machine gun, the 82 mm mortar and the machine-gun nest. No tanks, no armoured carriers and no bombers. Their battle «cry» is the assault bugle with whistles.
 
-Bot doctrine: the Americans advance by fire and movement and call in lots of artillery; the South Koreans are cautious; the North Koreans attack in waves and at night; the Chinese volunteers infiltrate at night, encircle, close right in on the enemy so it cannot use its artillery, and throw many grenades.
+Colombia, the Colombian Battalion. It fought attached to American regiments and with their equipment. Its weapons:
+- M1 Garand rifle and M1 and M2 carbines.
+- Browning BAR automatic rifle and Browning M1919 machine gun.
+- M20 super bazooka, Mk 2 grenade, 60 mm mortar and M2 flamethrower.
+- Colt M1911 pistol, and the US Army's submachine guns and sniper rifles.
+Vehicles: those of the UN, which supported it with its tanks, aircraft and helicopters. The soldiers have Colombian surnames and the ranks are those of their army, from private to major. It has its own charging cry.
 
-Six historical maps:
+Bot doctrine: the Americans advance by fire and movement and call in lots of artillery; the South Koreans are cautious; the North Koreans attack in waves and at night; the Colombians get closer, patrol at night and do not shy away from hand-to-hand assault; the Chinese volunteers infiltrate at night, encircle, close right in on the enemy so it cannot use its artillery, and throw many grenades.
+
+Twelve historical maps:
 - Inchon (15 September 1950): the landing from the sea, from Wolmido to Blue Beach.
 - Seoul (September 1950): barricades, the Han river and the palace.
 - The Pusan Perimeter (August 1950): the Naktong river and the «Bowling Alley».
@@ -56,7 +63,14 @@ Six historical maps:
 - Heartbreak Ridge (September and October 1951): granite peaks and bunkers.
 - Pork Chop Hill (April and July 1953): trenches; the Chinese volunteers also appear through two tunnel entrances.
 
-A campaign, «Land of the Morning Calm», in seven missions, alternating between the viewpoints of both sides. Fictional characters: Corporal Han Min-su and his sister Han Sun-hee, Marine Sergeant Ray Delgado, the Chinese volunteer Liu Wenbin, the North Korean conscript Ri Chol-jin and Private Eddie Brooks. The missions:
+- Hill 851 (August 1951): the Colombian Battalion's baptism of fire, by night, in the Hwacheon valley.
+- El Chamizo (13 October 1951): three hills south of Kumsong, Don Polo, La Teta and El Chamizo, with two Chinese tunnels.
+- Hill 552 (October 1951): «the bloody march» through the fog, up to the height commanding the Kumsong valley.
+- Hill 400 (21 June 1952): a Chinese observation post in the Iron Triangle.
+- Hill 180 (10 March 1953): Operation Bárbula, two strongpoints across a narrow valley.
+- Old Baldy (23 March 1953): a hill without a tree, next to Pork Chop, with two Chinese tunnels.
+
+Two campaigns. The first, «Land of the Morning Calm», in seven missions, alternating between the viewpoints of both sides. Fictional characters: Corporal Han Min-su and his sister Han Sun-hee, Marine Sergeant Ray Delgado, the Chinese volunteer Liu Wenbin, the North Korean conscript Ri Chol-jin and Private Eddie Brooks. The missions:
 1. Rainy Sunday: with the South Korean army, defend Seoul in June 1950 while civilians cross the Han river.
 2. The Bowling Alley: with the South Korean 1st Division, hunt tanks at night at Tabu-dong with the super bazooka.
 3. September Tide: with the marines, the Inchon landing.
@@ -65,11 +79,19 @@ A campaign, «Land of the Morning Calm», in seven missions, alternating between
 6. Hill 931: with the North Korean army, defend Heartbreak Ridge.
 7. The Last Hill: with the 7th Division, hold the night on Pork Chop.
 
+The second, «Far from Boyacá», in six missions, follows the Colombian Battalion from 1951 to 1953. Fictional characters: Eliécer Rincón, a corporal from Boyacá who stays when his comrades go home, Private Benjamín Ospina and his guitar, Sergeant Horacio Buitrago, the radio operator Silvestre Mahecha and the Puerto Rican corporal Wilfredo Rivera. The missions:
+1. The Seventh of August: by night, climb Hill 851, destroy the Chinese outpost and return.
+2. The Tree That Held: the assault on El Chamizo, Don Polo and La Teta.
+3. The Bloody March: clear a pocket behind the lines, then take and hold Hill 552.
+4. Green Smoke, Lavender Smoke: take the trenches, destroy the observation post on Hill 400 and come back.
+5. The Silent Radio: Operation Bárbula, with the assault on two strongpoints, and the search for a platoon that cannot hear the order to withdraw.
+6. The Night of Old Baldy: hold out on Old Baldy and bring out a wounded comrade. The hill cannot be kept.
+
 Two standalone missions, in the Missions menu:
 - The Barricades of Seoul: an assault with the marines in September 1950.
 - Night Patrol at Pork Chop: an ambush in no man's land in 1953.
 
-Fifteen new sounds: the Chinese assault bugle with whistles, command whistles, North and South Korean assault cries, the shots of the super bazooka, the Type 50, the ZB vz. 26 and the SG-43, the MiG-15's cannons, the F-86 and MiG-15 jet engines, the H-13 rotor, the M46's V12 engine, the freezing Chosin wind and footsteps on ice.
+Sixteen new sounds: the Chinese assault bugle with whistles, command whistles, North Korean, South Korean and Colombian assault cries, the shots of the super bazooka, the Type 50, the ZB vz. 26 and the SG-43, the MiG-15's cannons, the F-86 and MiG-15 jet engines, the H-13 rotor, the M46's V12 engine, the freezing Chosin wind and footsteps on ice.
 
 Four original music tracks that only play in Korean War battles: calm combat (hills with a pentatonic flute), tense combat (horn calls like distant bugles), intense combat (assault on the ridge) and stealth (a freezing night at Chosin).
 
@@ -95,18 +117,18 @@ Everything is in the folder data\mods\guerra_de_corea. The folder name is the mo
 
 5. datos\ia.json. Only the «doctrina» section, with one entry per army and the same keys as the stock doctrines in data\datos\ia.json. Numbers that also exist in the difficulty are added; the rest are taken as they are. For example, the Chinese volunteers have «ataque_nocturno»: 0.95, «infiltracion»: 0.85, «oleadas»: true and «agarrar_cinturon_m»: 40 (they close to forty metres so the enemy cannot call in artillery without hitting itself).
 
-6. mapas\*.json. Six short map cards; the game's generator builds the terrain. Each one has:
-- an «id» starting with guerra_de_corea_ and an «orden» from 300 to 305.
+6. mapas\*.json. Twelve short map cards; the game's generator builds the terrain. Each one has:
+- an «id» starting with guerra_de_corea_ and an «orden» from 300 to 311.
 - «historico»: true to appear in Historical battles, and «guerra»: "corea".
 - «bioma»: costa at Inchon (side A arrives from the sea, with a carrier, landing craft and a destroyer) and campo everywhere else (with enough relief, campo gets a river: the Han or the Naktong).
-- «paisaje»: nieve at Chosin, ruinas in Seoul, montana on Heartbreak Ridge and Pork Chop.
+- «paisaje»: nieve at Chosin, ruinas in Seoul, montana on Heartbreak Ridge, Pork Chop and the six hills of the Colombian campaign.
 - «nombres_banderas» with real places ordered from side A's base to side B's, and «orden_banderas»: true so the generator keeps that order.
 - «equipos»: side A is the attacker. A team can change a vehicle on that map only: in Seoul the North Koreans have the SU-76 assault gun («vehiculos»: {"tanque": "su76"}). And it can have tunnels on that map only: at Pork Chop the Chinese volunteers have «tuneles»: 2, because by 1953 they had dug tunnel networks under the hills.
 - «helicopteros»: true at Inchon and Chosin, so there are helipads (with the H-13).
 
 7. fuentes\campanas_guerra_de_corea.json. The campaign script, written following docs\guia_guion_campanas.md: all texts in Spanish and English, the prologue and epilogue, the characters and, for each mission, the map, the side («equipo»), the template, the difficulty, the seed, the bots, the time of day, the weather, the opening and closing narration and the briefing. This campaign has no «nacion» because each chapter belongs to a different side: the trick is «naciones», which changes one side's army for that mission only. For example, chapter 1 uses the Seoul map with {"A": "corea_sur", "B": "corea_norte"}, and chapter 2 puts South Korea on side B of the Pusan Perimeter. The campaign is built with this command, from the game folder:
     .venv\Scripts\python.exe herramientas\crear_campanas.py --mod data\mods\guerra_de_corea
-The tool generates the objectives from each mission's seed and writes campanas\corea_calma_matutina.json. If a map or template is misspelt, it says so and writes nothing. The project's tests require every campaign to have at least seven missions.
+The tool generates the objectives from each mission's seed and writes campanas\corea_calma_matutina.json. If a map or template is misspelt, it says so and writes nothing. The project's tests require every campaign to have at least five missions.
 
 8. misiones\*.json. The two standalone missions were generated with a small program that uses the game's mission generator: juego.simulacion.generador_misiones.generar(map card, template, team, difficulty, seed, bots, 150, name). Then they were given their Spanish name and briefing, time of day and weather, and saved as JSON. They can also be made in the game, with Create and Mission generator, and copied from data\misiones_usuario to the mod's misiones folder.
 
@@ -180,6 +202,20 @@ How it is made:
 21. datos\glosario.json. «terminos»: each term with its «id» and its texts in Spanish («termino», «definicion», «ejemplo») and in English («term», «definition», «example»). They are added to the glossary in Learn and help.
 
 The new Spanish texts (zones, secrets, abilities, weather, field works and operations) are translated in idiomas\en\textos.json; the glossary and events are already written in both languages. This mod adds no new sounds or voice lines: it uses its own and the standard ones.
+
+
+PART FIVE: WHAT IS NEW IN 1.4.12
+
+Version 1.2 of the mod adds Colombia: an army, six maps and a six-mission campaign.
+
+22. fuentes\campanas_colombia.json. The script of «Far from Boyacá». This campaign does have a «nacion»: "colombia", because a single army tells it, and an «etiqueta», which is what you hear after the name in the campaign list. Each mission carries its own «objetivos» instead of the template's, which makes it possible to ask for a return to friendly lines. «nombres_objetivos» names them, «bots» sets the soldiers on each side and «aliados» puts an American squad among the Colombians at Old Baldy. It is built with:
+    .venv\Scripts\python.exe herramientas\crear_campanas.py corea_colombia --mod data\mods\guerra_de_corea
+
+23. The six new maps write their flags by hand, in «banderas»: the name, position and owner of each one. That way the summits are high up, the valleys are low, none falls in the water, and El Chamizo can have three hills side by side. One secret on Hill 552 has a «sonido»: a helicopter rotor can be heard close by, and you find it by following the sound.
+
+24. datos\naciones.json, datos\progresion.json and datos\ia.json contain the «colombia» army, with its surnames, ranks and doctrine, and sonidos\catalogo.json has its cry, clamor_colombia.
+
+About the history: the dates, units, places and casualties come from Colombian, Korean and American sources, which do not always agree. The Colombian dead of the whole war are 131 in some, 163 in others and 213 on the Incheon monument, so the campaign does not give a single figure. The assault on Hill 851 is dated 6 or 7 August 1951; the 7th, the day of the Battle of Boyacá, was chosen here. The real commanders appear only in passing and the main characters are invented. The secrets on the maps tell what real people did, under their own names.
 
 
 LICENCE

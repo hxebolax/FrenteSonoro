@@ -154,7 +154,7 @@ class _Generador:
 		nombres = f.get("equipos", {})
 		for eq, yy in (("A", 0.08 * T), ("B", 0.92 * T)):
 			pos = list(f.get("bases", {}).get(eq, {}).get("pos", [T / 2, yy]))
-			self.base[eq] = {"nombre": tr("Base de {e}").format(e=nombres.get(eq, {}).get("nombre", eq)), "pos": pos, "radio": 45, "apariciones": []}
+			self.base[eq] = {"nombre": tr("Base de {e}").format(e=tr(nombres.get(eq, {}).get("nombre", eq))), "pos": pos, "radio": 45, "apariciones": []}
 		self.naval_A = self.bioma in ("costa", "islas") and self.f.get("portaaviones", True)
 
 		if self.naval_A:
@@ -260,7 +260,7 @@ class _Generador:
 			h[zona] = alt
 			rumbo = 0.0 if eq == "A" else 180.0
 			inicio = [x, y0 + 10, alt] if eq == "A" else [x, y0 + largo - 10, alt]
-			self.runways.append({"nombre": tr("Pista de {e}").format(e=f["equipos"].get(eq, {}).get("nombre", eq)), "equipo": eq, "inicio": inicio, "rumbo": rumbo,
+			self.runways.append({"nombre": tr("Pista de {e}").format(e=tr(f["equipos"].get(eq, {}).get("nombre", eq))), "equipo": eq, "inicio": inicio, "rumbo": rumbo,
 								 "largo": largo, "x": x, "y0": y0})
 			self.ocupado.append((x, y0 + largo / 2, largo / 2 + 10))
 
@@ -797,7 +797,7 @@ class _Generador:
 		sup = self.superficies(h)
 		self.caminos(h, sup)
 		mapa = Mapa(self.f, self.T, CELDA, [round(float(v), 2) for v in h.ravel()], [int(v) for v in sup.ravel()])
-		mapa.equipos = {k: dict(v) for k, v in self.f.get("equipos", {}).items()}
+		mapa.equipos = {k: {**v, "nombre": tr(v.get("nombre", ""))} if v.get("nombre") else dict(v) for k, v in self.f.get("equipos", {}).items()}
 		mapa.plataformas.extend(self.muelles)
 		mapa.indexar()
 		self.armada(mapa)

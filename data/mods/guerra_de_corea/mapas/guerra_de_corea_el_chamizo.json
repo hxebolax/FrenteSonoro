@@ -1,0 +1,145 @@
+{
+ "formato": 1,
+ "generador": 1,
+ "id": "guerra_de_corea_el_chamizo",
+ "orden": 307,
+ "nombre": "El Chamizo",
+ "descripcion": "13 de octubre de 1951, primer día de la operación Nómada. Tres cerros al sur de Kumsong a los que los colombianos pusieron nombre: Don Polo, La Teta y El Chamizo.",
+ "guerra": "corea",
+ "historico": true,
+ "bioma": "campo",
+ "paisaje": "montana",
+ "tamano": 1100,
+ "semilla": 662,
+ "relieve": 0.8,
+ "num_banderas": 6,
+ "num_pueblos": 0,
+ "vegetacion": 0.2,
+ "aviacion": true,
+ "armada": false,
+ "blindados": true,
+ "nombres_banderas": [
+  "La línea Wyoming",
+  "Tierra de nadie",
+  "Don Polo",
+  "La Teta",
+  "El Chamizo",
+  "Las alturas de Kumsong"
+ ],
+ "orden_banderas": true,
+ "banderas": [
+  {
+   "nombre": "La línea Wyoming",
+   "pos": [
+    640,
+    272
+   ],
+   "dueño": "A"
+  },
+  {
+   "nombre": "Tierra de nadie",
+   "pos": [
+    600,
+    392
+   ],
+   "dueño": "neutral"
+  },
+  {
+   "nombre": "Don Polo",
+   "pos": [
+    384,
+    768
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "La Teta",
+   "pos": [
+    728,
+    720
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "El Chamizo",
+   "pos": [
+    656,
+    752
+   ],
+   "dueño": "B"
+  },
+  {
+   "nombre": "Las alturas de Kumsong",
+   "pos": [
+    552,
+    888
+   ],
+   "dueño": "B"
+  }
+ ],
+ "equipos": {
+  "A": {
+   "nombre": "Colombia",
+   "nacion": "colombia"
+  },
+  "B": {
+   "nombre": "Voluntarios del Pueblo Chino",
+   "nacion": "china_corea",
+   "tuneles": 2
+  }
+ },
+ "aniversario": "1951-10-13",
+ "tipos_obra": [
+  "bunker_troncos_corea",
+  "sacos",
+  "alambrada",
+  "nido"
+ ],
+ "clima": {
+  "dinamico": true,
+  "estados": {
+   "niebla": 3,
+   "despejado": 2
+  }
+ },
+ "zonas": [
+  {
+   "nombre": "El Chamizo",
+   "descripcion": "El cerro del árbol medio destruido que aguantó los bombardeos. Fue el primero de los tres en caer."
+  },
+  {
+   "nombre": "Don Polo",
+   "descripcion": "Lleva el nombre del comandante del batallón, el teniente coronel Jaime Polanía Puyo."
+  },
+  {
+   "nombre": "La Teta",
+   "descripcion": "Debe el nombre a su forma. Hubo varios intentos antes de tomarla."
+  },
+  {
+   "nombre": "Tierra de nadie",
+   "descripcion": "El valle entre las dos líneas. Los colombianos lo cruzaron a oscuras desde las cinco de la madrugada."
+  },
+  {
+   "nombre": "Las bocas de los túneles",
+   "x": 648,
+   "y": 632,
+   "radio": 40,
+   "ambiente": "montana",
+   "descripcion": "Agujeros en la ladera. Los defensores esperaban dentro a que pasara la artillería y salían cuando se callaba."
+  }
+ ],
+ "secretos": [
+  {
+   "tipo": "lugar",
+   "cerca": "La Teta",
+   "nombre": "El himno del cabo Ramos",
+   "texto": "El cabo primero Helio de Jesús Ramos había escrito el himno del batallón y se lo dio al teniente Puyana para que lo publicara en El Tiempo. No llegó a salir. Ramos fue de los primeros en caer."
+  },
+  {
+   "tipo": "lugar",
+   "cerca": "El Chamizo",
+   "nombre": "La ametralladora de Arango",
+   "texto": "El soldado Rodrigo Arango Quintero, con dos balas en el pecho, pidió que le colocaran el arma para seguir disparando. Recibió la Estrella de Plata, y un batallón colombiano lleva su nombre."
+  }
+ ]
+}
