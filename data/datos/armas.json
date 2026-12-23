@@ -1147,6 +1147,7 @@
   "nacion": "reino_unido"
  },
  "welrod": {
+  "cerrojo": true,
   "penetracion_mm": 1,
   "coef_balistico": 0.1,
   "velocidad_salida": 210,

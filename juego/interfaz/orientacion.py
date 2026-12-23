@@ -169,6 +169,9 @@ class Orientacion:
 				if d <= alcance and libre:
 					contactos.append((3, d, v["pos"], "radar_vehiculo", tr("{v} libre").format(v=datos.vehiculos().get(v["tipo"], {}).get("nombre", v["tipo"]))))
 		if "objetivos" in cats:
+			for v in self.vehiculos_enemigos()[:4]:
+				# 1.4.12 (foro, Def-Leppard, Sidi Haneish): si la misión es destruir vehículos, los del enemigo son el objetivo.
+				contactos.append((1, math.dist(p[:2], v["pos"][:2]), v["pos"], "radar_vehiculo", self.nombre_vehiculo_enemigo(v)))
 			for b in j.estado.get("banderas", []):
 				d = math.dist(p[:2], b["pos"][:2])
 				if d <= alcance * 2 and b["dueño"] != mi:
@@ -188,6 +191,22 @@ class Orientacion:
 			frases.append(f"{nombre} {ayudas.relativa(p, j.rumbo_oyente(), pos)}")
 			j._ping_diferido(0.35 * i, clave, tuple(pos))
 		j.decir(". ".join(frases) + ".")
+
+	def vehiculos_enemigos(self) -> list:
+		"""Con el objetivo «destruye vehículos», los del enemigo que conoce tu instantánea (hasta 2.500 metros), del más
+		cercano al más lejano. Sin ese objetivo, ninguno."""
+		j = self.j
+		if not (j.estado.get("mision") or {}).get("destruir_vehiculos"):
+			return []
+		mi, p = (j.yo or {}).get("equipo"), j.oyente()
+		return sorted((v for v in j.estado.get("vehiculos", []) if v.get("equipo") and v["equipo"] != mi and not v.get("destruido")
+					   and v["tipo"] != "portaaviones"), key=lambda v: math.dist(p[:2], v["pos"][:2]))
+
+	@staticmethod
+	def nombre_vehiculo_enemigo(v: dict) -> str:
+		n = datos.vehiculos().get(v["tipo"], {}).get("nombre", v["tipo"])
+		vacio = not any(a[0] is not None for a in v.get("asientos", []))
+		return tr("{v} enemigo, vacío").format(v=n) if vacio else tr("{v} enemigo").format(v=n)
 
 	def _nombre_soldado(self, s: dict, enemigo: bool) -> str:
 		j = self.j

@@ -19,7 +19,7 @@ from __future__ import annotations
 
 from ..nucleo import cifrado, i18n, registro, rutas
 from ..nucleo.i18n import tr
-from . import generador_misiones
+from . import datos, generador_misiones
 
 log = registro.log("campanas")
 MEDALLAS = {
@@ -113,3 +113,19 @@ def dar_medallas(cfg, ganadas: list[str]) -> list[str]:
 	p["medallas"] = med
 	cfg.poner("perfil", p)
 	return nuevas
+
+
+def clase_para(m: dict) -> str:
+	"""La clase con la que conviene empezar: la que dice la misión o, si hay que destruir blindados, antitanque (1.4.12)."""
+	if m.get("clase_recomendada"):
+		return m["clase_recomendada"]
+	pide = any(o.get("tipo") == "destruir_vehiculos" and o.get("categoria", "tierra") != "aire" for o in m.get("objetivos", []))
+	return "antitanque" if pide and "antitanque" in datos.clases() else "asalto"
+
+
+def consejo_clase(m: dict) -> str:
+	"""Lo que se añade a la ayuda de «Tu clase al empezar»."""
+	c = clase_para(m)
+	if c == "antitanque" and not m.get("clase_recomendada"):
+		return tr("Hay que destruir vehículos: recomendada, Antitanque, con lanzacohetes. Las balas no le hacen nada a un blindado.")
+	return tr("Recomendada: {c}.").format(c=datos.clases().get(c, {}).get("nombre", c))

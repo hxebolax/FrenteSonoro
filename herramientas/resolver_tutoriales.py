@@ -194,6 +194,42 @@ def resolver(r, tid) -> tuple[bool, str]:
 				r.tecla(K.K_z); r.frames(5); r.tecla(K.K_j); ok = paso_hasta(r, j, None, 2)
 			elif i == 7:
 				r.frames(10); r.tecla(K.K_j); ok = paso_hasta(r, j, None, 3)
+		elif tid == "sigilo":
+			cs = sim.modo.centinelas
+
+			def detras(c, dist, frente=False):
+				import math as _m
+				a = _m.radians(c["rumbo"] + (0 if frente else 180))
+				acercar(j, [c["pos"][0] + _m.sin(a) * dist, c["pos"][1] + _m.cos(a) * dist, c["pos"][2]], 0)
+			if i == 0:
+				r.tecla(K.K_x); ok = paso_hasta(r, j, None, 2)
+			elif i == 1:
+				r.tecla(K.K_TAB); r.tecla(K.K_t); r.frames(3); r.tecla(K.K_t, K.KMOD_ALT); ok = paso_hasta(r, j, None, 2)
+			elif i == 2:
+				detras(cs[0], 6.0); r.frames(20); r.tecla(K.K_TAB); r.tecla(K.K_t); r.frames(5)
+
+				def andar(k):
+					if j.__dict__.get("_cuchillo_dicho"):
+						r.soltar(); r.tecla(K.K_f, K.KMOD_SHIFT)
+					else:
+						r.mantener(K.K_w)
+				ok = paso_hasta(r, j, None, 12, andar); r.soltar()
+			elif i == 3:
+				r.tecla(K.K_2); detras(cs[1], 20.0); r.frames(40); r.tecla(K.K_TAB)
+
+				def tirar(k):
+					if k % 20 == 0:
+						r.tecla(K.K_t); r.mantener(K.K_SPACE)
+					elif k % 20 == 4:
+						r.soltar()
+				ok = paso_hasta(r, j, None, 15, tirar); r.soltar()
+			elif i == 4:
+				detras(cs[2], 45.0, True)
+
+				def esconder(k):
+					if t.nuevo("sospecha") and sim.soldados[j.jid].postura != "tumbado":
+						r.tecla(K.K_z); detras(cs[2], 110.0, True)
+				ok = paso_hasta(r, j, None, 40, esconder)
 		elif tid == "combate":
 			if i == 0:
 				r.tecla(K.K_TAB); ok = paso_hasta(r, j, None, 1)

@@ -113,6 +113,8 @@ POR_DEFECTO: dict = {
 		"cabeza_puerto": 4242,
 		"cabeza_invertir": False,         # si OpenTrack manda el giro al revés
 	},
+	"trucos": {"invulnerable": False, "municion": False, "aire": False, "reaparicion": False, "comandante": False, "localizar": False,
+			   "saltar_objetivo": False},             # 1.4.12: solo sin conexión; sin medallas ni experiencia
 	"juego": {
 		"dificultad": "normal",          # facil, normal, dificil
 		"asistencia_punteria": 2,         # 0 nada, 1 tono guía, 2 tono y fijar objetivo, 3 giro automático
@@ -126,6 +128,8 @@ POR_DEFECTO: dict = {
 		"asistencia_navegacion": 1,       # 0 consultas; 1 tecla para encarar el tramo; 2 baliza más rápida bien encarado; 3 baliza sola al objetivo
 		"disparo_automatico": False,      # dispara solo con el blanco fijado (ayuda de puntería 2 o 3)
 		"punteria_cono": 2.5,             # grados de margen para dar el blanco por fijado
+		"giro_progresivo": True,          # 1.4.12: un toque corto gira muy poco; al mantener, acelera
+		"aviso_acertar": True,            # 1.4.12: sonido al dar a un enemigo, y otro al abatirlo
 		"punteria_fuerza": 0.5,           # cuánto sigue la mira al blanco en el nivel 3
 		"distancias_exactas": True,       # «32 metros» o «cerca, media distancia, lejos»
 		"pausa_automatica": "menus",      # sin conexión: no, menus o menus_y_eventos

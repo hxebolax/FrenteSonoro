@@ -155,16 +155,61 @@ def menu_pausa(app, juego) -> None:
 				  tr("Recorre el mapa con las flechas sin moverte, para saber dónde está cada cosa.")),
 		   Opcion(tr("Opciones"), lambda: menu_opciones(app), tr("Todas las opciones del juego; los cambios se notan al volver a la partida.")),
 		   Opcion(tr("Abandonar la partida"), abandonar, tr("Sale de la partida y vuelve al menú. Pregunta antes."))]
+	sim = getattr(juego.f, "sim", None)
+	if sim is not None and getattr(juego, "tutorial", None) is None and not getattr(juego.f, "en_red", False):
+		def guardar(salir=False):
+			from ..comunidad import guardado
+			try:
+				guardado.guardar(*partida_guardable(juego))
+			except guardado.ErrorPartida as e:
+				app.sonar("ui_error")
+				app.voz.decir(str(e), True, 3)
+				return
+			except Exception:
+				app.fallo("guardar la partida")
+				return
+			app.sonar("ui_aceptar")
+			if salir:
+				app.quitar(m)
+				juego.salir_partida()
+			app.voz.decir(tr("Partida guardada. Para seguirla: Jugar, Cargar una partida."), True, 3)
+		if not juego.estado.get("terminada"):
+			ops.insert(5, Opcion(tr("Guardar la partida"), guardar, tr("Guarda la partida como está ahora mismo, para seguirla otro día desde Jugar, Cargar una partida.")))
+			ops.insert(6, Opcion(tr("Guardar y salir"), lambda: guardar(True), tr("Guarda la partida y vuelve al menú principal.")))
+		if app.cfg.obtener("trucos.saltar_objetivo", False) and hasattr(sim.modo, "objetivo_actual") and sim.modo.objetivo_actual() is not None:
+			def saltar_objetivo():
+				sim.modo._saltar_objetivo = True
+				sim.con_trucos = True
+				continuar()
+			ops.insert(3, Opcion(tr("Truco: dar por cumplido el objetivo"), saltar_objetivo, tr("Pasa al objetivo siguiente de la misión. Con trucos no se ganan medallas ni experiencia.")))
 	if getattr(juego, "tutorial", None) is not None:
 		from . import tutoriales
 
 		def a_la_lista():
 			confirmar(app, tr("¿Volver a la lista de tutoriales? Este tutorial volverá a empezar desde el principio si lo eliges otra vez."),
 					  lambda: (app.quitar(m), tutoriales.volver_a_la_lista(juego)))
+		def saltar():
+			app.quitar(m)
+			juego.tutorial.saltar_paso()
+		if not juego.tutorial.terminado:
+			ops.insert(len(ops) - 1, Opcion(tr("Saltar este paso"), saltar, tr("Da por hecho el paso en el que estás y pasa al siguiente.")))
 		ops.insert(len(ops) - 1, Opcion(tr("Volver a los tutoriales"), a_la_lista, tr("Sale de este tutorial y vuelve a la lista de tutoriales. Pregunta antes.")))
 	titulo = tr("Pausa") if not getattr(juego.f, "en_red", False) else tr("Menú de la partida (la partida en red sigue)")
 	m = Menu(app, titulo, ops, al_escape=continuar, con_volver=False)
 	app.poner(m)
+
+
+def partida_guardable(juego) -> tuple:
+	"""(título, datos, resumen) para juego/comunidad/guardado.py: la simulación, y lo justo de la pantalla para seguir."""
+	import time
+	info = {k: v for k, v in juego.info.items() if k not in ("revancha", "tutorial")}
+	sim = juego.f.sim
+	mision = getattr(sim.modo, "ficha", {}) or {}
+	titulo = str(mision.get("nombre") or juego.mapa.nombre)
+	resumen = tr("{m}, {n} minutos jugados").format(m=info.get("nombre_modo") or juego.mapa.nombre, n=int(sim.t // 60))
+	datos = {"sim": sim, "jugador": juego.jid, "ficha_mapa": juego.f.ficha_mapa, "info": info, "rumbo": juego.rumbo_local, "t": juego.t,
+			 "minutos": time.monotonic() - juego.t_inicio, "variantes_hora": time.time()}
+	return titulo, datos, resumen
 
 
 def ayuda_teclas(app, contexto: str) -> None:
@@ -297,6 +342,8 @@ class PantallaFin(Menu):
 			ganadas.append("tirador")
 		if terminada and int(c["indice"]) == int(c["total"]) - 1:
 			ganadas.append("campana")
+		if getattr(getattr(self.juego.f, "sim", None), "con_trucos", False):
+			ganadas = []                                 # con trucos la campaña avanza, pero sin medallas
 		nuevas = campanas.dar_medallas(cfg, ganadas)
 		self.medallas = nuevas
 		for cc in campanas.listar():
@@ -332,6 +379,8 @@ class PantallaFin(Menu):
 
 	def _registrar_perfil(self, victoria: bool, yo: dict) -> None:
 		cfg = self.app.cfg
+		if getattr(getattr(self.juego.f, "sim", None), "con_trucos", False):
+			return                                       # con trucos no cuenta para el perfil
 		p = cfg.obtener("perfil", {})
 		p["partidas"] = p.get("partidas", 0) + 1
 		p["victorias" if victoria else "derrotas"] = p.get("victorias" if victoria else "derrotas", 0) + 1
@@ -380,6 +429,12 @@ class MenuBaliza(Menu):
 		m = j.estado.get("mision")
 		if m and m.get("pos"):
 			ops.append(Opcion(tr("Objetivo de la misión"), poner(tr("el objetivo"), m["pos"])))
+		orient = getattr(j, "orient", None)
+		for v in (orient.vehiculos_enemigos()[:6] if orient is not None else []):
+			# 1.4.12: la misión pide destruir vehículos: dónde está cada uno, del más cercano al más lejano.
+			vid, nombre = v["id"], orient.nombre_vehiculo_enemigo(v)
+			ops.append(Opcion(f"{nombre}, {ayudas.relativa(p, j.rumbo_oyente(), v['pos'], False)}",
+							  poner(nombre, v["pos"], lambda vid=vid: next((x["pos"] for x in j.estado.get("vehiculos", []) if x["id"] == vid and not x.get("destruido")), None))))
 		frente = getattr(j, "frente", None)
 		for c in (frente.cajas_vigentes() if frente is not None else []):
 			# 1.4.9 (foro): la caja de suministros en tierra; la baliza lleva hasta ella y, mientras, la caja suena.

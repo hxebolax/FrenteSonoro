@@ -21,7 +21,7 @@ from ..mundo.mapa import NIVEL_MAR, Mapa
 from ..mundo.navegacion import Navegacion
 from ..nucleo import registro
 from ..nucleo.i18n import tr
-from . import armas_sim, clima, datos, heridas, pistas, submarinos, vehiculos_fisica
+from . import armas_sim, clima, datos, heridas, movimientos, pistas, submarinos, vehiculos_fisica
 from .entidades import (ALTURA_PECHO, EstadoAsiento, Entrada, Kit, Ranura, Soldado, Vehiculo, distancia, ranuras_de_clase)
 
 log = registro.log("simulacion")
@@ -35,6 +35,8 @@ VISTA_HORA = {"dia": 1.0, "atardecer": 0.7, "noche": 0.3}
 VISTA_CLIMA = {"despejado": 1.0, "niebla": 0.45, "lluvia": 0.8, "tormenta": 0.65, "viento": 0.95, "nieve": 0.6}
 OIDO_CLIMA = {"despejado": 1.0, "niebla": 1.0, "lluvia": 0.8, "tormenta": 0.6, "viento": 0.8, "nieve": 0.85}
 RUIDO_POSTURA = {"pie": 15.0, "agachado": 6.0, "tumbado": 3.0}
+RUIDO_SIGILO = {"pie": 10.0, "agachado": 1.8, "tumbado": 0.8}     # metros a los que te oye un guardia que no está en alerta
+VISION_GUARDIA = 80.0                                             # grados a cada lado de donde mira
 VEHICULOS_PERMITIDOS = {"todos": None, "sin_aviones": {"caza", "bombardero"}, "sin_blindados": {"tanque", "blindado"},
 						"solo_infanteria": {"jeep", "blindado", "tanque", "caza", "bombardero", "lancha", "destructor", "antiaereo", "artilleria", "ametralladora_fija"}}
 EQUIPOS = ("A", "B")
@@ -61,6 +63,8 @@ class Simulacion:
 		fecha = str(self.opciones.get("fecha") or ficha.get("fecha") or ficha.get("aniversario") or "")
 		self.fecha = fecha if len(fecha) >= 10 and fecha[4] == "-" else ""
 		self.rng = random.Random(semilla)
+		self.trucos: dict = {}                       # 1.4.12: solo sin conexión (poner_trucos)
+		self.con_trucos = False
 		self.t = 0.0
 		self.ticks = 0
 		self._id = 0
@@ -278,7 +282,51 @@ class Simulacion:
 				return True
 		return False
 
+	# ------------------------------------------------------------------ trucos (1.4.12, solo sin conexión)
+	TRUCOS = ("invulnerable", "municion", "aire", "reaparicion", "comandante", "localizar")
+
+	def poner_trucos(self, trucos: dict) -> None:
+		"""Los trucos de Opciones, Trucos. En cuanto una partida usa uno queda señalada: no da experiencia ni medallas."""
+		self.trucos = {k: True for k in self.TRUCOS if trucos.get(k)}
+		if self.trucos:
+			self.con_trucos = True
+
+	def _paso_trucos(self) -> None:
+		for s in self.soldados.values():
+			if s.es_bot:
+				continue
+			if self.trucos.get("municion") and s.vivo:
+				ranuras = list(s.ranuras)
+				v = self.vehiculos.get(s.vehiculo) if s.vehiculo is not None else None
+				if v is not None and s.asiento < len(v.asientos):
+					ranuras += v.asientos[s.asiento].ranuras
+				for r in ranuras:
+					if r.datos.get("modo") not in ("herramienta", "observar", "cuerpo"):
+						r.cargador = max(r.cargador, int(r.datos.get("cargador", 1)))
+						r.reserva = max(r.reserva, r.maximo)
+			if self.trucos.get("invulnerable") and s.vivo:
+				s.vida = max(s.vida, 100.0)
+				v = self.vehiculos.get(s.vehiculo) if s.vehiculo is not None else None
+				if v is not None and not v.destruido:
+					v.vida = max(v.vida, v.vida_max)
+			if self.trucos.get("aire"):
+				s.aire = movimientos.AIRE
+			if self.trucos.get("localizar"):
+				for e in self.soldados.values():
+					if e.vivo and e.equipo != s.equipo:
+						self.detectados[s.equipo][e.id] = self.t + 2.5
+			mando = getattr(self.frente, "mando", None)
+			if self.trucos.get("comandante") and mando is not None and mando.es_jefe(s):
+				mando.recursos[s.equipo] = float(mando.c.get("recurso", {}).get("maximo", 300))
+				mando.listo[s.equipo].clear()
+
+	def _con_trucos(self, sid, truco: str) -> bool:
+		s = self.soldados.get(sid)
+		return bool(self.trucos.get(truco)) and s is not None and not s.es_bot
+
 	def espera_reaparicion(self) -> float:
+		if self.trucos.get("reaparicion"):
+			return 0.0
 		return float(self.opciones.get("reaparicion", REAPARICION_MIN))
 
 	def factor_vista(self) -> float:
@@ -322,7 +370,9 @@ class Simulacion:
 		s.vida = float(datos.clases().get(s.clase, {}).get("vida", 100))
 		s.vivo = True
 		s.postura = "pie"
-		s.nadando = False
+		s.nadando = s.sumergido = False
+		s.aire = movimientos.AIRE
+		s.a_cubierto = None
 		s.cayendo = ""
 		s.vz = 0.0
 		s.dir_daño = None
@@ -421,6 +471,8 @@ class Simulacion:
 			pistas.paso(self)
 		if self.ticks % 15 == 0:
 			submarinos.paso(self)                        # 1.4.11: cargas de profundidad, sonar y capitanes bots
+		if self.trucos and self.ticks % 5 == 0:
+			self._paso_trucos()
 		if self.ticks % 10 == 0:
 			self._percepcion()
 			# 1.4.11 (issue 19): 45 segundos no daban para llegar de oído y con cuidado bajo fuego.
@@ -526,14 +578,16 @@ class Simulacion:
 			s.nadando = nadando
 			s.postura = "pie"
 			self.evento("agua", quien=s.id, pos=list(s.pos), dentro=nadando)
+		movimientos.paso_buceo(self, s, dt)
+		auto = movimientos.paso_cobertura(self, s, e, dt)
 		if s.nadando:
-			vmax = VELOCIDADES["nadar"]
+			vmax = VELOCIDADES["nadar"] * (0.8 if s.sumergido else 1.0)
 		elif s.postura == "tumbado":
 			vmax = VELOCIDADES["tumbado"]
 		elif s.postura == "agachado":
 			vmax = VELOCIDADES["agachado"]
 		else:
-			vmax = VELOCIDADES["correr"] if e.correr else VELOCIDADES["pie"]
+			vmax = VELOCIDADES["correr"] if e.correr or auto is not None else VELOCIDADES["pie"]
 		vmax *= float(datos.clases().get(s.clase, {}).get("velocidad", 1.0))
 		if s.escopetado_hasta > self.t:
 			vmax *= 0.5
@@ -541,6 +595,8 @@ class Simulacion:
 		lat = geo.limitar(e.lateral, -1, 1)
 		if fwd < 0:
 			fwd *= 0.7
+		if auto is not None:
+			fwd, lat = auto[0], auto[1] / 0.85           # corriendo hacia la cobertura, sin girar la cabeza
 		mag = math.hypot(fwd, lat)
 		if mag > 1:
 			fwd, lat = fwd / mag, lat / mag
@@ -590,7 +646,7 @@ class Simulacion:
 		# Gravedad y suelo.
 		suelo, _ = m.suelo(nx, ny, s.pos[2] + 0.6)
 		if s.nadando:
-			s.pos[2] = NIVEL_MAR - 1.2
+			s.pos[2] = movimientos.altura_buceo(self, s, dt) if s.sumergido else NIVEL_MAR - 1.2
 			s.vz = 0.0
 		elif s.pos[2] > suelo + 0.05 or s.vz > 0:
 			s.vz -= GRAVEDAD * dt
@@ -641,9 +697,15 @@ class Simulacion:
 			if s.vehiculo is None and not s.cayendo and not s.nadando and s.vz == 0 and s.postura == "pie":
 				s.vz = 4.2
 				self.evento("salto", quien=s.id, pos=list(s.pos))
+			elif s.nadando and s.sumergido:
+				movimientos.salir(self, s, "")
 			elif s.vehiculo is None and s.postura != "pie":
 				s.postura = "pie"
 				self.evento("postura", para=s.id, quien=s.id, postura=s.postura, pos=list(s.pos))
+		elif nombre == "agachar" and s.vehiculo is None and s.nadando:
+			movimientos.bucear(self, s)                  # 1.4.12: nadando, agacharse es hundirse
+		elif nombre == "cobertura":
+			movimientos.ir_a_cubierto(self, s)
 		elif nombre in ("agachar", "tumbar") and s.vehiculo is None and not s.nadando and not s.cayendo:
 			objetivo = "agachado" if nombre == "agachar" else "tumbado"
 			s.postura = "pie" if s.postura == objetivo else objetivo
@@ -687,7 +749,7 @@ class Simulacion:
 		elif self.frente is not None:
 			self.frente.accion(s, nombre, partes)
 
-	CAMPOS_CUERPO = ("pos", "vz", "rumbo", "cabeceo", "vida", "vivo", "postura", "nadando", "cayendo", "vehiculo", "asiento", "ranuras", "arma_actual",
+	CAMPOS_CUERPO = ("pos", "vz", "rumbo", "cabeceo", "vida", "vivo", "postura", "nadando", "sumergido", "aire", "cayendo", "vehiculo", "asiento", "ranuras", "arma_actual",
 					 "recargando_hasta", "prox_disparo", "t_muerte", "t_aparicion", "clase", "principal", "planta", "escopetado_hasta", "supresion",
 					 "velocidad", "moviendose", "dir_daño", "ultimo_daño", "ultimo_atacante", "marcado_hasta", "revelado_hasta", "ruido")
 
@@ -773,6 +835,9 @@ class Simulacion:
 		if mensaje == "orden_conducir":
 			self._orden_conducir(s, dato)
 			return
+		if mensaje == "esperadme":
+			self._pedir_espera(s)
+			return
 		if mensaje.startswith("orden_"):
 			respuesta = None
 			for b in self.soldados.values():
@@ -782,6 +847,57 @@ class Simulacion:
 						respuesta = b
 			if respuesta is not None:
 				self.evento("radio", quien=respuesta.id, equipo=s.equipo, mensaje="recibido_orden", dato="", pos=list(respuesta.pos))
+
+	# ------------------------------------------------------------------ «¡Esperadme!» (1.4.12)
+	ESPERA_S = 40.0
+
+	def _pedir_espera(self, s: Soldado) -> None:
+		"""El vehículo aliado con sitio más cercano que lleve un bot se para (el helicóptero se posa) hasta que quien lo
+		pide suba o pasen 40 segundos parado."""
+		if s.vehiculo is not None or not s.vivo:
+			self.evento("espera", para=s.id, estado="a_bordo")
+			return
+		mejor = None
+		for v in self.vehiculos.values():
+			heli = v.datos.get("locomocion") == "helicoptero"
+			if v.destruido or v.equipo != s.equipo or not v.asientos or not (v.categoria in ("tierra", "agua") or heli) or getattr(v, "varado", False):
+				continue
+			c = self.soldados.get(v.asientos[0].ocupante) if v.asientos[0].ocupante is not None else None
+			if c is None or not c.es_bot or all(a.ocupante is not None for a in v.asientos):
+				continue
+			d = math.dist(v.pos[:2], s.pos[:2])
+			if d < (1500.0 if heli else 500.0) and (mejor is None or d < mejor[0]):
+				mejor = (d, v, c)
+		if mejor is None:
+			self.evento("espera", para=s.id, estado="nadie")
+			return
+		_, v, c = mejor
+		heli = v.datos.get("locomocion") == "helicoptero"
+		viene = (heli and not v.en_suelo) or (not heli and mejor[0] > 45)       # lejos: primero se acerca a ti
+		v.__dict__["espera"] = {"de": s.id, "hasta": None, "tope": self.t + 180.0, "viene": viene}
+		self.evento("radio", quien=c.id, equipo=s.equipo, mensaje="te_espero", dato="", pos=list(v.pos))
+		self.evento("espera", para=s.id, estado=("posandose" if heli else "viene") if viene else "te_espera",
+					vehiculo=v.id, tipo_vehiculo=v.tipo, pos=list(v.pos), segundos=int(self.ESPERA_S))
+
+	def esperando_a(self, v: Vehiculo):
+		"""A quién espera este vehículo, o None. Lo llama su conductor bot en cada paso."""
+		e = v.__dict__.get("espera")
+		if not e:
+			return None
+		s = self.soldados.get(e["de"])
+		if s is None or not s.vivo or s.vehiculo is not None:
+			v.espera = None
+			return None
+		d = math.dist(v.pos[:2], s.pos[:2])
+		if e["hasta"] is None and abs(v.velocidad) < 1.0 and (v.en_suelo if v.categoria == "aire" else d < 45 or self.t > e["tope"] - 90):
+			e["hasta"] = self.t + self.ESPERA_S
+			if e["viene"]:
+				self.evento("espera", para=s.id, estado="posado" if v.categoria == "aire" else "te_espera", vehiculo=v.id, tipo_vehiculo=v.tipo, pos=list(v.pos), segundos=int(self.ESPERA_S))
+		if self.t > (e["hasta"] or e["tope"]):
+			v.espera = None
+			self.evento("espera", para=s.id, estado="se_va", vehiculo=v.id, tipo_vehiculo=v.tipo, pos=list(v.pos))
+			return None
+		return s
 
 	# ------------------------------------------------------------------ «Conduce tú» (1.4.10)
 	def _subir_a(self, s: Soldado, vid: str, asiento: str) -> None:
@@ -1076,8 +1192,14 @@ class Simulacion:
 	def dañar_soldado(self, s: Soldado, cantidad: float, atacante: Soldado | None, arma: str, desde) -> None:
 		if not s.vivo or cantidad <= 0:
 			return
+		if arma != "suicidio" and self._con_trucos(s.id, "invulnerable"):
+			return
 		if atacante is not None and atacante.equipo == s.equipo and atacante.id != s.id and not self.opciones.get("fuego_amigo"):
 			return
+		if atacante is not None and self.modo is not None and hasattr(self.modo, "protegido") and self.modo.protegido(self, s, atacante):
+			return                                       # 1.4.12: el oficial o el último tirador, para quien juega
+		if s.sumergido and datos.arma(arma).get("modo") == "bala":
+			return                                       # 1.4.12: dos metros de agua paran una bala de fusil
 		if not s.es_bot:
 			cantidad *= float(self.opciones.get("daño_jugador", 1.0))
 		if s.vehiculo is not None and arma not in ("caida", "suicidio", "vehiculo"):
@@ -1095,6 +1217,8 @@ class Simulacion:
 		self.evento("daño", para=s.id, quien=s.id, cantidad=round(cantidad, 1), desde=list(desde) if desde else None, arma=arma, pos=list(s.pos),
 					vida=round(max(0, s.vida), 1))
 		aviso = atacante is not None and atacante.id != s.id
+		if aviso and not atacante.es_bot and hasattr(self.modo, "al_acertar"):
+			self.modo.al_acertar(self, atacante)
 		if s.vida > 0:
 			if aviso:
 				self.evento("acierto", para=atacante.id, objetivo="soldado", mata=False, pos=list(s.pos))
@@ -1152,6 +1276,8 @@ class Simulacion:
 	def dañar_vehiculo(self, v: Vehiculo, cantidad: float, atacante: Soldado | None, arma: str, desde=None) -> None:
 		if v.destruido or cantidad <= 0:
 			return
+		if self.trucos and any(self._con_trucos(o, "invulnerable") for o in v.ocupantes()):
+			return
 		if submarinos.sumergido(v) and arma not in ("torpedo", "carga_profundidad", "choque"):
 			return                                       # 1.4.11: sumergido solo le alcanzan torpedos y cargas de profundidad
 		if atacante is not None and v.equipo == atacante.equipo and v.ocupantes() and not self.opciones.get("fuego_amigo") and arma != "choque":
@@ -1159,6 +1285,8 @@ class Simulacion:
 		v.vida -= cantidad
 		if atacante is not None:
 			v.ultimo_atacante = atacante.id
+			if not atacante.es_bot and atacante.equipo != v.equipo and hasattr(self.modo, "al_acertar"):
+				self.modo.al_acertar(self, atacante)
 			if atacante.vehiculo != v.id:
 				self.evento("acierto", para=atacante.id, objetivo="vehiculo", mata=v.vida <= 0, pos=list(v.pos))
 		for o in v.ocupantes():
@@ -1252,9 +1380,15 @@ class Simulacion:
 			for k in [k for k, hasta in det.items() if hasta < self.t]:
 				del det[k]
 			mios = [s for s in vivos if s.equipo == eq]
+			vigilan = eq != getattr(self.modo, "equipo", eq) and getattr(self.modo, "sigilo", False) and not getattr(self.modo, "alarma", False)
+			cerca: dict = {}                                 # a qué distancia está el guardia que de verdad te ve o te oye
+			if vigilan:
+				self.visto_a = cerca
 			for e in vivos:
 				if e.equipo == eq:
 					continue
+				if e.sumergido:
+					continue                             # 1.4.12: bajo el agua ni se le ve ni se le oye
 				if e.papel == "prisionero" and e.orden is None:
 					continue                             # un prisionero desarmado y retenido no es un blanco
 				if e.marcado_hasta > self.t:
@@ -1266,24 +1400,43 @@ class Simulacion:
 					ruido = 300.0
 				else:
 					alcance = RANGO_VISTA.get(e.postura, 260.0) * self.factor_vista()
-					if getattr(self.modo, "sigilo", False) and not getattr(self.modo, "alarma", False):
+					if vigilan:
 						alcance *= 0.6                   # guardias de puesto, sin alerta: vigilan peor que en combate
-					ruido = e.ruido if e.revelado_hasta > self.t else (RUIDO_POSTURA.get(e.postura, 15.0) * (2.3 if e.velocidad > 4 else 1.0) if e.moviendose else 0.0)
-				ruido *= self.factor_oido()
+					if vigilan and e.revelado_hasta <= self.t:
+						# 1.4.12 (foro): agachado y despacio se puede llegar por detrás hasta el cuchillo. Antes a un guardia
+						# le bastaban seis metros para oírte y la alarma saltaba en menos de un segundo.
+						ruido = (RUIDO_SIGILO.get(e.postura, 10.0) * (2.3 if e.velocidad > 4 else 1.0) if e.moviendose else 0.0) * self.factor_oido()
+					else:
+						ruido = None
+					ruido_n = e.ruido if e.revelado_hasta > self.t else (RUIDO_POSTURA.get(e.postura, 15.0) * (2.3 if e.velocidad > 4 else 1.0) if e.moviendose else 0.0)
+				if ruido is None:
+					ruido = ruido_n * self.factor_oido()
+				elif e.vehiculo is not None:
+					ruido *= self.factor_oido()
 				for m in mios:
 					d = distancia(m.ojos, e.pecho)
 					# Se le oye si hace ruido y está lo bastante cerca, sin necesidad de verle.
 					if d <= ruido:
 						det[e.id] = self.t + 2.0
+						if vigilan:
+							cerca[e.id] = min(d, cerca.get(e.id, 9e9))
+							continue
 						break
 					if d > alcance:
 						continue
+					if vigilan and abs(geo.dif_angulo(m.rumbo, geo.rumbo_hacia(m.pos[0], m.pos[1], e.pos[0], e.pos[1]))) > VISION_GUARDIA:
+						continue                         # 1.4.12: un guardia tranquilo no ve lo que tiene a la espalda
 					if self.mapa.vision(m.ojos, e.pecho):
 						det[e.id] = self.t + 2.5
+						if vigilan:
+							cerca[e.id] = min(d, cerca.get(e.id, 9e9))
+							continue
 						break
 
 	def visible_para(self, s: Soldado, objetivo: Soldado) -> bool:
 		"""¿Este soldado puede ver ahora a ese otro? (distancia, postura y línea de visión)."""
+		if objetivo.sumergido:
+			return False
 		alcance = (RANGO_VISTA.get(objetivo.postura, 260.0) if objetivo.vehiculo is None else 600.0) * self.factor_vista()
 		if distancia(s.ojos, objetivo.pecho) > alcance:
 			return False

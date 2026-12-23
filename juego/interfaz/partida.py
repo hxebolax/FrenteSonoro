@@ -73,6 +73,8 @@ app, ficha_mapa: dict, modo_id: str = "conquista", bots: int | None = None, difi
 
 		sim = Simulacion(mapa, None, opciones, semilla=pygame.time.get_ticks() or 1)
 		ia = Comandante(sim, dificultad)
+		if tutorial is not None:
+			clase = tutorial.d.get("clase", clase)
 		jugador = sim.añadir_soldado(cfg.obtener("general.nombre_jugador", "Soldado") or "Soldado", equipo, False, clase)
 		jugador.escuadra = 1
 		if opciones.get("buscan_mandos"):
@@ -88,10 +90,12 @@ app, ficha_mapa: dict, modo_id: str = "conquista", bots: int | None = None, difi
 			nb = mision.get("bots", {})
 			ia.crear_bots(equipo, max(0, int(nb.get(equipo, bots)) - 1), escuadra_jugador=1, con_jugador=jugador.id, peloton=peloton)
 			ia.crear_bots(otro, int(nb.get(otro, bots)))
-		elif modo_id != "entrenamiento":
+		elif not modo_id.startswith("entrenamiento"):
 			ia.crear_bots(equipo, max(0, bots - 1), escuadra_jugador=1, con_jugador=jugador.id, peloton=peloton)
 			ia.crear_bots(otro, bots)
 		sim.poner_modo(modo)
+		if tutorial is None:
+			sim.poner_trucos(cfg.obtener("trucos", {}) or {})
 		if mision:
 			modo.jugador_id = jugador.id
 		fuente = FuenteLocal(sim, jugador.id, ficha_mapa)
@@ -100,13 +104,48 @@ app, ficha_mapa: dict, modo_id: str = "conquista", bots: int | None = None, difi
 		return None
 	nombre_modo = modo.nombre if not mision else tr("Misión")
 
+	argumentos = {"ficha_mapa": ficha_mapa, "modo_id": modo_id, "bots": bots, "dificultad": dificultad, "tickets": tickets, "equipo": equipo, "clase": clase,
+				  "mision": mision, "tiempo_limite": tiempo_limite, "hora": hora, "clima": clima, "reaparicion": reaparicion, "permitidos": permitidos,
+				  "peloton": peloton, "campana": campana}
+
 	def revancha():
-		iniciar_local(app, ficha_mapa, modo_id, bots, dificultad, tickets, equipo, clase, mision, None, tiempo_limite, 1.0, hora, clima, reaparicion,
-					  permitidos, peloton, campana)
+		iniciar_local(app, **argumentos)
 	info = {"nombre_modo": nombre_modo, "briefing": mision.get("briefing", "") if mision else "", "revancha": revancha if tutorial is None else None,
-			"tutorial": tutorial, "mision_id": mision.get("id") if mision else None, "campana": campana}
+			"tutorial": tutorial, "mision_id": mision.get("id") if mision else None, "campana": campana, "argumentos": argumentos}
 	j = PantallaJuego(app, fuente, info)
 	app.poner(j)
+	return j
+
+
+def cargar_guardada(app, ruta) -> PantallaJuego | None:
+	"""Sigue una partida guardada (juego/comunidad/guardado.py, 1.4.12)."""
+	from ..comunidad import guardado
+	_cargando(app, tr("Cargando la partida..."))
+	try:
+		d = guardado.cargar(ruta)
+		sim, ficha = d["sim"], d["ficha_mapa"]
+		eras = {datos.nacion(e.get("nacion", "")).get("era", "") for e in ficha.get("equipos", {}).values()}
+		if getattr(app, "musica", None) is not None:
+			app.musica.era = next((e for e in eras if e and e != "segunda_guerra"), "segunda_guerra" if "segunda_guerra" in eras else "")
+		sim.poner_trucos(app.cfg.obtener("trucos", {}) or {})
+		fuente = FuenteLocal(sim, d["jugador"], ficha)
+	except guardado.ErrorPartida as e:
+		app.sonar("ui_error")
+		app.voz.decir(str(e), True, 3)
+		return None
+	except Exception:
+		app.fallo("abrir la partida guardada")
+		return None
+	info = dict(d["info"])
+	arg = info.get("argumentos")
+	info["revancha"] = (lambda: iniciar_local(app, **arg)) if arg and not info.get("operacion") else None
+	info["retomada"] = True
+	j = PantallaJuego(app, fuente, info)
+	j.t = d.get("t", 0.0)
+	j.t_inicio -= float(d.get("minutos", 0))
+	app.poner(j)
+	j.rumbo_local = d.get("rumbo", j.rumbo_local)
+	j.ultimo_vivo = bool(j.yo.get("vivo"))
 	return j
 
 

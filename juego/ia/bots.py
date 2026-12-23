@@ -409,6 +409,9 @@ class Comandante:
 	def _decidir(self, s: Soldado, c: Cerebro) -> None:
 		sim = self.sim
 		v = sim.vehiculos.get(s.vehiculo) if s.vehiculo is not None else None
+		if s.papel == "prisionero" and v is None:
+			self._prisionero(s, c)
+			return
 		self._buscar_enemigo(s, c, v)
 		self._observar(s, c)
 		if v is not None:
@@ -554,6 +557,23 @@ class Comandante:
 
 	# ------------------------------------------------------------------ órdenes que dependen del jefe (1.4.10)
 	ORDENES_JEFE = ("subid", "conducir", "reagrupar", "seguidme", "cubridme")
+
+	def _prisionero(self, s: Soldado, c: Cerebro) -> None:
+		"""1.4.12: el prisionero de un rescate va desarmado: ni busca enemigos ni se repliega. Preso, espera; liberado, va
+		detrás de quien juega por sus huellas (``Mision._seguir_a``) o sube con él a su vehículo."""
+		c.enemigo = None
+		jefe = self.sim.soldados.get(s.orden.get("de")) if s.orden else None
+		if jefe is None or not jefe.vivo:
+			c.tarea = c.destino = None
+			return
+		if jefe.vehiculo is not None and self._ir_al_vehiculo(s, c, self.sim.vehiculos.get(jefe.vehiculo), False):
+			return
+		guia = getattr(c, "guia", None)
+		if guia is None:
+			c.tarea = c.destino = None
+			return
+		c.tarea = ("escolta", jefe.id)
+		c.destino = guia
 
 	def _orden_vigente(self, s: Soldado) -> dict | None:
 		"""La orden de la persona que sigue en pie: «Subid» y «Conduce tú» duran mientras el jefe siga en el vehículo;
@@ -769,6 +789,8 @@ class Comandante:
 				continue
 			if v.equipo and v.equipo != s.equipo:
 				continue
+			if v.id in getattr(sim.modo, "_reservados", ()) or v.__dict__.get("origen", {}).get("aparcado"):
+				continue                                    # 1.4.12: el avión que se le guarda a quien juega
 			if submarinos.es_submarino(v):
 				continue                                    # 1.4.11: los submarinos son para las personas
 			c = self.cerebros.get(s.id)
@@ -1351,6 +1373,8 @@ class Comandante:
 		sim = self.sim
 		if c.destino is None:
 			return None
+		if c.tarea and c.tarea[0] == "escolta":
+			return c.destino                             # la huella de quien juega: por ahí se puede pasar
 		d = math.hypot(c.destino[0] - s.pos[0], c.destino[1] - s.pos[1])
 		exacto = bool(s.orden and s.orden.get("exacto")) or bool(c.tarea and c.tarea[0] == "rescate")   # al herido: hasta tocarlo
 		if d < (0.8 if exacto else 3.0 if loc == "pie" else 10.0):
@@ -1380,7 +1404,7 @@ class Comandante:
 					return c.destino                  # este paso ya se ha calculado un campo nuevo: de momento, en línea recta
 				self._campos_en_paso += 1
 		if loc == "pie":
-			p = sim.nav.paso_campo(s.pos[0], s.pos[1], hacia, loc, adelanto=3)
+			p = sim.nav.paso_campo_recto(s.pos[0], s.pos[1], hacia, loc, adelanto=3)   # sin recortar por un seto (1.4.12)
 		else:
 			p = sim.nav.paso_campo_recto(s.pos[0], s.pos[1], hacia, loc, adelanto=4)   # sin recortar esquinas (1.4.7)
 		return p if p is not None else c.destino
@@ -1416,6 +1440,20 @@ class Comandante:
 		sim = self.sim
 		if self._a_bordo_y_jefe(s, c, v):
 			return
+		if s.asiento == 0 and v.__dict__.get("espera"):
+			quien = sim.esperando_a(v)
+			if quien is not None:                        # «¡Esperadme!» (1.4.12): parado, o a posarse a su lado
+				c.t_parado = 0.0
+				c.llegado = False
+				if v.categoria == "aire":
+					c.heli_volver = False
+				if v.categoria == "aire":
+					c.destino = (quien.pos[0], quien.pos[1])
+				elif c.tarea != ("espera", v.id) or c.destino is None or math.dist(c.destino, quien.pos[:2]) > 15:
+					c.tarea = ("espera", v.id)
+					c.destino = (quien.pos[0], quien.pos[1]) if v.categoria != "agua" else (v.pos[0], v.pos[1])
+					c.ruta = []
+				return
 		if s.asiento != 0:
 			conductor = sim.soldados.get(v.asientos[0].ocupante) if v.asientos and v.asientos[0].ocupante is not None else None
 			persona_a_bordo = any(sim.soldados.get(a.ocupante) is not None and not sim.soldados[a.ocupante].es_bot for a in v.asientos if a.ocupante is not None)
@@ -1602,6 +1640,10 @@ class Comandante:
 		elif datos.tipo_base(v.tipo) == "destructor" and s.asiento == 0 and a.ranuras:
 			self._artilleria(s, c, v, a, e, dt, naval=True)
 		if s.asiento != 0 or v.categoria == "fijo":
+			return e
+		quien = sim.esperando_a(v) if v.__dict__.get("espera") else None
+		if quien is not None and (v.__dict__["espera"]["hasta"] or v.categoria == "agua" or math.dist(quien.pos[:2], v.pos[:2]) < 22):
+			e.adelante = -0.4 if v.velocidad > 0.5 else 0.3 if v.velocidad < -0.5 else 0.0
 			return e
 		# Conducir.
 		loc = v.datos.get("locomocion", "rueda")
@@ -1874,6 +1916,10 @@ class Comandante:
 		dist = math.hypot(destino[0] - v.pos[0], destino[1] - v.pos[1])
 		tropas = self._tropas_a_bordo(v)
 		volver = bool(getattr(c, "heli_volver", False))
+		espera = v.__dict__.get("espera") and sim.esperando_a(v)
+		if espera and v.en_suelo and dist < 200:
+			c.t_posado = 0.0
+			return e                                     # posado hasta que suba quien lo ha pedido (1.4.12)
 		if v.en_suelo:
 			c.t_posado = getattr(c, "t_posado", 0.0) + dt
 			c.llegado = dist < 160
@@ -1895,7 +1941,7 @@ class Comandante:
 				c.heli_despega = True
 			return e
 		c.llegado = False
-		posarse = volver or tropas > 0 or getattr(c, "heli_ir", False)
+		posarse = volver or tropas > 0 or getattr(c, "heli_ir", False) or bool(espera)
 		# El sitio donde posarse: se elige una vez por destino (y otra si se ocupa).
 		clave = (round(destino[0]), round(destino[1]))
 		if posarse and dist < 500 and (getattr(c, "heli_lz_de", None) != clave or (c.heli_lz is not None and dist > 30
@@ -1904,7 +1950,7 @@ class Comandante:
 			c.heli_lz_de = clave
 			c.heli_de = v.id
 			c.heli_lz = None
-			c.heli_lz = self._zona_aterrizaje(v, destino, 160.0) or self._zona_aterrizaje(v, destino, 320.0)
+			c.heli_lz = (self._zona_aterrizaje(v, destino, 60.0) if espera else None) or self._zona_aterrizaje(v, destino, 160.0) or self._zona_aterrizaje(v, destino, 320.0)
 		lz = getattr(c, "heli_lz", None) if posarse and getattr(c, "heli_lz_de", None) == clave else None
 		meta = lz if lz is not None else destino
 		dmeta = math.hypot(meta[0] - v.pos[0], meta[1] - v.pos[1])

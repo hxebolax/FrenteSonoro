@@ -124,7 +124,14 @@ def firmar(ruta_privada: Path | str, ruta_json: Path | str, novedades: Path | st
 	if faltan:
 		raise ValueError(f"Al manifiesto le faltan campos: {', '.join(faltan)}.")
 	if novedades:
-		manifiesto["novedades"] = Path(novedades).read_text(encoding="utf-8").strip()
+		# 1.4.12: novedades.txt (español), novedades_en.txt y novedades_zh.txt. El juego enseña las de su idioma; las
+		# versiones anteriores a la 1.4.12 solo leen «novedades»: ahí van el español y el inglés seguidos.
+		ruta_nov = Path(novedades)
+		textos = {"es": ruta_nov.read_text(encoding="utf-8").strip()}
+		for p in sorted(ruta_nov.parent.glob(ruta_nov.stem + "_*.txt")):
+			textos[p.stem[len(ruta_nov.stem) + 1:]] = p.read_text(encoding="utf-8").strip()
+		manifiesto["novedades"] = textos["es"] + ("\n\nEnglish:\n" + textos["en"] if textos.get("en") else "")
+		manifiesto["novedades_idiomas"] = textos
 	manifiesto.pop(CAMPO_FIRMA, None)
 	privada = cargar_privada(ruta_privada)
 	firma = base64.b64encode(privada.sign(serializar_canonico(manifiesto))).decode("ascii")

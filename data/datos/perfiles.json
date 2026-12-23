@@ -112,6 +112,7 @@
     "juego.anuncios_automaticos": false,
     "juego.dificultad": "dificil",
     "juego.asistencia_punteria": 0,
+    "juego.aviso_acertar": false,
     "juego.velocidad_juego": 1.0,
     "juego.fuego_amigo": true,
     "juego.daño_jugador": 1.5,

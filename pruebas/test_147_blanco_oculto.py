@@ -30,6 +30,7 @@ def test_el_blanco_que_se_oculta_se_anuncia(app_robot, monkeypatch):
 	j.estado["soldados"] = [s for s in j.estado["soldados"] if s["id"] != 9999] + [enemigo]
 	j.estado["objetivos"] = []
 	assert any(c[1]["id"] == 9999 for c in j._candidatos())
+	monkeypatch.setattr(j, "_que_tapa", lambda c: "")            # 1.4.12: aquí el enemigo es de mentira y puede quedar tras una loma
 	j.blanco = 9999
 	j._blanco_visto = True
 	j._punteria_tono(0.03)

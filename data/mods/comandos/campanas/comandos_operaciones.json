@@ -388,6 +388,26 @@
         "nombres_pueblos": [
           "Sidi Haneish",
           "Fuka"
+        ],
+        "aparcados": [
+          {
+            "tipo": "ju87_stuka",
+            "equipo": "B",
+            "bandera": 4,
+            "cantidad": 5
+          },
+          {
+            "tipo": "ju88",
+            "equipo": "B",
+            "bandera": 4,
+            "cantidad": 4
+          },
+          {
+            "tipo": "bf109",
+            "equipo": "B",
+            "bandera": 3,
+            "cantidad": 3
+          }
         ]
       },
       "equipo_jugador": "A",

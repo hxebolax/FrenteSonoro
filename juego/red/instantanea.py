@@ -12,7 +12,7 @@ from ..simulacion import datos
 from ..simulacion.entidades import Soldado, distancia
 
 OIDO_PASOS = 45.0           # a esta distancia se oye a un enemigo moverse aunque no se le vea
-ALCANCE_EVENTO = {"disparo": 1500.0, "impacto": 160.0, "explosion": 4000.0, "granada_cae": 60.0, "aterriza": 60.0, "salto": 40.0, "agua": 80.0,
+ALCANCE_EVENTO = {"disparo": 1500.0, "impacto": 160.0, "explosion": 4000.0, "granada_cae": 60.0, "aterriza": 60.0, "salto": 40.0, "agua": 80.0, "buceo": 50.0,
 				  "vehiculo_choque": 400.0, "vehiculo_roce": 100.0, "aplastar": 120.0, "vehiculo_entrar": 60.0, "vehiculo_salir": 60.0,
 				  "recarga": 25.0, "curar": 30.0, "reparar": 40.0, "municion": 30.0, "bomba_cae": 2500.0, "despegue": 1500.0, "aterrizaje": 1500.0,
 				  "paracaidas": 300.0, "vehiculo_llamas": 500.0, "aparicion": 40.0, "varado": 300.0, "cambio_arma": 15.0, "postura": 12.0,
@@ -116,6 +116,11 @@ def construir(sim, jugador_id: int) -> dict:
 		o = m.objetivo_actual()
 		out["mision"] = {"indice": m.actual, "total": len(m.objetivos), "nombre": m.nombre,
 						 "objetivo": describir_objetivo(sim, o) if o else "", "pos": m._punto(sim, o) if o and o["tipo"] not in ("eliminar", "sobrevivir", "destruir_vehiculos") else None}
+		c = m.cuenta(sim) if hasattr(m, "cuenta") else None
+		if c is not None:
+			out["mision"]["cuenta"] = c                  # 1.4.12: «12 de 20, 7 tuyas»
+		if o and o["tipo"] == "destruir_vehiculos":
+			out["mision"]["destruir_vehiculos"] = True   # 1.4.12: el radar y la lista de la B dicen dónde están
 		if getattr(m, "raso", None) is not None and m.jefe_id is not None:
 			jefe = sim.soldados.get(m.jefe_id)
 			# 1.4.11: misión de soldado raso: quién manda y si ahora hay que seguirle (la baliza va a él).
@@ -143,6 +148,8 @@ def filtrar_eventos(sim, eventos: list[dict], jugador_id: int) -> list[dict]:
 			alcance = ALCANCE_EVENTO[t]
 			if t == "disparo" and e.get("arma", "").startswith(("canon", "obus")):
 				alcance = 4000.0
+			if e.get("busca"):
+				alcance = 2500.0                  # 1.4.12: el tirador escondido que hay que encontrar de oído
 			if t == "disparo" and e.get("silenciada"):
 				alcance = 60.0
 			if t == "impacto" and e.get("quien") == jugador_id:

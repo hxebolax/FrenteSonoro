@@ -98,6 +98,11 @@ def texto_mando(j, plantilla: str) -> str | None:
 
 GRUPOS = {"pie": es("a pie"), "tierra": es("en tierra"), "aire": es("en el aire"), "mar": es("en el mar"), "batalla": es("la batalla")}
 
+def _calmado(j) -> bool:
+	modo = getattr(getattr(j.f, "sim", None), "modo", None)
+	return modo is not None and not modo.alarma and modo.sospecha < 0.1
+
+
 TUTORIALES = [
 	{"id": "movimiento", "grupo": "pie", "nombre": es("Moverse y orientarse"), "mapa": "campo_instruccion", "modo": "entrenamiento",
 	 "descripcion": es("Girar, andar, saber dónde estás, el escáner, la baliza de ruta y las posturas."),
@@ -158,6 +163,26 @@ TUTORIALES = [
 		 (es("Pulsa F11 dos veces para abandonar el cuerpo, y al reaparecer elige la clase Médico."), es("Abandona el cuerpo con {reaparecer} y al reaparecer elige la clase Médico."), lambda j, t: j.yo.get("vivo") and j.yo.get("clase") == "medico"),
 		 (es("Como médico, mantén Espacio con el botiquín en la mano (F) para curarte. Si ya tienes toda la vida, este paso cuenta igual al usarlo."), es("Como médico, saca el botiquín ({herramienta}) y mantén {gatillo_disparo} para curarte. Si ya tienes toda la vida, este paso cuenta igual al usarlo."),
 		  lambda j, t: t.cuenta.get("curar_mio", 0) >= 1 or ("herramienta" in t.usadas and j.yo.get("vida", 0) >= 100 and t.tiempo_paso > 6)),
+	 ]},
+	{"id": "sigilo", "grupo": "pie", "nombre": es("Sigilo: acercarse, el cuchillo y no dar la alarma"), "mapa": "campo_instruccion", "modo": "entrenamiento_sigilo",
+	 "clase": "comando",
+	 "descripcion": es("Con el comando y tres centinelas que no disparan: acercarte por detrás sin que te oigan, el cuchillo, la pistola con silenciador y qué hacer cuando un guardia sospecha."),
+	 "pasos": [
+		 (es("Los centinelas te oyen a diez metros si andas de pie, a más de veinte si corres y a menos de dos si vas agachado. Agáchate con la X."),
+		  es("Los centinelas te oyen a diez metros si andas de pie, a más de veinte si corres y a menos de dos si vas agachado. Agáchate con {agachar}."),
+		  lambda j, t: j.yo.get("postura") == "agachado"),
+		 (es("El primer centinela te da la espalda, a unos 40 metros. Pulsa el tabulador hasta elegirlo y luego la T para encararte hacia él. Alt más T te dice en cualquier momento quién es, a qué distancia está y si lo tienes a tiro: púlsalo."),
+		  es("El primer centinela te da la espalda, a unos 40 metros. Elígelo con {blanco_sig}; te encaras solo hacia él. {info_blanco} te dice en cualquier momento quién es, a qué distancia está y si lo tienes a tiro: púlsalo."),
+		  lambda j, t: j.blanco is not None and "info_blanco" in t.usadas),
+		 (es("Acércate por detrás, siempre agachado, con la W. Un guardia tranquilo no ve lo que tiene a la espalda. Cuando estés a distancia de cuchillo oirás «De espaldas: ¡cuchillo!»: pulsa entonces Mayúsculas más F."),
+		  es("Acércate por detrás, siempre agachado, con {palanca_andar}. Un guardia tranquilo no ve lo que tiene a la espalda. Cuando estés a distancia de cuchillo oirás «De espaldas: ¡cuchillo!»: pulsa entonces {cuchillo}."),
+		  lambda j, t: t.nuevo("silenciosa") >= 1),
+		 (es("El segundo, con la pistola: tiene silenciador y no despierta a nadie. Sácala con el 2, elige al centinela con el tabulador, encárate con la T y dispara con Espacio cuando suene la señal de fijado. Mejor a menos de 40 metros."),
+		  es("El segundo, con la pistola: tiene silenciador y no despierta a nadie. Sácala con {arma_sig}, elige al centinela con {blanco_sig} y dispara con {gatillo_disparo} cuando suene la señal de fijado. Mejor a menos de 40 metros."),
+		  lambda j, t: t.nuevo("baja_silenciada") >= 1),
+		 (es("El tercero mira hacia ti. Acércate de frente hasta que te avise de que sospecha. Entonces túmbate con la Z y quédate quieto, o aléjate, hasta que se le pase: si sigue viéndote, da la alarma."),
+		  es("El tercero mira hacia ti. Acércate de frente hasta que te avise de que sospecha. Entonces túmbate con {tumbar} y quédate quieto, o aléjate, hasta que se le pase: si sigue viéndote, da la alarma."),
+		  lambda j, t: t.nuevo("sospecha") >= 1 and _calmado(j)),
 	 ]},
 	{"id": "terrestres", "grupo": "tierra", "nombre": es("Vehículos de tierra: jeep, tanque y artillería"), "mapa": "campo_instruccion", "modo": "entrenamiento",
 	 "descripcion": es("Subir al jeep, conducir, cambiar de asiento, el tanque y su torreta, y la artillería."),
@@ -384,6 +409,14 @@ class Tutorial:
 		elif t == "radio" and mio:
 			k = "orden_mia" if str(e.get("mensaje", "")).startswith("orden_") else "radio_mia"
 			c[k] = c.get(k, 0) + 1
+		elif t == "eliminacion_silenciosa" and mio:
+			c["silenciosa"] = c.get("silenciosa", 0) + 1
+		elif t == "muerte" and e.get("asesino") == j.jid and datos.arma(e.get("arma", "")).get("silenciada"):
+			c["baja_silenciada"] = c.get("baja_silenciada", 0) + 1
+		elif t == "sospecha":
+			c["sospecha"] = c.get("sospecha", 0) + 1
+		elif t == "alarma" and self.d["id"] == "sigilo":
+			j.app.voz.decir(tr("Aquí no pasa nada: en unos segundos vuelve a su puesto. Aléjate y prueba otra vez."), False, 3)
 		elif t == "curar" and mio:
 			c["curar_mio"] = c.get("curar_mio", 0) + 1
 		elif t == "arma_caliente" and e.get("para") == j.jid:
@@ -456,6 +489,29 @@ class Tutorial:
 					txt = None
 			j.app.voz.decir(txt or tr("Estás parado y así el barco apenas gira: mantén la W mientras giras."), False, 2)
 
+	def _echar_una_mano(self, j) -> None:
+		"""1.4.12 (foro): en el aterrizaje se recuerda elegir la pista, y si un paso se resiste (tres minutos, o dos caídas en
+		él) se dice que se puede saltar desde el menú de pausa."""
+		if not j.yo.get("vivo"):
+			if not self.__dict__.get("_caido"):
+				self._caido = True
+				self._caidas = self.__dict__.get("_caidas", 0) + 1
+		else:
+			self._caido = False
+		if self.d["id"] == "aviacion" and self.i == 5 and j.asistente is not None and j._pista_de_baliza() is None \
+				and self.tiempo_paso > 20 and not self.__dict__.get("_pista_recordada"):
+			self._pista_recordada = True
+			txt = None
+			if hasattr(j.app, "con_mando") and j.app.con_mando():
+				txt = texto_mando(j, tr("Falta elegir la pista: pulsa {baliza@avion} y baja hasta tu pista."))
+			j.app.voz.decir(txt or tr("Falta elegir la pista: pulsa la B y baja hasta tu pista."), False, 2)
+		if not self.__dict__.get("_salto_dicho") and (self.tiempo_paso > 180 or self.__dict__.get("_caidas", 0) >= 2):
+			self._salto_dicho = True
+			j.app.voz.decir(tr("Si este paso se te resiste, puedes saltarlo: abre el menú de pausa y elige «Saltar este paso»."), False, 2)
+
+	def saltar_paso(self) -> None:
+		self._saltar = True
+
 	def actualizar(self, j, dt: float) -> None:
 		self.j = j
 		if self.terminado or not j.yo or not j.yo.get("vivo") and self.i == 0:
@@ -475,6 +531,10 @@ class Tutorial:
 		for k in ("adelante", "atras", "izquierda", "derecha"):
 			if j.tk.pulsada(k):
 				self.ejes.add(k)
+		if self.d["id"] == "sigilo" and self.i == 4:
+			sim = getattr(j.f, "sim", None)
+			if sim is not None:
+				sim.modo.encarar_tercero(sim)
 		if self.d.get("reponer_granadas"):
 			self._reponer_granadas(j)
 		if self.d.get("empieza_en") and not self._a_bordo:
@@ -489,8 +549,11 @@ class Tutorial:
 			hecho = self.d["pasos"][self.i][-1](j, self)
 		except Exception:
 			hecho = False
+		if self.__dict__.pop("_saltar", False):
+			hecho = True
 		if not hecho:
 			self._avisar_giro(j)
+			self._echar_una_mano(j)
 		if hecho:
 			# Ya cumplido: su instrucción no se dice si aún esperaba, ni se repite si un aviso la corta, ni vuelve en una
 			# pista (antes, en el helicóptero, «¡Suelo! ¡Sube!» cortaba el paso 4 y sonaba después del 5).
@@ -503,7 +566,8 @@ class Tutorial:
 			self.inicio = None
 			self.rumbo0 = None
 			self._giro_dicho = 0
-			self._aviso_parado = False
+			self._aviso_parado = self._salto_dicho = False
+			self._caidas = 0
 			j.audio.sonar("mision_hecho", None, "interfaz", 0.8)
 			if self.i >= len(self.d["pasos"]):
 				self.terminado = True

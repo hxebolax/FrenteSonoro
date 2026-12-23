@@ -143,13 +143,13 @@ class MenuMisionCampana(Menu):
 		self.c = c
 		self.m = m
 		clases = [(k, datos.clases()[k]["nombre"]) for k in datos.orden_clases()]
-		self.clase = m.get("clase_recomendada", "asalto")
+		self.clase = campanas.clase_para(m)
 		ops = [Opcion(tr("Jugar"), self._jugar, tr("Empieza la misión. En la partida, la K dice el objetivo y Mayúsculas K repite la última instrucción u orden.")),
 			   Opcion(tr("Escuchar la introducción"), self._intro, tr("La narración que pone en situación antes de la misión.")),
 			   Opcion(tr("Leer el briefing"), lambda: app.poner(Dialogo(app, m["nombre"], m.get("briefing", "").replace(". ", ".\n"))),
 					  tr("Qué hay que hacer en la misión, para leerlo línea a línea con las flechas.")),
 			   ajuste(tr("Tu clase al empezar"), clases, self.clase, lambda v: setattr(self, "clase", v),
-					  tr("Con qué clase de soldado empiezas; la misión recomienda una. Puedes cambiarla al reaparecer."))]
+					  tr("Con qué clase de soldado empiezas; la misión recomienda una. Puedes cambiarla al reaparecer.") + " " + campanas.consejo_clase(m))]
 		cap = campanas.texto(m.get("capitulo"))
 		super().__init__(app, f"{cap}: {m['nombre']}" if cap else m["nombre"], ops)
 

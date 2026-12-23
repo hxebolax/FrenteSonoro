@@ -54,7 +54,7 @@ AVISOS = {
 RADIO = [("recibido", "Recibido."), ("negativo", "Negativo."), ("gracias", "Gracias."), ("medico", "¡Necesito un médico!"),
 		 ("municion", "¡Necesito munición!"), ("reparacion", "¡Necesito reparación!"), ("enemigo_localizado", "¡Enemigo localizado!"),
 		 ("cubridme", "¡Cubridme!"), ("ataque", "¡Al ataque!"), ("defended", "¡Defended la posición!"), ("retirada", "¡Retirada!"),
-		 ("transporte", "¡Necesito transporte!"), ("subid", "¡Subid, nos vamos!"), ("apoyo_aereo", "¡Pedimos apoyo aéreo!"),
+		 ("transporte", "¡Necesito transporte!"), ("subid", "¡Subid, nos vamos!"), ("esperadme", "¡Esperadme!"), ("apoyo_aereo", "¡Pedimos apoyo aéreo!"),
 		 ("artilleria", "¡Pedimos fuego de artillería!"), ("bandera_peligro", "¡La bandera está en peligro!")]
 ORDENES = [("orden_seguidme", "Seguidme"), ("orden_cubridme", "Cubridme"), ("orden_defender", "Defended aquí"), ("orden_atacar", "Atacad una bandera"),
 		   ("orden_flanquear", "Flanquead una bandera por un costado"), ("orden_reagrupar", "Reagrupaos conmigo"),
@@ -67,7 +67,7 @@ def texto_radio(clave: str) -> str:
 	for k, t in RADIO + ORDENES:
 		if k == clave:
 			return tr(t)
-	return {"recibido_orden": tr("¡Entendido!"), "te_cubro": tr("¡Te cubro desde aquí!"), "conduzco": tr("¡Yo conduzco!")}.get(clave, clave)
+	return {"recibido_orden": tr("¡Entendido!"), "te_cubro": tr("¡Te cubro desde aquí!"), "conduzco": tr("¡Yo conduzco!"), "te_espero": tr("¡Te espero, date prisa!")}.get(clave, clave)
 
 
 # 1.4.11 (reparación realista): las piezas que llevan su trabajo, y cómo se dice cada una.
@@ -368,7 +368,9 @@ class PantallaJuego(Pantalla):
 			from . import tutoriales
 			texto = tr("Tutorial {t}. Te daré una orden cada vez; al cumplirla oirás un sonido y la siguiente.").format(t=tutoriales.titulo(self.tutorial.d))
 		else:
-			texto = tr("Empieza la partida en {m}. {modo}").format(m=self.mapa.nombre, modo=modo)
+			texto = (tr("Sigues la partida guardada en {m}. {modo}") if self.info.get("retomada") else tr("Empieza la partida en {m}. {modo}")).format(m=self.mapa.nombre, modo=modo)
+			if getattr(getattr(self.f, "sim", None), "con_trucos", False):
+				texto += " " + tr("Con trucos: esta partida no da medallas ni experiencia.")
 		hora, clima = self.estado.get("hora", "dia"), self.estado.get("clima", "despejado")
 		if hora != "dia" or clima != "despejado":
 			from .frente_cliente import nombre_clima           # 1.4.0: también los estados del tiempo de los mods
@@ -612,6 +614,8 @@ class PantallaJuego(Pantalla):
 			self._elegir_blanco(1 if aid == "blanco_sig" else -1)
 		elif aid == "encarar":
 			self._encarar()
+		elif aid == "info_blanco":
+			self._info_blanco()
 		elif aid == "girar_atacante":
 			self._girar_atacante()
 		elif aid == "historial_sonidos":
@@ -658,6 +662,9 @@ class PantallaJuego(Pantalla):
 			self.acciones.append("asiento")
 		elif aid == "asistente_vuelo":
 			self._alternar_asistente()
+		elif aid == "cobertura":
+			if self.contexto() == "pie":
+				self.acciones.append("cobertura")
 		else:
 			self.frente.accion(aid)
 
@@ -685,6 +692,91 @@ class PantallaJuego(Pantalla):
 		plantilla = tr("Control: un avión enemigo {r}, altura {a}.") if len(grupo) == 1 else tr("Control: {n} aviones enemigos {r}, altura {a}.")
 		self.app.voz.aviso(plantilla.format(n=len(grupo), r=ayudas.relativa(p, v["rumbo"], cerca["pos"], False),
 										   a=geo.metros(cerca["pos"][2] - self.mapa.altura(*cerca["pos"][:2]))), 1, 4)
+
+	def _bala_inutil(self, e: dict) -> bool:
+		"""Tus balas de fusil o ametralladora rebotan en un blindado (se avisa una vez por partida, 1.4.12)."""
+		d = datos.arma(e.get("arma", ""))
+		return not self.__dict__.get("_bala_avisada") and d.get("modo") == "bala" and datos.generico(e.get("arma", "")) not in ("antitanque", "canon")
+
+	def _aviso_espera(self, e: dict) -> None:
+		voz, est = self.app.voz, e.get("estado")
+		if est == "nadie":
+			voz.decir(tr("No hay ningún vehículo aliado cerca con sitio que pueda esperarte."), True, 3)
+			return
+		if est == "a_bordo":
+			voz.decir(tr("Ya vas a bordo."), True, 3)
+			return
+		nombre = datos.vehiculos().get(e.get("tipo_vehiculo"), {}).get("nombre", tr("vehículo"))
+		donde = ayudas.relativa(self.oyente(), self.rumbo_oyente(), e.get("pos", [0, 0, 0]), False)
+		txt = {"viene": tr("{v} viene a recogerte: está {r}."), "te_espera": tr("Te espera: {v}, {r}. Tienes {s} segundos para subir."), "posandose": tr("{v} va a posarse a tu lado: está {r}. Apártate y espera a que toque tierra."),
+			   "posado": tr("Posado: {v}, {r}. Tienes {s} segundos para subir."), "se_va": tr("{v} no espera más y se va.")}.get(est, "")
+		if txt:
+			voz.aviso(txt.format(v=nombre, r=donde, s=e.get("segundos", 40)), 3, 6)
+			if est in ("te_espera", "posado") and e.get("pos"):
+				self.baliza = ayudas.Baliza(self.nav, nombre, tuple(e["pos"]), self._loc())
+
+	def _aviso_cuchillo(self) -> None:
+		"""1.4.12 (foro): por la espalda y al alcance del cuchillo, un aviso corto. Una vez por enemigo hasta que te alejas."""
+		yo = self.yo
+		if self.contexto() != "pie" or not yo.get("vivo"):
+			return
+		p = yo["pos"]
+		cerca = None
+		for s in self.estado.get("soldados", []):
+			if s["equipo"] == yo.get("equipo") or not s.get("vivo") or s.get("vehiculo") is not None or s.get("rendido") or not s.get("detectado"):
+				continue
+			d = math.dist(p[:2], s["pos"][:2])
+			if d > 2.1 or abs(p[2] - s["pos"][2]) > 1.5:
+				if s["id"] == self.__dict__.get("_cuchillo_dicho") and d > 4.0:
+					self._cuchillo_dicho = None
+				continue
+			frente = abs(geo.dif_angulo(self.rumbo_local, geo.rumbo_hacia(p[0], p[1], s["pos"][0], s["pos"][1]))) < 55
+			espalda = abs(geo.dif_angulo(s.get("rumbo", 0), geo.rumbo_hacia(s["pos"][0], s["pos"][1], p[0], p[1]))) > 112
+			if frente and espalda:
+				cerca = s
+		if cerca is not None and self.__dict__.get("_cuchillo_dicho") != cerca["id"]:
+			self._cuchillo_dicho = cerca["id"]
+			self.audio.sonar("apuntar_fijado", tuple(cerca["pos"]), "navegacion", 0.7, 0.75)
+			self.app.voz.decir(tr("De espaldas: ¡cuchillo!"), True, 4)
+
+	def _nombre_tapa(self, tapa) -> str:
+		tipo, nombre = (list(tapa or []) + ["", ""])[:2]
+		if tipo == "obstaculo" and nombre:
+			return ayudas.nombre_obstaculo(nombre)
+		return {"edificio": tr("un edificio"), "terreno": tr("un desnivel del terreno"), "agua": tr("la orilla")}.get(tipo, tr("un obstáculo"))
+
+	def _aviso_cobertura(self, e: dict) -> None:
+		"""1.4.12: lo que pasa al pedir cobertura (juego/simulacion/movimientos.py)."""
+		voz, est = self.app.voz, e.get("estado")
+		tapa = self._nombre_tapa(e.get("tapa"))
+		if est == "vas":
+			voz.decir(tr("A cubierto: {q}, a {d}.").format(q=tapa, d=geo.metros(max(1, e.get("distancia", 1)))), True, 3)
+		elif est in ("llegas", "ya"):
+			if e.get("rumbo") is not None and self.contexto() == "pie":
+				self.giro_45 += geo.dif_angulo(self.rumbo_local, float(e["rumbo"]))
+				self.acciones.append("__horizontal")
+			peligro = {"ataque": tr("Quien te dispara, de frente."), "visto": tr("El enemigo más cercano, de frente, a {d}.").format(d=geo.metros(e.get("distancia", 0)))}.get(
+				e.get("motivo"), "")
+			voz.decir(((tr("Agachado tras {q}.") if est == "llegas" else tr("Ya estás a cubierto, agachado tras {q}.")).format(q=tapa) + " " + peligro).strip(), True, 3)
+		elif est == "nada":
+			voz.decir(tr("No hay dónde cubrirse a menos de diez metros. Prueba a tumbarte o a echar humo."), True, 3)
+		elif est == "atascado":
+			voz.decir(tr("No consigues llegar a la cobertura."), True, 3)
+		elif est == "cancelada":
+			voz.decir(tr("Dejas de ir a cubierto."), True, 2)
+
+	def _aviso_buceo(self, e: dict) -> None:
+		voz, est = self.app.voz, e.get("estado")
+		if est == "dentro":
+			voz.decir(tr("Bajo el agua. Aire para {s} segundos.").format(s=e.get("aire", 20)), True, 3)
+		elif est == "aire":
+			voz.decir(tr("Te quedan {s} segundos de aire.").format(s=e.get("segundos", 5)), True, 4)
+		elif est == "fuera":
+			voz.decir(tr("Sin aire: sales a la superficie.") if e.get("motivo") == "sin_aire" else tr("En la superficie."), True, 3)
+		elif est == "poca_agua":
+			voz.decir(tr("Aquí hay poca agua para bucear."), True, 3)
+		elif est == "sin_aliento":
+			voz.decir(tr("Aún no has recuperado el aliento."), True, 3)
 
 	def _ayudas_configurables(self, yo: dict) -> None:
 		"""Recordar el objetivo cada cierto tiempo, avisar del último cargador y de los umbrales de vida, sugerir un
@@ -714,6 +806,7 @@ class PantallaJuego(Pantalla):
 				self._t_recoger = t
 				self.acciones.append("recoger_municion")
 		self._sonar_kits(t, yo)
+		self._aviso_cuchillo()
 		radar = int(cfg.obtener("avisos.radar_periodico", 0) or 0)
 		if radar and t - getattr(self, "_t_radar_auto", 0.0) > radar:
 			self._t_radar_auto = t
@@ -835,7 +928,7 @@ class PantallaJuego(Pantalla):
 			fwd, lat = self._proteger_caida(fwd, lat)
 			e.adelante, e.lateral = fwd, lat
 
-			e.giro_delta = gir * vel_giro * dt + self.giro_45
+			e.giro_delta = gir * vel_giro * self._progreso_giro(gir, dt) * dt + self.giro_45
 			e.cabeceo_delta = cab * 60.0 * dt
 			self.giro_45 = 0.0
 			self.rumbo_local = geo.norm_rumbo(self.rumbo_local + e.giro_delta)
@@ -860,10 +953,12 @@ class PantallaJuego(Pantalla):
 				if v is not None and datos.vehiculos().get(v["tipo"], {}).get("locomocion") == "submarino":
 					e.cabeceo = cab                      # 1.4.11: flecha arriba sube, flecha abajo se sumerge
 			if ad.get("torreta"):
-				e.giro_delta = gir * 70.0 * dt
+				e.giro_delta = gir * 70.0 * self._progreso_giro(gir, dt) * dt
 				e.cabeceo_delta = cab * 30.0 * dt
 			if v is not None and datos.vehiculos().get(v["tipo"], {}).get("categoria") == "fijo":
-				e.giro_delta = gir * 60.0 * dt
+				if not ad.get("torreta"):
+					self._progreso_giro(gir, dt)
+				e.giro_delta = gir * 60.0 * self._factor_giro * dt
 				e.cabeceo_delta = cab * 20.0 * dt
 		self._analogico(e, ctx, ad, dt)
 		self._ayuda_punteria_activa(e, dt)
@@ -876,6 +971,22 @@ class PantallaJuego(Pantalla):
 		e.acciones = acc
 		self.acciones = []
 		return e
+
+	_factor_giro = 1.0
+
+	def _progreso_giro(self, gir: float, dt: float) -> float:
+		"""1.4.12 (foro): un toque corto de la flecha mueve la mira muy poco (alrededor de un grado) y, al mantenerla, el
+		giro acelera hasta la velocidad de Opciones en medio segundo. Antes un toque ya eran casi diez grados."""
+		if not gir or gir != self.__dict__.get("_giro_previo"):
+			self._t_giro = 0.0
+		self._giro_previo = gir
+		if gir:
+			self._t_giro += dt
+		if not self.cfg.obtener("juego.giro_progresivo", True):
+			self._factor_giro = 1.0
+		else:
+			self._factor_giro = 0.12 + 0.88 * geo.limitar((self.__dict__.get("_t_giro", 0.0) - 0.12) / 0.38, 0.0, 1.0)
+		return self._factor_giro
 
 	def _analogico(self, e: Entrada, ctx: str, ad: dict, dt: float) -> None:
 		"""Suma lo que aportan las palancas y los gatillos del mando (el teclado y el mando funcionan a la vez)."""
@@ -1123,7 +1234,9 @@ class PantallaJuego(Pantalla):
 		elif t == "arma_enfriada" and e.get("para") == self.jid:
 			voz.decir(tr("Cañón enfriado: puedes volver a disparar."), True, 2)
 		elif t == "acierto":
-			self.audio.sonar("baja" if e.get("mata") else "acierto", None, "interfaz", 0.7)
+			# 1.4.12 (foro): de cerca, entre tanto tiro, el acierto propio no se oía. Más fuerte, y se puede quitar en Opciones.
+			if self.cfg.obtener("juego.aviso_acertar", True):
+				self.audio.sonar("baja" if e.get("mata") else "acierto", None, "interfaz", 1.0 if e.get("mata") else 0.9)
 			if e.get("derriba"):
 				self.decir_aviso("derriba", tr("Enemigo herido grave en el suelo: todavía no está muerto."), 3.0, 2)
 		elif t == "muerte":
@@ -1392,6 +1505,15 @@ class PantallaJuego(Pantalla):
 			self.decir_aviso("mina", tr("Mina colocada."), 1.0, 2)
 		elif t == "escalera" and mio:
 			voz.decir(tr("Tejado.") if e.get("tejado") else tr("Planta {p}.").format(p=e.get("planta")) if e.get("planta") else tr("Planta baja."), True, 3)
+		elif t == "espera" and e.get("para") == self.jid:
+			self._aviso_espera(e)
+		elif t == "rebote_blindaje" and mio and self._bala_inutil(e):
+			self._bala_avisada = True
+			voz.aviso(tr("Las balas no le hacen nada a ese blindado: usa el lanzacohetes, una carga o un cañón."), 3, 5)
+		elif t == "cobertura" and mio:
+			self._aviso_cobertura(e)
+		elif t == "buceo" and mio:
+			self._aviso_buceo(e)
 		elif t == "postura" and mio:
 			voz.decir({"pie": tr("De pie."), "agachado": tr("Agachado."), "tumbado": tr("Cuerpo a tierra.")}.get(e.get("postura"), ""), True, 3)
 		elif t == "aparicion" and mio:
@@ -1431,7 +1553,25 @@ class PantallaJuego(Pantalla):
 			voz.decir(tr("Recoges {n}.").format(n=e.get("nombre", "")), True, 3)
 		elif t == "prisionero" and e.get("estado") == "liberado":
 			self.grito("prisionero_gracias", e.get("quien"), mi_eq, e.get("pos"), 1.0)
-			voz.decir(tr("Prisionero liberado: te sigue. Llévalo a la extracción."), False, 3, 8)
+			texto = tr("Prisionero liberado: te sigue. Llévalo a {z}.").format(z=e.get("adonde") or tr("tu base"))
+			d = e.get("destino")
+			if d:
+				texto += " " + ayudas.relativa(self.oyente(), self.rumbo_oyente(), d, False) + "."
+				if self.baliza is not None:
+					# La baliza que te trajo hasta aquí ya no sirve: ahora lleva adonde hay que llevar al prisionero.
+					self.baliza = ayudas.Baliza(self.nav, e.get("adonde") or tr("tu base"), d, self._loc())
+					texto += " " + tr("La baliza te lleva hasta allí.")
+			voz.decir(texto, False, 3, 12)
+		elif t == "prisionero" and e.get("estado") == "atras":
+			self.decir_aviso("prisionero_atras", tr("{n} se queda atrás, a {d}. Espérale.").format(n=e.get("nombre", ""), d=geo.metros(e.get("distancia", 0))), 15.0, 2)
+		elif t == "avion_guardado":
+			nombre = datos.vehiculos().get(e.get("tipo_vehiculo", ""), {}).get("nombre", tr("avión"))
+			voz.decir(tr("Tu avión te espera en la pista: {v}, {r}. Los demás no lo van a coger.").format(
+				v=nombre, r=ayudas.relativa(self.oyente(), self.rumbo_oyente(), e["pos"], False)), False, 2, 20)
+		elif t == "mision_cuenta" and e.get("equipo") == mi_eq:
+			self._cuenta_mision(e)
+		elif t == "mision_te_esperan" and e.get("equipo") == mi_eq:
+			voz.aviso(tr("Tu escuadra ya ha tomado {b}. Ve allí para seguir con la misión.").format(b=e.get("nombre", "")), 2, 12)
 		elif t == "personaje" and e.get("papel") == "oficial" and self.cfg.obtener("general.detalle_voz", "normal") == "mucho":
 			voz.aviso(tr("Hay un oficial enemigo en la zona del objetivo."), 1, 6)
 		elif t == "mision_objetivo":
@@ -1673,12 +1813,41 @@ class PantallaJuego(Pantalla):
 		txt += " " + tr("Tú: {b} enemigos abatidos, caído {m} veces, {p} puntos.").format(b=yo.get("bajas", 0), m=yo.get("muertes", 0), p=yo.get("puntos", 0))
 		return txt
 
+	@staticmethod
+	def _texto_cuenta(c: dict) -> str:
+		"""«12 de 20, 7 tuyas.» (1.4.12, foro, tyrion-lannister y hooligan)."""
+		txt = tr("Van {v} de {n}, {t} tuyas.").format(v=c.get("van", 0), n=c.get("de", 0), t=c.get("tuyas", 0))
+		if c.get("faltan_tuyas") and c.get("van", 0) + c["faltan_tuyas"] >= c.get("de", 0):
+			txt = tr("Van {v} de {n}, {t} tuyas. Tu escuadra ha hecho su parte: el resto te toca a ti.").format(
+				v=c.get("van", 0), n=c.get("de", 0), t=c.get("tuyas", 0))
+		return txt
+
+	def _cuenta_mision(self, e: dict) -> None:
+		"""La cuenta del objetivo: con cada baja tuya; las del equipo, cada cinco o cuando solo quedas tú. Los tiradores
+		escondidos se dicen siempre, para saber que uno menos busca."""
+		c = {k: e.get(k, 0) for k in ("van", "de", "tuyas", "faltan_tuyas")}
+		if e.get("tipo_objetivo") == "contrafrancotirador":
+			quedan = c["de"] - c["van"]
+			quien = tr("Has abatido a un tirador.") if e.get("quien") == self.jid else tr("{n} ha abatido a un tirador.").format(n=e.get("nombre", ""))
+			self.app.voz.aviso(quien + (" " + (tr("Queda uno: es tuyo.") if quedan == 1 else tr("Quedan {n}.").format(n=quedan)) if quedan > 0 else ""), 2, 6)
+			return
+		if c["van"] >= c["de"]:
+			return                                       # lo dice «Objetivo cumplido»
+		if e.get("quien") != self.jid:
+			tope = bool(c["faltan_tuyas"]) and c["van"] + c["faltan_tuyas"] >= c["de"]
+			if self.__dict__.get("_cuenta_dicha") == (c["de"], c["van"]) or not (tope or c["van"] % 5 == 0):
+				return
+		self._cuenta_dicha = (c["de"], c["van"])
+		self.app.voz.aviso(self._texto_cuenta(c), 1, 4)
+
 	def _texto_objetivo(self) -> str:
 		m = self.estado.get("mision")
 		if m:
 			txt = tr("Misión {n}. Objetivo {i} de {t}: {o}").format(n=m.get("nombre", ""), i=m["indice"] + 1, t=m["total"], o=m.get("objetivo", ""))
 			if m.get("pos"):
 				txt += " " + ayudas.relativa(self.oyente(), self.rumbo_oyente(), m["pos"])
+			if m.get("cuenta"):
+				txt += (" " if txt.endswith(".") else ". ") + self._texto_cuenta(m["cuenta"])
 			return txt
 		if self.tutorial is not None:
 			return self.tutorial.texto_actual()
@@ -2208,22 +2377,87 @@ class PantallaJuego(Pantalla):
 			if self.blanco is not None and obj[1]["id"] == self.blanco and antes is not None and a_tiro != antes:
 				self.app.voz.aviso(tr("Blanco a tiro.") if a_tiro else tr("Blanco fuera de alcance."), 2, 2)
 			self._a_tiro = a_tiro
+		# 1.4.12 (foro): que tu equipo lo vea no quiere decir que tú tengas línea de tiro. Con algo en medio el tono va más
+		# grave, no se da por fijado y se dice qué lo tapa.
+		tapa = self._que_tapa(obj)
+		if self.blanco is not None and obj[1]["id"] == self.blanco:
+			antes_t = self.__dict__.get("_tapado_dicho", "")
+			if bool(tapa) != bool(antes_t) and self.t - self.t_avisos.get("tapado", -9) > 1.5:
+				self.t_avisos["tapado"] = self.t
+				self._tapado_dicho = tapa
+				self.app.voz.aviso(tr("Blanco tapado: {q}.").format(q=tapa) if tapa else tr("Blanco al descubierto."), 2, 2)
 		intervalo = 0.12 + min(1.0, err / 40.0)
 		if self.t - self.t_tono >= intervalo:
 			self.t_tono = self.t
 			tono = 1.6 if err < 3 else 1.0 + max(0.0, (20 - err) / 40)
-			if not a_tiro:
-				tono *= 0.6                      # más grave: lo apuntas, pero tu arma no llega
+			if not a_tiro or tapa:
+				tono *= 0.6                      # más grave: lo apuntas, pero tu arma no llega o hay algo en medio
 			self.audio.sonar("apuntar_tono", obj[2], "navegacion", 0.45, tono, ref=10.0, maximo=1000.0)
 		# «Fijado» de verdad: dentro del cono de las opciones y, de lejos, encima del cuerpo (un metro y medio a esa
 		# distancia). Antes, a 300 metros, sonaba con la mira a 13 metros del blanco (foro, 1.4.7).
 		cono = float(self.cfg.obtener("juego.punteria_cono", 2.5))
-		if obj[5] > 1.0:
-			cono = min(cono, max(0.3, math.degrees(math.atan2(1.5, obj[5]))))
-		fijado = err < cono
+		if obj[5] > 0.5:
+			# 1.4.12 (foro): de cerca también tiene que estar encima del cuerpo. Metro y medio a 20 metros son más de cuatro
+			# grados: sonaba «fijado» y la bala pasaba al lado. El margen de Opciones nunca pasa de aquí.
+			ancho = 1.5 if obj[1].get("vehiculo") is not None or obj[1].get("objetivo") else 0.5 + geo.limitar((obj[5] - 40.0) / 160.0, 0.0, 1.0)
+			cono = min(cono, max(0.3, math.degrees(math.atan2(ancho, obj[5]))))
+		fijado = err < cono and not tapa
 		if fijado and not self.fijado and a_tiro:
 			self.audio.sonar("apuntar_fijado", None, "navegacion", 0.6)
 		self.fijado = fijado
+
+	def _que_tapa(self, c) -> str:
+		"""Qué hay entre tú y el blanco («un muro», «un edificio», «el terreno», «humo») o "" si tienes línea de tiro. Se
+		mira al pecho y a la cabeza, unas seis veces por segundo como mucho."""
+		memoria = self.__dict__.setdefault("_tapas", {})
+		clave = c[1]["id"]
+		m = memoria.get(clave)
+		if m is not None and 0 <= self.t - m[0] < 0.16:
+			return m[1]
+		p, q = self.oyente(), c[2]
+		alza = 0.0 if c[1].get("objetivo") else 0.3
+		que = ""
+		if getattr(self.mapa, "humos", None) and self.mapa.cruza_humo(p, q):
+			que = tr("humo")
+		else:
+			r = self.mapa.rayo(p, q, 3.0)
+			if r is not None and r[0] < 0.995 and (not alza or self.mapa.rayo(p, (q[0], q[1], q[2] + alza), 3.0) is not None):
+				que = {"edificio": tr("un edificio"), "terreno": tr("el terreno"), "agua": tr("el agua")}.get(r[1]) or ayudas.nombre_obstaculo(getattr(r[2], "tipo", "muro"))
+		if len(memoria) > 60:
+			memoria.clear()
+		memoria[clave] = (self.t, que)
+		return que
+
+	def _info_blanco(self) -> None:
+		"""1.4.12 (foro): quién es el blanco elegido, dónde está, a qué altura y si lo tienes a tiro. No cambia de blanco."""
+		if self.blanco is None:
+			self.decir(tr("No tienes ningún blanco elegido."))
+			return
+		c = next((x for x in self._candidatos() if x[1]["id"] == self.blanco), None)
+		if c is None:
+			estado = self._estado_blanco()
+			self.decir({"oculto": tr("Tu blanco sigue vivo, pero ya no se le ve."), "visto": tr("Tu blanco no está delante de ti: te has girado.")}.get(
+				estado, tr("Tu blanco ya no está.")))
+			return
+		self.decir(f"{self._nombre_blanco(c[1])}, {ayudas.relativa(self.oyente(), self._mira()[0], c[2])}, {self._texto_tiro(c)}.")
+
+	def _nombre_blanco(self, s: dict) -> str:
+		if s.get("objetivo"):
+			return s["nombre"]
+		if s.get("vehiculo") is not None:
+			veh = next((v for v in self.estado.get("vehiculos", []) if v["id"] == s["vehiculo"]), None)
+			return datos.vehiculos().get(veh["tipo"], {}).get("nombre", tr("vehículo")) if veh else tr("vehículo")
+		return tr("enemigo") + " " + datos.clases().get(s.get("clase"), {}).get("nombre", "").lower()
+
+	def _texto_tiro(self, c) -> str:
+		"""«a tiro», «tapado por un muro» o «fuera de alcance»; la mira, si ya está encima."""
+		arma = self._alcance_arma_actual()
+		if arma is not None and c[5] > arma:
+			return tr("fuera de alcance: tu arma llega a {a}").format(a=geo.metros(arma))
+		tapa = self._que_tapa(c)
+		if tapa:
+			return tr("tapado: {q}").format(q=tapa)
+		return tr("a tiro y en la mira") if self.fijado else tr("a tiro") if arma is not None else tr("a la vista")
 
 	def _estado_blanco(self) -> str:
 		"""Qué es de tu blanco elegido cuando no está entre los que se pueden elegir: «oculto» (vivo, pero tu equipo ya no
@@ -2276,13 +2510,7 @@ class PantallaJuego(Pantalla):
 		self._blanco_visto = True
 		c = cands[i]
 		s = c[1]
-		if s.get("objetivo"):
-			que = s["nombre"]
-		elif s.get("vehiculo") is not None:
-			veh = next((v for v in self.estado.get("vehiculos", []) if v["id"] == s["vehiculo"]), None)
-			que = datos.vehiculos().get(veh["tipo"], {}).get("nombre", tr("vehículo")) if veh else tr("vehículo")
-		else:
-			que = tr("enemigo") + " " + datos.clases().get(s.get("clase"), {}).get("nombre", "").lower()
+		que = self._nombre_blanco(s)
 		pos = tr(", {i} de {n}").format(i=i + 1, n=len(cands)) if self.cfg.obtener("general.posicion_menus", True) else ""
 		tiro = ""
 		alcance = self._alcance_granada() if self.contexto() == "pie" else None
@@ -2292,7 +2520,9 @@ class PantallaJuego(Pantalla):
 			arma = self._alcance_arma_actual()
 			if arma is not None:
 				self._a_tiro = c[5] <= arma
-				tiro = ", " + (tr("a tiro") if self._a_tiro else tr("fuera de alcance: tu arma llega a {a}").format(a=geo.metros(arma)))
+				self.fijado = False
+				tiro = ", " + self._texto_tiro(c)
+		self._tapado_dicho = self._que_tapa(c)
 		self.decir(f"{que}, {ayudas.relativa(self.oyente(), self._mira()[0], c[2])}{tiro}{pos}")
 
 	# ------------------------------------------------------------------ granadas (1.4.7)
@@ -2549,6 +2779,7 @@ class PantallaJuego(Pantalla):
 			self._aproximando = True
 			self._alejarse = self._encarado = False
 			self._frustrada = -1.0
+			self._fase_dicha = ""
 			self.app.voz.decir(tr("Aproximación automática a {p}. Retroceso para retomar los mandos.").format(p=pista["nombre"]), True, 3)
 		resto = -(pista["largo"] - toma - 30)                # se puede tomar tierra hasta 60 m antes del final de la pista
 		en_final = resto < s < 1300 and abs(c) < 150 and abs(geo.dif_angulo(v["rumbo"], r)) < 50 and (s > 350 or abs(c) < 60)
@@ -2588,6 +2819,7 @@ class PantallaJuego(Pantalla):
 						self._alejarse, self._encarado = False, True
 					else:
 						quiero_r = v["rumbo"]
+		self._decir_fase(en_final, s, c, pz - iz, vuelta=False if en_final else bool(getattr(self, "_alejarse", False)), entrada=0.0 if en_final else distancia)
 		rel = geo.dif_angulo(v["rumbo"], quiero_r)
 		self._dbg_aterrizaje = ("final" if en_final else "entrada", round(s), round(c), round(quiero_r), round(quiero_z), round(r))
 		alabeo_q = geo.limitar(rel * 1.2, -35, 35) if pz - iz > 15 else geo.limitar(rel * 0.6, -8, 8)
@@ -2629,6 +2861,23 @@ class PantallaJuego(Pantalla):
 			e.adelante = -1.0                           # motor al ralentí antes de tocar: frena en cuanto toca tierra
 		e.lateral = 0.0
 
+	def _decir_fase(self, en_final: bool, s: float, c: float, altura: float, vuelta: bool, entrada: float) -> None:
+		"""1.4.12 (foro): el aterrizaje automático dice lo que hace, para que nadie coja los mandos creyendo que se ha perdido."""
+		if self.t < getattr(self, "_frustrada", -1.0):
+			self._fase_dicha = ""
+			return
+		fase = "lejos" if vuelta else "entrada" if not en_final else "final" if s > 330 else "toma"
+		if fase == self.__dict__.get("_fase_dicha"):
+			return
+		if fase in ("lejos", "entrada") and self.t - self.t_avisos.get("fase_vuelo", -99) < 6:
+			return                                   # sin ir y venir entre dos frases
+		self._fase_dicha = fase
+		self.t_avisos["fase_vuelo"] = self.t
+		self.app.voz.aviso({"lejos": tr("Me alejo para alinearme con la pista."),
+							"entrada": tr("Voy al principio de la aproximación, a {d}.").format(d=geo.metros(entrada)),
+							"final": tr("En la aproximación final: pista a {d}, altura {a}.").format(d=geo.metros(max(0.0, s)), a=geo.metros(max(0.0, altura))),
+							"toma": tr("Casi en la pista: tomando tierra.")}[fase], 2, 4)
+
 	def _mando_asistente(self, dt: float) -> tuple:
 		"""Con el asistente de vuelo, el mando hace lo de las flechas: cada empujón de la palanca de alabeo a un lado cambia el
 		rumbo deseado 15 grados, y hacia delante o atrás la altura 25 metros; la otra palanca sigue siendo acelerador y timón."""
@@ -2652,11 +2901,11 @@ class PantallaJuego(Pantalla):
 		if pista is not None and (not v.get("en_suelo") or getattr(self, "_aproximando", False)):
 			self._aterrizaje_automatico(v, e, pista)
 			return
-		for clave, cambio, paso, txt in (("rumbo", gir, 15, "Rumbo {v}."), ("altura", cab, 25, "Altura {v}.")):
+		for clave, cambio, paso, txt in (("rumbo", gir, 15, tr("Rumbo {v}.")), ("altura", cab, 25, tr("Altura {v}."))):
 			anterior = getattr(self, f"_asis_{clave}", 0)
 			if cambio != 0 and anterior == 0:
 				a[clave] = (a[clave] + cambio * paso) % 360 if clave == "rumbo" else max(40.0, min(850.0, a[clave] + cambio * paso))
-				self.app.voz.decir(tr(txt).format(v=int(a[clave])), True, 3)
+				self.app.voz.decir(txt.format(v=int(a[clave])), True, 3)
 			setattr(self, f"_asis_{clave}", cambio)
 		e.adelante = fwd
 		e.lateral = lat
@@ -2760,7 +3009,8 @@ class PantallaJuego(Pantalla):
 
 	def _guia_pista(self, v: dict, agl: float) -> None:
 		b = self.baliza
-		if b is None or not b.nombre.lower().startswith(tr("pista").lower()) or self.t - self.t_avisos.get("guia", -9) < 4:
+		# 1.4.12 (issue): por lo que es, no por cómo se llama: «Eastern airstrip» o «东机场» no empiezan por «pista».
+		if b is None or self._pista_de_baliza() is None or self.t - self.t_avisos.get("guia", -9) < 4:
 			return
 		self.t_avisos["guia"] = self.t
 		p = v["pos"]

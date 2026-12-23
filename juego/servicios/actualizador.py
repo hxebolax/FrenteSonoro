@@ -546,13 +546,25 @@ def _info_desde_manifiesto(config: Configuracion, manifiesto: dict, url_manifies
 		sha256=sha,
 		tamano=tamano,
 		fecha=str(manifiesto.get("date") or ""),
-		novedades=str(manifiesto.get("novedades") or "").strip(),
+		novedades=_novedades(manifiesto),
 	)
 	parche = _parche_para(config, manifiesto, url_manifiesto)
 	if parche is None:
 		return info
 	return dataclasses.replace(info, archivo=parche[0], url_zip=parche[1], sha256=parche[2], tamano=parche[3],
 							   parche_desde=config.version_actual, completo=(archivo, str(url_zip), sha, tamano))
+
+
+def _novedades(manifiesto: dict) -> str:
+	"""1.4.12: las novedades en el idioma del juego («novedades_idiomas»), y si no lo hay, en inglés. Las versiones
+	anteriores leen «novedades», un solo texto en español y en inglés."""
+	por_idioma = manifiesto.get("novedades_idiomas")
+	if isinstance(por_idioma, dict):
+		from ..nucleo import i18n
+		for c in i18n.cadena():
+			if isinstance(por_idioma.get(c), str) and por_idioma[c].strip():
+				return por_idioma[c].strip()
+	return str(manifiesto.get("novedades") or "").strip()
 
 
 def _parche_para(config: Configuracion, manifiesto: dict, url_manifiesto: str) -> tuple | None:

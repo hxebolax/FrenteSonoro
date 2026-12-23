@@ -150,6 +150,8 @@ class Mezcla:
 		self._hdr_pico = 0.0
 		self._hdr_suelta = 1.2
 		self.escucha_objetivo = 0.0
+		self.bajo_agua = 0.0             # 1.4.12: buceando, todo llega sordo y lejano
+		self.bajo_agua_objetivo = 0.0
 		self.escucha = 0.0                 # 0 normal, 1 escuchando del todo (suavizado)
 		self.conmocion = 0.0
 		self._conm_hasta = 0.0
@@ -194,6 +196,9 @@ class Mezcla:
 			pasado = ahora - self._hdr_hasta
 			self.hdr = max(0.0, self._hdr_pico * (1.0 - pasado / self._hdr_suelta)) if pasado > 0 else self._hdr_pico
 		self.escucha = _hacia(self.escucha, self.escucha_objetivo, dt, 0.15, 0.35)   # entra despacio (contener la respiración), sale rápido
+		self.bajo_agua = _hacia(self.bajo_agua, self.bajo_agua_objetivo, dt, 0.08, 0.15)
+		if self.bajo_agua < 0.003:
+			self.bajo_agua = 0.0
 		if self.escucha < 0.003:
 			self.escucha = 0.0
 		resto = self._conm_hasta - ahora
@@ -278,15 +283,19 @@ class Mezcla:
 				f *= 1.0 - float(self.datos["supresion"]["baja_volumen"]) * self.supresion
 			if self.conmocion > 0:
 				f *= 1.0 - CONMOCION["baja_volumen"] * self.conmocion
+			if self.bajo_agua > 0 and bus != "cuerpo":
+				f *= 1.0 - 0.55 * self.bajo_agua
 		return f
 
 	def agudos_supresion(self, bus: str) -> float:
 		"""Ganancia de agudos (0 a 1) que deja la supresión en este bus."""
-		if (self.supresion <= 0 and self.conmocion <= 0) or self.protegido(bus):
+		if (self.supresion <= 0 and self.conmocion <= 0 and self.bajo_agua <= 0) or self.protegido(bus):
 			return 1.0
 		hf = 1.0 - float(self.datos["supresion"]["paso_bajo"]) * self.supresion
 		if self.conmocion > 0:
 			hf *= 1.0 - CONMOCION["paso_bajo"] * self.conmocion
+		if self.bajo_agua > 0 and bus != "cuerpo":
+			hf *= 1.0 - 0.95 * self.bajo_agua
 		return max(0.03, hf)
 
 	def poner_supresion(self, nivel: float) -> None:

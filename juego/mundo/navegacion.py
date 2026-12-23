@@ -251,16 +251,23 @@ class Navegacion:
 		ix, iy = self.celda(x, y)
 		i = iy * n + ix
 		if dist[i] == INF:
-			cerca = self._cercana_transitable(ix, iy, [0 if d < INF else INF for d in dist], radio=4) if False else None
-			mejor = None
+			# Pegado a un seto o a un muro: la celda de al lado que más acerca **de este lado**. Antes se cogía la mejor aunque
+			# estuviera al otro lado, y el soldado se quedaba empujando contra el seto para siempre (1.4.12).
+			vecinas = []
 			for dx in (-1, 0, 1):
 				for dy in (-1, 0, 1):
 					jx, jy = ix + dx, iy + dy
-					if 0 <= jx < n and 0 <= jy < n and dist[jy * n + jx] < INF and (mejor is None or dist[jy * n + jx] < dist[mejor]):
-						mejor = jy * n + jx
-			if mejor is None:
-				return cerca
-			i = mejor
+					if 0 <= jx < n and 0 <= jy < n and dist[jy * n + jx] < INF:
+						vecinas.append((dist[jy * n + jx], jy * n + jx))
+			if not vecinas:
+				return None
+			vecinas.sort()
+			if loc == "pie":
+				for _, j in vecinas:
+					q = ((j % n) * self.c, (j // n) * self.c)
+					if self._sin_tropiezo((x, y), q):
+						return q
+			i = vecinas[0][1]
 		for _ in range(adelanto):
 			ix, iy = i % n, i // n
 			mejor = i
@@ -287,6 +294,25 @@ class Navegacion:
 			if p is None or self._recta_libre((x, y), p, costes):
 				return p
 		return p
+
+	def _sin_tropiezo(self, p, q) -> bool:
+		"""¿Se puede andar de p a q en línea recta sin tropezar con un obstáculo? Lo que ya se toca al salir no cuenta si
+		q queda más lejos de ello (se está pegado a un seto y se quiere salir)."""
+		dx, dy = q[0] - p[0], q[1] - p[1]
+		l2 = dx * dx + dy * dy
+		if l2 < 1e-6:
+			return True
+		vistos = set()
+		for f in (0.0, 0.5, 1.0):
+			for o in self.mapa.obstaculos_cerca(p[0] + dx * f, p[1] + dy * f):
+				if id(o) in vistos or getattr(o, "alto", 2.0) < 0.6:
+					continue
+				vistos.add(id(o))
+				t = max(0.0, min(1.0, ((o.x - p[0]) * dx + (o.y - p[1]) * dy) / l2))
+				d = math.hypot(p[0] + dx * t - o.x, p[1] + dy * t - o.y)
+				if d < o.radio + 0.4 and not (t < 0.05 and math.hypot(p[0] - o.x, p[1] - o.y) <= d + 0.05):
+					return False
+		return True
 
 	def recta_libre(self, p, q, loc: str = "pie") -> bool:
 		"""¿Se puede ir de p a q en línea recta sin pisar celdas cerradas ni mucho más caras para esa forma de moverse?"""

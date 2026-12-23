@@ -63,7 +63,7 @@ class Pantalla:
 
 
 class Opcion:
-	def __init__(self, texto, accion=None, ayuda="", valores=None, indice=0, al_cambiar=None, casilla=None, visible=None, clave=None):
+	def __init__(self, texto, accion=None, ayuda="", valores=None, indice=0, al_cambiar=None, casilla=None, visible=None, clave=None, muda=False):
 		self.texto = texto
 		self.accion = accion
 		self.ayuda = ayuda
@@ -73,6 +73,7 @@ class Opcion:
 		self.casilla = casilla          # función que devuelve True/False: casilla de verificación
 		self.visible = visible
 		self.clave = clave
+		self.muda = muda                # al aceptar no suena el menú: la opción ya hace sonar algo (1.4.12)
 
 	def es_ajuste(self) -> bool:
 		return self.valores is not None
@@ -248,7 +249,8 @@ class Menu(Pantalla):
 		if o.accion is None:
 			self.sonar("ui_error")
 			return
-		self.sonar("ui_aceptar")
+		if not o.muda:
+			self.sonar("ui_aceptar")
 		try:
 			o.accion()
 		except Exception:

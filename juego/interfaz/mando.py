@@ -61,7 +61,7 @@ POR_DEFECTO = {
 			"misc": "hablar", "touchpad": "hablar_radio"},
 	"segunda": {"a": "donde", "b": "brujula", "x": "banderas", "y": "cambiar_soldado", "arriba": "tramo", "abajo": "directo", "izquierda": "objetivo",
 				"derecha": "vehiculos_cerca", "lb": "radio", "rb": "ordenes", "l3": "acciones", "r3": "girar_atacante", "start": "ayuda",
-				"misc": "menu_red", "touchpad": "chat_escuadra"},
+				"misc": "menu_red", "touchpad": "chat_escuadra", "lt": "info_blanco", "rt": "cobertura"},
 }
 MENU = {"a": pygame.K_RETURN, "b": pygame.K_ESCAPE, "start": pygame.K_ESCAPE, "y": pygame.K_F1, "x": pygame.K_F2, "lb": pygame.K_PAGEUP,
 		"rb": pygame.K_PAGEDOWN, "arriba": pygame.K_UP, "abajo": pygame.K_DOWN, "izquierda": pygame.K_LEFT, "derecha": pygame.K_RIGHT, "back": pygame.K_HOME}
@@ -81,6 +81,8 @@ class Mando:
 		self._en_partida_antes = False
 		self._usado_modificador = False
 		self._pegado = False             # modificador pegajoso activado
+		self._gatillos: set[str] = set()       # gatillos apretados
+		self._gatillo_comido: set[str] = set() # apretados como botón de la segunda capa: no disparan hasta soltarlos
 		self.extra: list = []            # otros mandos abiertos a la vez
 		self.captura = None              # función(botón) mientras se asigna un botón en Opciones
 		self.t_uso = 0.0                 # cuándo se tocó el mando por última vez (los tutoriales hablan del mando si es lo último usado)
@@ -130,7 +132,14 @@ class Mando:
 	# ------------------------------------------------------------------ asignación
 	def asignacion(self, contexto: str) -> dict:
 		guardada = (self.cfg.obtener("mando.asignacion", {}) or {}).get(contexto)
-		return dict(guardada) if isinstance(guardada, dict) else dict(POR_DEFECTO.get(contexto, {}))
+		if not isinstance(guardada, dict):
+			return dict(POR_DEFECTO.get(contexto, {}))
+		mapa = dict(guardada)
+		if contexto == "segunda":
+			for b in ("lt", "rt"):                       # 1.4.12: botones nuevos para quien ya tenía la segunda capa a su gusto
+				if b not in mapa and POR_DEFECTO["segunda"][b] not in mapa.values():
+					mapa[b] = POR_DEFECTO["segunda"][b]
+		return mapa
 
 	def asignar(self, contexto: str, boton: str, accion: str | None) -> None:
 		todo = self.cfg.obtener("mando.asignacion", {}) or {}
@@ -142,6 +151,8 @@ class Mando:
 			mapa[boton] = accion
 		else:
 			mapa.pop(boton, None)
+			if boton in ("lt", "rt"):
+				mapa[boton] = ""                         # «nada» a propósito: que no vuelva la de serie
 		todo[contexto] = mapa
 		self.cfg.poner("mando.asignacion", todo)
 
@@ -167,6 +178,10 @@ class Mando:
 		return signo * min(1.0, (abs(v) - zona) / (1 - zona))
 
 	def gatillo(self, nombre: str) -> bool:
+		if nombre in self._gatillo_comido:
+			if self.ejes.get(nombre, 0.0) > 0.3:
+				return False
+			self._gatillo_comido.discard(nombre)
 		return self.eje(nombre) > float(self.cfg.obtener("mando.umbral_gatillo", 0.5))
 
 	def aviso_vibracion(self, tipo: str, lado: float = 0.0) -> None:
@@ -231,6 +246,8 @@ class Mando:
 				self.ejes[nombre] = max(-1.0, min(1.0, ev.value / 32767.0))
 				if abs(self.ejes[nombre]) > 0.5:
 					self.t_uso = time.monotonic()
+				if nombre in ("lt", "rt"):
+					self._gatillo_segunda(nombre)
 			return []
 		if t in (pygame.CONTROLLERBUTTONDOWN, pygame.CONTROLLERBUTTONUP):
 			b = BOTONES_SDL.get(ev.button)
@@ -267,6 +284,23 @@ class Mando:
 						self._accion_partida("__solo_vista")  # Vista solo, sin otro botón: estado.
 			return []
 		return []
+
+	def _gatillo_segunda(self, nombre: str) -> None:
+		"""1.4.12: con Vista pulsado, los gatillos son dos botones más de la segunda capa (ni disparan ni hacen correr)."""
+		if self.ejes[nombre] < 0.35:
+			self._gatillos.discard(nombre)
+			return
+		if self.ejes[nombre] < 0.5 or nombre in self._gatillos:
+			return
+		self._gatillos.add(nombre)
+		if (MODIFICADOR in self.pulsados or self._pegado) and self.captura is None and self.en_partida():
+			self.pulsados.add(MODIFICADOR)
+			self._usado_modificador = True
+			self._accion_partida(nombre)
+			if self._pegado:
+				self._pegado = False
+				self.pulsados.discard(MODIFICADOR)
+			self._gatillo_comido.add(nombre)
 
 	def en_partida(self) -> bool:
 		arriba = self.app.pila[-1] if self.app.pila else None

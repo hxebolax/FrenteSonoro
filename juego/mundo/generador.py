@@ -636,7 +636,32 @@ class _Generador:
 							 "x": x + 6, "y0": y - 100, "cubierta": True})
 		mapa.vehiculos.append({"tipo": "portaaviones", "equipo": "A", "pos": [x, y, 0.0], "rumbo": 0.0})
 
+	def _aparcados(self, mapa: Mapa) -> None:
+		"""1.4.12: aviones o vehículos aparcados en filas junto a una bandera («aparcados» en la ficha), sin tripulación: son
+		blancos para los asaltos a aeródromos."""
+		for g in self.f.get("aparcados") or []:
+			i = int(g.get("bandera", 0))
+			if not 0 <= i < len(mapa.banderas):
+				continue
+			bx, by = mapa.banderas[i]["pos"][:2]
+			sep, puestos = float(g.get("separacion", 24)), 0
+			for k in range(400):
+				if puestos >= int(g.get("cantidad", 4)):
+					break
+				fila, col = divmod(k, 5)
+				x, y = bx + (col - 2) * sep, by + (fila + 1) * sep * (1 if fila % 2 else -1)
+				if not mapa.dentro_mapa(x, y, 40) or mapa.es_agua(x, y) or mapa.edificio_en(x, y) is not None \
+						or any(math.hypot(v["pos"][0] - x, v["pos"][1] - y) < sep * 0.8 for v in mapa.vehiculos):
+					continue
+				mapa.vehiculos.append({"tipo": g["tipo"], "equipo": g.get("equipo", "B"), "pos": [x, y, mapa.suelo(x, y)[0]],
+									   "rumbo": float(g.get("rumbo", 90)), "aparcado": True})
+				puestos += 1
+
 	def vehiculos(self, mapa: Mapa) -> None:
+		self._vehiculos_de_serie(mapa)
+		self._aparcados(mapa)
+
+	def _vehiculos_de_serie(self, mapa: Mapa) -> None:
 		f = self.f
 		if isinstance(f.get("vehiculos"), list):
 			mapa.vehiculos.extend(f["vehiculos"])

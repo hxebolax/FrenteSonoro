@@ -279,6 +279,8 @@ class Mision(Modo):
 		self._t_obj = 0.0
 		self._bajas = 0
 		self._vehiculos = 0
+		self._vehiculos_jugador = 0
+		self._llegada_dicha = False
 		self._fallo = ""
 		self.sigilo = bool(ficha.get("sigilo"))
 		self.alarma = False
@@ -296,6 +298,16 @@ class Mision(Modo):
 		self.jefe_id: int | None = None
 		self._obj_jefe = -1
 		self._t_raso = 0.0
+		# 1.4.12
+		self._reservados: dict[int, int] = {}     # avión de la pista -> persona a la que se le guarda
+		self._participa = False                   # quien juega ha hecho algo por el objetivo actual (acertar, estar allí)
+		self._t_busca = 0.0                       # próximo disparo «para que te busquen» de los tiradores escondidos
+		self._huellas: list = []                  # por dónde ha pasado quien juega: el prisionero camina por ahí
+		self._t_lejos = -99.0
+		self._pr_quieto = (0.0, (0.0, 0.0))
+
+	def _personas(self, sim) -> list:
+		return [s for s in sim.soldados.values() if not s.es_bot and s.equipo == self.equipo]
 
 	@property
 	def nombre(self) -> str:
@@ -399,11 +411,12 @@ class Mision(Modo):
 		if ia is None or not hasattr(ia, "cerebros") or not hasattr(ia, "_fijar"):
 			return
 		from . import pistas
+		self._reservar_aviones(sim)
 		yendo = {c.tarea[1] for c in ia.cerebros.values() if c.tarea and c.tarea[0] == "vehiculo"}
 		for eq in ("A", "B"):
 			aviones = [v for v in sim.vehiculos.values() if v.equipo == eq and not v.destruido and v.categoria == "aire" and v.en_suelo
 					   and datos.tipo_base(v.tipo) in ("caza", "bombardero") and v.asientos and v.asientos[0].ocupante is None
-					   and v.id not in yendo and not pistas.cerrada_en(sim, v.pos)]
+					   and v.id not in yendo and v.id not in self._reservados and not v.origen.get("aparcado") and not pistas.cerrada_en(sim, v.pos)]
 			if not aviones:
 				continue
 			libres = [b for b in sim.soldados.values() if b.equipo == eq and b.es_bot and b.vivo and b.vehiculo is None
@@ -423,6 +436,129 @@ class Mision(Modo):
 				else:
 					ia._fijar(ia.cerebros[b.id], ("vehiculo", v.id), (v.pos[0], v.pos[1]))
 
+	def _reservar_aviones(self, sim) -> None:
+		"""1.4.12 (foro, Def-Leppard, «Los del 303»): desde la 1.4.11 los bots empezaban ya en la cabina y se llevaban todos los
+		aviones de la pista. Ahora hay siempre un avión guardado (un caza si queda alguno) por cada persona que no esté
+		volando, hasta que se suba. Los bots no lo cogen (también lo mira ``Comandante._vehiculo_cercano``)."""
+		aire = lambda s: s.vehiculo is not None and (v := sim.vehiculos.get(s.vehiculo)) is not None and v.categoria == "aire"
+		quieren = [s for s in self._personas(sim) if not aire(s)]
+		libres = {v.id: v for v in sim.vehiculos.values() if v.equipo == self.equipo and not v.destruido and v.categoria == "aire" and v.en_suelo
+				  and datos.tipo_base(v.tipo) in ("caza", "bombardero") and v.asientos and not v.ocupantes()}
+		ids = {s.id for s in quieren}
+		self._reservados = {vid: sid for vid, sid in self._reservados.items() if vid in libres and sid in ids}
+		for s in quieren:
+			if s.id in self._reservados.values():
+				continue
+			cand = [v for v in libres.values() if v.id not in self._reservados]
+			if not cand:
+				break
+			desde = s.pos if s.vivo else sim.mapa.bases.get(self.equipo, {}).get("pos", s.pos)
+			v = min(cand, key=lambda v: (datos.tipo_base(v.tipo) != "caza", math.hypot(v.pos[0] - desde[0], v.pos[1] - desde[1])))
+			self._reservados[v.id] = s.id
+		for vid, sid in self._reservados.items():
+			s = sim.soldados.get(sid)
+			if s is not None and s.vivo and s.vehiculo is None and s.__dict__.get("_avion_dicho") != vid:
+				s.__dict__["_avion_dicho"] = vid
+				v = sim.vehiculos[vid]
+				sim.evento("avion_guardado", para=sid, vehiculo=vid, tipo_vehiculo=v.tipo, pos=[round(x, 1) for x in v.pos])
+
+	def protegido(self, sim, s, atacante) -> bool:
+		"""1.4.12 (foro, tyrion-lannister): los compañeros ayudan, pero no terminan por ti: el oficial y el último tirador
+		escondido son para quien juega (los bots no les hacen daño)."""
+		if atacante is None or not atacante.es_bot or atacante.equipo != self.equipo or not self._personas(sim):
+			return False
+		o = self.objetivo_actual()
+		if o is None:
+			return False
+		if o["tipo"] == "eliminar_oficial":
+			return s.id == self._personaje
+		if o["tipo"] == "contrafrancotirador" and s.id in self._tiradores:
+			return sum(1 for i in self._tiradores if (x := sim.soldados.get(i)) is not None and x.vivo) <= 1
+		return False
+
+	def al_acertar(self, sim, atacante) -> None:
+		"""Quien juega ha acertado a un enemigo, a un vehículo o a un objetivo."""
+		if atacante is not None and not atacante.es_bot and atacante.equipo == self.equipo:
+			self._participa = True
+
+	@staticmethod
+	def minimo_tuyo(cantidad: int) -> int:
+		"""De las bajas de un objetivo de equipo, cuántas tienen que ser de quien juega: una de cada cinco, y al menos una."""
+		return max(1, round(cantidad * 0.2))
+
+	def cuenta(self, sim) -> dict | None:
+		"""Cómo va la cuenta del objetivo actual: {"van", "de", "tuyas", "faltan_tuyas"}, o None si no se cuenta nada."""
+		o = self.objetivo_actual()
+		if o is None:
+			return None
+		tipo = o["tipo"]
+		if tipo == "eliminar":
+			n = int(o.get("cantidad", 10))
+			minimo = self.minimo_tuyo(n) if self._personas(sim) else 0
+			tope = max(0, n - max(0, minimo - self._bajas_jugador))
+			return {"van": min(self._bajas, tope), "de": n, "tuyas": self._bajas_jugador, "faltan_tuyas": max(0, minimo - self._bajas_jugador)}
+		if tipo == "destruir_vehiculos":
+			n = int(o.get("cantidad", 2))
+			falta = 1 if self._personas(sim) and not self._participa else 0
+			return {"van": min(self._vehiculos, n - falta), "de": n, "tuyas": self._vehiculos_jugador, "faltan_tuyas": falta}
+		if tipo == "contener":
+			return {"van": self._bajas_jugador, "de": int(o.get("cantidad", 8)), "tuyas": self._bajas_jugador, "faltan_tuyas": 0}
+		if tipo == "contrafrancotirador":
+			vivos = sum(1 for i in self._tiradores if (x := sim.soldados.get(i)) is not None and x.vivo)
+			return {"van": len(self._tiradores) - vivos, "de": len(self._tiradores), "tuyas": self._bajas_jugador, "faltan_tuyas": 0}
+		return None
+
+	def _disparos_de_busca(self, sim) -> None:
+		"""1.4.12 (foro, tyrion-lannister y Def-Leppard): la misión pide encontrar a los tiradores por sus disparos, pero solo
+		disparaban si veían a alguien. Ahora, cada 8 a 14 segundos, uno que esté callado dispara hacia la zona de quien
+		juega: la bala pasa a unos metros, a un lado, y se oye de dónde viene."""
+		if sim.t < self._t_busca:
+			return
+		self._t_busca = sim.t + sim.rng.uniform(8.0, 14.0)
+		hum = [s for s in self._personas(sim) if s.vivo and s.vehiculo is None]
+		vivos = [x for i in self._tiradores if (x := sim.soldados.get(i)) is not None and x.vivo and not x.incapacitado
+				 and x.__dict__.get("rendido") is None and x.revelado_hasta < sim.t]
+		if not hum or not vivos:
+			return
+		j = sim.rng.choice(hum)
+		# Por turno, empezando por el más cercano: el oído sigue a uno y no a tres a la vez.
+		t = min(vivos, key=lambda x: (x.__dict__.get("_t_busca_mio", -999.0) > sim.t - 25.0, math.dist(x.pos[:2], j.pos[:2])))
+		t.__dict__["_t_busca_mio"] = sim.t
+		from . import armas_sim
+		armas_sim.disparo_de_busca(sim, t, j)
+
+	def _seguir_a(self, sim, pr, jugador) -> None:
+		"""1.4.12 (foro, Def-Leppard): el prisionero liberado camina por donde ha pasado quien juega, así no se engancha en
+		muros ni en agua. Si se queda atrás se avisa y, si de verdad no avanza, vuelve a la huella más cercana a la persona."""
+		h = self._huellas
+		if jugador.vivo and (not h or math.dist(h[-1], jugador.pos[:2]) > 2.0):
+			h.append((jugador.pos[0], jugador.pos[1]))
+			if len(h) > 600:
+				del h[:100]
+		d = math.dist(jugador.pos[:2], pr.pos[:2])
+		c = getattr(sim.ia, "cerebros", {}).get(pr.id) if sim.ia is not None else None
+		if c is None or not jugador.vivo or pr.vehiculo is not None or pr.incapacitado:
+			self._pr_quieto = (sim.t, (pr.pos[0], pr.pos[1]))
+			return
+		# La huella que toca: la más adelantada de las que tiene a menos de 6 metros.
+		cerca = [i for i, p in enumerate(h) if math.dist(p, pr.pos[:2]) < 6.0]
+		if cerca:
+			del h[:cerca[-1]]
+		punto = h[1] if cerca and len(h) > 1 else h[0] if h else tuple(jugador.pos[:2])
+		c.guia = None if d < 3.5 else (tuple(jugador.pos[:2]) if d < 8.0 else punto)
+		if d > 45 and sim.t - self._t_lejos > 25:
+			self._t_lejos = sim.t
+			sim.evento("prisionero", quien=pr.id, estado="atras", distancia=round(d), nombre=pr.nombre, pos=list(pr.pos), para=jugador.id)
+		t0, p0 = self._pr_quieto
+		if d < 10 or math.dist(p0, pr.pos[:2]) > 3.0:
+			self._pr_quieto = (sim.t, (pr.pos[0], pr.pos[1]))
+		elif sim.t - t0 > 10.0 or d > 250:
+			q = next((p for p in reversed(h) if 8.0 <= math.dist(p, jugador.pos[:2]) <= 40.0), tuple(jugador.pos[:2]))
+			if jugador.vehiculo is None or sim.vehiculos[jugador.vehiculo].categoria == "tierra":
+				pr.pos = [q[0], q[1], sim.mapa.suelo(q[0], q[1], jugador.pos[2] + 1.0)[0]]
+				pr.vz = 0.0
+			self._pr_quieto = (sim.t, (pr.pos[0], pr.pos[1]))
+
 	def objetivo_actual(self) -> dict | None:
 		return self.objetivos[self.actual] if self.actual < len(self.objetivos) else None
 
@@ -434,6 +570,10 @@ class Mision(Modo):
 		self._bajas = 0
 		self._bajas_jugador = 0
 		self._vehiculos = 0
+		self._vehiculos_jugador = 0
+		self._participa = False
+		self._huellas = []
+		self._llegada_dicha = False
 		enemigo = "B" if self.equipo == "A" else "A"
 		if o["tipo"] == "puesto_tirador" or (o["tipo"] == "contener" and self._edificio is None):
 			self._edificio = self._buscar_puesto(sim, self._punto(sim, o))
@@ -445,6 +585,7 @@ class Mision(Modo):
 		if o["tipo"] == "contener":
 			self._t_oleada = sim.t + 8
 		if o["tipo"] == "contrafrancotirador":
+			self._t_busca = sim.t + 6.0
 			self._tiradores = self._poner_tiradores(sim, enemigo, int(o.get("cantidad", 3)), self._punto(sim, o))
 		if o["tipo"] in ("destruir", "proteger"):
 			pos = self._punto(sim, o)
@@ -527,6 +668,10 @@ class Mision(Modo):
 	def _punto(self, sim, o) -> list:
 		if "_pos_puesto" in o:
 			return list(o["_pos_puesto"])
+		if o.get("_liberado"):
+			# 1.4.12 (foro, Def-Leppard): liberado el prisionero, el objetivo es adonde hay que llevarlo, no donde estaba preso.
+			x, y = self._extraccion(sim, o.get("extraccion"))[:2]
+			return [x, y, sim.mapa.altura(x, y) + 1]
 		if "pos" in o:
 			x, y = o["pos"][:2]
 			return [x, y, sim.mapa.altura(x, y) + 1]
@@ -545,8 +690,19 @@ class Mision(Modo):
 		super().al_morir(sim, s, atacante)
 		if atacante is not None and atacante.equipo == self.equipo and s.equipo != self.equipo:
 			self._bajas += 1
-			if atacante.id == self.jugador_id:
+			tuya = not atacante.es_bot
+			if tuya:
 				self._bajas_jugador += 1
+				self._participa = True
+			o = self.objetivo_actual()
+			if o is not None and o["tipo"] in ("eliminar", "contener", "contrafrancotirador") and (o["tipo"] != "contrafrancotirador" or s.id in self._tiradores):
+				self._decir_cuenta(sim, tuya, atacante)
+
+	def _decir_cuenta(self, sim, tuya: bool, atacante=None) -> None:
+		c = self.cuenta(sim)
+		if c is not None:
+			sim.evento("mision_cuenta", equipo=self.equipo, tipo_objetivo=self.objetivo_actual()["tipo"], tuya=tuya,
+					   quien=atacante.id if atacante is not None else None, nombre=atacante.nombre if atacante is not None else "", **c)
 
 	def paso(self, sim, dt: float) -> None:
 		if self.usa_banderas:
@@ -571,6 +727,18 @@ class Mision(Modo):
 		if tipo == "capturar":
 			b = sim.banderas[int(o.get("bandera", 0)) % len(sim.banderas)] if sim.banderas else None
 			hecho = b is not None and b["dueño"] == self.equipo
+			# 1.4.12: la escuadra puede tomarla, pero no se da por cumplida hasta que llegue quien juega.
+			if b is not None and not self._participa:
+				for h in self._personas(sim):
+					if h.vivo:
+						v = sim.vehiculos.get(h.vehiculo) if h.vehiculo is not None else None
+						cerca = 100.0 if v is None else 500.0 if v.categoria == "aire" else 250.0
+						self._participa = self._participa or math.hypot(h.pos[0] - b["pos"][0], h.pos[1] - b["pos"][1]) < cerca
+				if hecho and self._personas(sim) and not self._participa:
+					hecho = False
+					if not self._llegada_dicha:
+						self._llegada_dicha = True
+						sim.evento("mision_te_esperan", equipo=self.equipo, nombre=b["nombre"], pos=list(b["pos"]) + [sim.mapa.altura(*b["pos"])])
 		elif tipo == "defender":
 			b = sim.banderas[int(o.get("bandera", 0)) % len(sim.banderas)] if sim.banderas else None
 			if b is None or b["dueño"] != self.equipo:
@@ -586,14 +754,16 @@ class Mision(Modo):
 				return
 			hecho = sim.t - self._t_obj >= float(o.get("segundos", 120))
 		elif tipo == "eliminar":
-			hecho = self._bajas >= int(o.get("cantidad", 10))
+			c = self.cuenta(sim)
+			hecho = c["van"] >= c["de"]
 		elif tipo == "llegar":
 			p = self._punto(sim, o)
 			hecho = jugador is not None and jugador.vivo and math.hypot(jugador.pos[0] - p[0], jugador.pos[1] - p[1]) < float(o.get("radio", 15))
 		elif tipo == "sobrevivir":
 			hecho = sim.t - self._t_obj >= float(o.get("segundos", 180))
 		elif tipo == "destruir_vehiculos":
-			hecho = self._vehiculos >= int(o.get("cantidad", 2))
+			c = self.cuenta(sim)
+			hecho = c["van"] >= c["de"]
 		elif tipo == "sigilo":
 			p = self._punto(sim, o)
 			hecho = jugador is not None and jugador.vivo and math.hypot(jugador.pos[0] - p[0], jugador.pos[1] - p[1]) < float(o.get("radio", 20))
@@ -610,9 +780,13 @@ class Mision(Modo):
 				return
 			if jugador is not None and jugador.vivo and pr.orden is None and math.dist(jugador.pos[:2], pr.pos[:2]) < 4:
 				pr.orden = {"tipo": "seguidme", "dato": "", "de": jugador.id, "pos": list(jugador.pos), "t": sim.t, "permanente": True}
-				sim.evento("prisionero", quien=pr.id, estado="liberado", pos=list(pr.pos))
+				o["_liberado"] = True
+				p = self._punto(sim, o)
+				sim.evento("prisionero", quien=pr.id, estado="liberado", pos=list(pr.pos), destino=p,
+						   adonde=tr(o["extraccion"]) if o.get("extraccion") else tr("tu base"))
 			if pr.orden is not None and jugador is not None:
 				pr.orden["de"] = jugador.id
+				self._seguir_a(sim, pr, jugador)
 			destino = o.get("extraccion")
 			ext = self._extraccion(sim, destino)
 			hecho = pr.orden is not None and math.dist(pr.pos[:2], ext[:2]) < float(o.get("radio", 30))
@@ -644,11 +818,14 @@ class Mision(Modo):
 			hecho = self._bajas_jugador >= int(o.get("cantidad", 8)) or (o.get("segundos") and sim.t - self._t_obj >= float(o["segundos"])
 																		 and self._bajas_jugador >= int(o.get("cantidad", 8)) // 2)
 		elif tipo == "contrafrancotirador":
+			self._disparos_de_busca(sim)
 			hecho = all(not (sim.soldados.get(i) and sim.soldados[i].vivo) for i in self._tiradores)
 		limite = float(o.get("limite", 0) or 0)
 		if not hecho and limite and sim.t - self._t_obj > limite:
 			self._fallar(sim, tr("Se ha acabado el tiempo del objetivo."))
 			return
+		if self.__dict__.pop("_saltar_objetivo", False):
+			hecho = True                                 # el truco «Dar por cumplido el objetivo» (1.4.12)
 		if hecho:
 			sim.evento("mision_hecho", indice=self.actual, descripcion=describir_objetivo(sim, o))
 			self.actual += 1
@@ -675,8 +852,14 @@ class Mision(Modo):
 		if j is None or not j.vivo:
 			return
 		if sim.detectado(enemigo, j.id) or j.revelado_hasta > sim.t:
-			cerca = min((math.dist(g.pos[:2], j.pos[:2]) for g in sim.soldados.values() if g.equipo == enemigo and g.vivo), default=999.0)
+			# 1.4.12 (foro): cuenta el guardia que te ve u oye, no el más cercano. Antes, si uno te divisaba a 90 metros, la
+			# sospecha subía tan deprisa como si te hubiera visto el que tenías delante de espaldas.
+			cerca = sim.__dict__.get("visto_a", {}).get(j.id)
+			if cerca is None:
+				cerca = min((math.dist(g.pos[:2], j.pos[:2]) for g in sim.soldados.values() if g.equipo == enemigo and g.vivo), default=999.0) \
+					if j.revelado_hasta > sim.t else 60.0
 			ritmo = 1.2 if cerca < 12 else 0.4 if cerca < 35 else 0.15
+			ritmo *= {"agachado": 0.65, "tumbado": 0.4}.get(j.postura, 1.0)          # más bulto, más se fijan
 			if j.revelado_hasta > sim.t:
 				ritmo *= 2.5                         # ha disparado sin silenciador o ha explotado algo: mucho más rápido
 			self.sospecha = min(1.0, self.sospecha + ritmo * dt)
@@ -705,6 +888,13 @@ class Mision(Modo):
 	def contar_vehiculo_destruido(self, v, atacante) -> None:
 		if atacante is not None and atacante.equipo == self.equipo and v.equipo and v.equipo != self.equipo:
 			self._vehiculos += 1
+			tuya = not atacante.es_bot
+			if tuya:
+				self._vehiculos_jugador += 1
+				self._participa = True
+			o = self.objetivo_actual()
+			if o is not None and o["tipo"] == "destruir_vehiculos":
+				self._decir_cuenta(sim, tuya, atacante)
 
 	def _fallar(self, sim, motivo: str) -> None:
 		self._fallo = motivo
@@ -761,6 +951,9 @@ def describir_objetivo(sim, o: dict) -> str:
 		return tr("Llega a {z} sin que te descubran.").format(z=tr(o["zona"]) if o.get("zona") else (nb or tr("el punto marcado")))
 	if tipo == "eliminar_oficial":
 		return tr("Elimina a {n}. Mejor en silencio, con el cuchillo por la espalda.").format(n=o.get("nombre_objetivo") or tr("el oficial enemigo"))
+	if tipo == "rescatar" and o.get("_liberado"):
+		return tr("Lleva a {n} a {z}. Te sigue: no corras demasiado.").format(n=o.get("nombre_objetivo") or tr("el prisionero"),
+																			z=tr(o["extraccion"]) if o.get("extraccion") else tr("tu base"))
 	if tipo == "rescatar":
 		return tr("Rescata a {n}: acércate para liberarlo y llévalo a {z}.").format(n=o.get("nombre_objetivo") or tr("el prisionero"),
 																						 z=tr(o["extraccion"]) if o.get("extraccion") else tr("tu base"))
@@ -777,10 +970,88 @@ def describir_objetivo(sim, o: dict) -> str:
 	return tr("Objetivo desconocido.")
 
 
+class EntrenamientoSigilo(Entrenamiento):
+	"""El tutorial de sigilo (1.4.12): tres centinelas quietos cerca de la base. No disparan; si dan la alarma, a los cinco
+	segundos vuelven a su puesto y se empieza otra vez."""
+	sigilo = True
+	equipo = "A"
+	PUESTOS = (40, 55, 75)                               # metros de la base; miran hacia fuera, de espaldas a ti
+
+	def iniciar(self, sim) -> None:
+		super().iniciar(sim)
+		self.alarma = False
+		self.sospecha = 0.0
+		self._aviso_sospecha = False
+		self.jugador_id = None
+		self.ficha = {"alarma": "nada"}
+		self._t_alarma = 0.0
+		self.centinelas: list = []
+		base = sim.mapa.bases.get("A")
+		if not base:
+			return
+		bx, by = base["pos"][:2]
+		usados: list = []
+		obj = sim._bandera_objetivo("A", (bx, by))
+		frente = geo.rumbo_hacia(bx, by, *obj["pos"]) if obj else 0.0          # donde se mira al aparecer
+		for i, dist in enumerate(self.PUESTOS):
+			for giro in (0, 35, -35, 60, -60, 20, -20, 48, -48, 72, -72, 10, -10, 90, -90):
+				rumbo = (frente + giro) % 360
+				if any(abs(geo.dif_angulo(rumbo, u)) < 15 for u in usados):
+					continue
+				dx, dy, _ = geo.direccion(rumbo)
+				x, y = bx + dx * dist, by + dy * dist
+				z = sim.mapa.altura(x, y)
+				ojos = (bx, by, sim.mapa.altura(bx, by) + 1.6)
+				if not sim.mapa.dentro_mapa(x, y, 30) or sim.mapa.es_agua(x, y) or sim.mapa.edificio_en(x, y) is not None \
+						or sim.mapa.choque_obstaculo(x, y, z) is not None or not sim.mapa.vision(ojos, (x, y, z + 1.25)):
+					continue
+				usados.append(rumbo)
+				s = sim.añadir_soldado(tr("Centinela {n}").format(n=i + 1), "B", True, "asalto")
+				s.papel = "guardia"
+				self.centinelas.append({"id": s.id, "pos": [x, y, z], "rumbo": rumbo % 360, "t": 0.0})
+				self._colocar(sim, self.centinelas[-1])
+				break
+
+	def poner_dianas(self, sim) -> None:
+		self._dianas_frente = []                         # aquí solo hay centinelas
+
+	def encarar_tercero(self, sim) -> None:
+		"""Último paso: el tercer centinela se vuelve hacia la base, de donde viene quien juega."""
+		if len(self.centinelas) > 2 and not self.__dict__.get("_vuelto"):
+			self._vuelto = True
+			c = self.centinelas[2]
+			c["rumbo"] = (c["rumbo"] + 180) % 360
+			sim.soldados[c["id"]].rumbo = c["rumbo"]
+
+	def _colocar(self, sim, c: dict) -> None:
+		s = sim.soldados[c["id"]]
+		if not s.vivo:
+			s.t_muerte = -999.0
+			sim.aparecer(s)
+		s.pos, s.rumbo, s.vida, s.postura = list(c["pos"]), c["rumbo"], 100.0, "pie"
+		c["t"] = 0.0
+
+	def paso(self, sim, dt: float) -> None:
+		super().paso(sim, dt)
+		if self.jugador_id is None:
+			self.jugador_id = next((s.id for s in sim.soldados.values() if not s.es_bot), None)
+		Mision._vigilar_alarma(self, sim, dt)
+		if self.alarma:
+			self._t_alarma += dt
+			if self._t_alarma > 5.0:
+				self.alarma, self._t_alarma, self.sospecha, self._aviso_sospecha = False, 0.0, 0.0, False
+		for c in self.centinelas:
+			s = sim.soldados.get(c["id"])
+			if s is not None and not s.vivo:
+				c["t"] += dt
+				if c["t"] > 6.0:
+					self._colocar(sim, c)
+
+
 def crear(id_modo: str, ficha_mision: dict | None = None) -> Modo:
 	if id_modo == "mision" and ficha_mision is not None:
 		return Mision(ficha_mision)
-	return {"conquista": Conquista, "equipos": CombateEquipos, "entrenamiento": Entrenamiento}.get(id_modo, Conquista)()
+	return {"conquista": Conquista, "equipos": CombateEquipos, "entrenamiento": Entrenamiento, "entrenamiento_sigilo": EntrenamientoSigilo}.get(id_modo, Conquista)()
 
 
 MODOS = ("conquista", "equipos", "entrenamiento")

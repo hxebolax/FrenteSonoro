@@ -83,5 +83,25 @@
    "nombre": "Los restos de un Junkers",
    "texto": "Unos treinta y siete aviones alemanes quedaron destruidos o dañados aquí la noche del 26 al 27 de julio de 1942, bajo las ametralladoras Vickers K de los jeeps del SAS."
   }
+ ],
+ "aparcados": [
+  {
+   "tipo": "ju87_stuka",
+   "equipo": "B",
+   "bandera": 4,
+   "cantidad": 5
+  },
+  {
+   "tipo": "ju88",
+   "equipo": "B",
+   "bandera": 4,
+   "cantidad": 4
+  },
+  {
+   "tipo": "bf109",
+   "equipo": "B",
+   "bandera": 3,
+   "cantidad": 3
+  }
  ]
 }

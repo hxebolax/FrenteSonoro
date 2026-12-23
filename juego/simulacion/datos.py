@@ -127,6 +127,16 @@ def arma(id_arma: str) -> dict:
 	return armas().get(id_arma, {})
 
 
+def es_cerrojo(id_arma: str) -> bool:
+	"""¿Hay que mover el cerrojo a mano entre tiro y tiro? (también en carabinas, fusiles antitanque y la Welrod). «cerrojo»
+	en la ficha del arma manda; si no está, lo dicen su recarga y su cadencia."""
+	d = arma(id_arma)
+	if "cerrojo" in d:
+		return bool(d["cerrojo"])
+	lento = float(d.get("cadencia", 9) or 9) < 1.5
+	return lento and d.get("modo") == "bala" and (d.get("sonido_recarga") == "recarga_cerrojo" or generico(id_arma) in ("fusil", "precision"))
+
+
 def copia() -> dict:
 	return copy.deepcopy(cargar())
 

@@ -38,6 +38,44 @@ def volumenes_generales(paso=5):
 	return _por_ciento(paso) + [(v / 100, f"{v} %") for v in (125, 150, 175, 200, 250, 300, 400)]
 
 
+# ====================================================================== partidas guardadas
+class MenuGuardadas(Menu):
+	"""Las partidas guardadas, la más nueva primero (1.4.12)."""
+
+	def __init__(self, app):
+		super().__init__(app, tr("Cargar una partida"), self._ops)
+
+	def _ops(self):
+		import time
+
+		from ..comunidad import guardado
+		ops = []
+		for c in guardado.listar():
+			cuando = time.strftime("%d/%m/%Y %H:%M", time.localtime(c.get("fecha", 0)))
+			texto = f"{c.get('titulo', '')}, {c.get('resumen', '')}, {cuando}"
+			if c["abre"]:
+				texto += ". " + tr("No se puede abrir ahora")
+			ops.append(Opcion(texto, lambda c=c: self._una(c), c["abre"]))
+		return ops or [Opcion(tr("No hay partidas guardadas"), None, tr("Se guardan desde el menú de pausa: Escape durante la partida y Guardar la partida."))]
+
+	def _una(self, c):
+		from ..comunidad import guardado
+
+		def cargar():
+			if partida.cargar_guardada(self.app, c["ruta"]) is not None:
+				self.app.quitar(m)
+
+		def borrar():
+			guardado.borrar(c["ruta"])
+			self.app.quitar(m)
+			self.app.voz.decir(tr("Partida borrada."), True)
+			self.refrescar() if hasattr(self, "refrescar") else None
+		ops = [] if c["abre"] else [Opcion(tr("Seguir la partida"), cargar, tr("La abre como la dejaste. El archivo se conserva: puedes volver a él."))]
+		ops.append(Opcion(tr("Borrar esta partida"), lambda: confirmar(self.app, tr("¿Borrar la partida guardada?"), borrar), tr("Pregunta antes.")))
+		m = Menu(self.app, c.get("titulo", ""), ops, intro=c["abre"])
+		self.app.poner(m)
+
+
 # ====================================================================== menú principal
 class MenuPrincipal(Menu):
 	musica = "menu"
@@ -55,6 +93,7 @@ class MenuPrincipal(Menu):
 			Opcion(tr("Misiones"), lambda: app.poner(MenuMisiones(app)), tr("Misiones sueltas de serie y las que hayas creado con el generador o el editor.")),
 			Opcion(tr("Operaciones"), lambda: _abrir_operaciones(app),
 				   tr("Una batalla histórica en varios mapas seguidos, un día cada uno, con narrador y continuidad: lo que pierdes hoy falta mañana.")),
+			Opcion(tr("Cargar una partida"), lambda: app.poner(MenuGuardadas(app)), tr("Sigue una partida que guardaste desde el menú de pausa: rápidas, batallas, campañas, misiones y operaciones.")),
 			Opcion(tr("Entrenamiento y tutoriales"), lambda: app.poner(MenuTutoriales(app)), tr("Aprende a moverte, combatir, conducir, volar y desembarcar paso a paso.")),
 			Opcion(tr("Multijugador"), lambda: app.poner(MenuMultijugador(app)), tr("Únete a un servidor o crea uno en tu red.")),
 		]
@@ -344,12 +383,12 @@ class MenuMision(Menu):
 	def __init__(self, app, mision):
 		self.m = mision
 		clases = [(c, datos.clases()[c]["nombre"]) for c in datos.orden_clases()]
-		self.clase = mision.get("clase_recomendada", "asalto")
+		self.clase = campanas.clase_para(mision)
 		ops = [Opcion(tr("Jugar"), self._jugar, tr("Empieza la misión. En la partida, la K dice el objetivo y Mayúsculas K repite la última instrucción.")),
 			   Opcion(tr("Leer el briefing línea a línea"), lambda: app.poner(Dialogo(app, mision["nombre"], mision.get("briefing", "").replace(". ", ".\n"))),
 					  tr("La explicación de la misión: qué pasa y qué tienes que hacer. Flechas para leerla línea a línea.")),
 			   ajuste(tr("Tu clase al empezar"), clases, self.clase, lambda v: setattr(self, "clase", v),
-					  tr("Con qué clase de soldado empiezas: cada una tiene sus armas y su equipo. Puedes cambiarla al reaparecer."))]
+					  tr("Con qué clase de soldado empiezas: cada una tiene sus armas y su equipo. Puedes cambiarla al reaparecer.") + " " + campanas.consejo_clase(mision))]
 		if mision.get("_usuario"):
 			ops.append(Opcion(tr("Borrar esta misión"), self._borrar))
 		super().__init__(app, mision["nombre"], ops, intro=mision.get("briefing", ""))
@@ -432,6 +471,17 @@ def menu_opciones(app) -> None:
 				   casilla=lambda: bool(cfg.obtener("general.registro_pruebas", False))),
 			Opcion(tr("Abrir la carpeta del registro de pruebas"), lambda: _abrir_carpeta_logs(app),
 				   tr("Abre la carpeta data, logs en el explorador de Windows para que puedas copiar o enviar el archivo de pruebas.")),
+		]
+
+	def trucos():
+		return [
+			casilla(tr("Invulnerable"), "trucos.invulnerable", tr("Nada te hiere, ni a ti ni al vehículo en el que vas.")),
+			casilla(tr("Munición infinita"), "trucos.municion", tr("Ni se gasta ni hay que recargar, tampoco las granadas ni las armas de los vehículos.")),
+			casilla(tr("Aire infinito al bucear"), "trucos.aire", tr("Puedes estar bajo el agua todo el tiempo que quieras.")),
+			casilla(tr("Reaparecer sin esperar"), "trucos.reaparicion", tr("Vuelves al combate en cuanto caes.")),
+			casilla(tr("Puntos de mando infinitos"), "trucos.comandante", tr("El comandante, si eres tú, tiene siempre todas las ayudas listas: artillería, humo, aviones y las demás.")),
+			casilla(tr("Todos los enemigos localizados"), "trucos.localizar", tr("El radar y el tabulador encuentran a todos los enemigos, los veas o no.")),
+			casilla(tr("Poder saltar objetivos de las misiones"), "trucos.saltar_objetivo", tr("En el menú de pausa sale una opción para dar por cumplido el objetivo en el que estás.")),
 		]
 
 	def audio():
@@ -519,6 +569,10 @@ def menu_opciones(app) -> None:
 			casilla(tr("Invertir el cabeceo del avión (flecha arriba baja el morro)"), "juego.invertir_cabeceo_avion", tr("Como en los simuladores: flecha arriba baja el morro y flecha abajo lo sube.")),
 			ajuste(tr("Velocidad de giro"), [(v, tr("{v} grados por segundo").format(v=v)) for v in (45, 60, 90, 120, 150, 180, 240)], cfg.obtener("juego.velocidad_giro"),
 				   poner("juego.velocidad_giro"), tr("Lo deprisa que giras al mantener las flechas izquierda y derecha. Más lento es más preciso.")),
+			casilla(tr("Giro progresivo: un toque corto gira muy poco"), "juego.giro_progresivo",
+					tr("Un toque corto de las flechas izquierda y derecha mueve la mira alrededor de un grado y, si la mantienes, acelera hasta la velocidad de giro. Desactivado, gira siempre a la misma velocidad.")),
+			casilla(tr("Aviso al acertar"), "juego.aviso_acertar",
+					tr("Un sonido corto cuando tus disparos dan a un enemigo o a un vehículo, y otro distinto cuando lo abates. Desactivado, solo oyes el impacto desde donde pega, como en la realidad.")),
 			ajuste(tr("Soldados por equipo por defecto"), [(n, str(n)) for n in (4, 8, 12, 16, 20, 24, 32)], cfg.obtener("juego.bots_por_equipo"), poner("juego.bots_por_equipo"), tr("Cuántos soldados tiene cada bando en la partida rápida si no eliges otra cosa. Más soldados, más ruido y más caos.")),
 			ajuste(tr("Tickets por defecto"), [(n, str(n)) for n in (100, 150, 200, 300, 500)], cfg.obtener("juego.tickets"), poner("juego.tickets"), tr("Los tickets con los que empieza cada equipo: más tickets, partidas más largas.")),
 			casilla(tr("Fuego amigo"), "juego.fuego_amigo", tr("Si lo marcas, tus disparos y granadas también hieren a tus compañeros. Más realista y más difícil.")),
@@ -527,7 +581,7 @@ def menu_opciones(app) -> None:
 				   cfg.obtener("juego.asistencia_navegacion", 1), poner("juego.asistencia_navegacion"), tr("Cuánto te ayuda la baliza a llegar: de solo responder a tus consultas a ponerse sola hacia el objetivo.")),
 			casilla(tr("Disparo automático con el blanco fijado (ayuda de puntería 2 o 3)"), "juego.disparo_automatico", tr("Con la ayuda de puntería 2 o 3, dispara solo cuando el blanco elegido está en la mira.")),
 			ajuste(tr("Margen para dar el blanco por fijado"), [(v, tr("{v} grados").format(v=v)) for v in (1.0, 2.5, 4.0, 6.0, 8.0)], cfg.obtener("juego.punteria_cono", 2.5),
-				   poner("juego.punteria_cono"), tr("Cuántos grados de error se aceptan para dar el blanco por fijado y que suene la señal de disparar. Más grados, más fácil.")),
+				   poner("juego.punteria_cono"), tr("Cuántos grados de error se aceptan para dar el blanco por fijado y que suene la señal de disparar. Más grados, más fácil. Nunca pasa del ancho del cuerpo: si suena, la mira está encima.")),
 			ajuste(tr("Fuerza con que la mira sigue al blanco (nivel 3)"), [(v / 100, f"{v} %") for v in (25, 50, 75, 100)], cfg.obtener("juego.punteria_fuerza", 0.5),
 				   poner("juego.punteria_fuerza"), tr("Con la ayuda de puntería 3, cuánto corrige la mira hacia el blanco al disparar.")),
 			ajuste(tr("Pausa automática sin conexión"), [("no", tr("no: solo con Escape")), ("menus", tr("al abrir menús")),
@@ -737,6 +791,7 @@ def menu_opciones(app) -> None:
 		   sub(tr("Controles y automatismos"), controles, tr("Para jugar con una mano o con temblor: pulsaciones en vez de mantener, repetición de teclas, esquemas y automatismos.")), sub(tr("Pantalla"), pantalla, tr("Para quien ve algo: tamaño de letra, colores, subtítulos y mapa sencillo.")),
 
 
+		   sub(tr("Trucos"), trucos, tr("Para jugar a tu aire: invulnerable, munición infinita y otros. Solo sin conexión y desde la siguiente partida; con trucos no se ganan medallas ni experiencia, y las campañas sí avanzan.")),
 		   Opcion(tr("Red y comunidad"), lambda: app.poner(Menu(app, tr("Red y comunidad"), lambda: __import__("juego.interfaz.pantallas_red", fromlist=["x"]).opciones_red(app))),
 				  tr("Chat de voz y de texto, micrófono, voces de cada canal, jugadores silenciados, listado de servidores y repeticiones.")),
 		   Opcion(tr("Teclas"), lambda: app.poner(MenuTeclas(app)), tr("Todas las teclas de la partida: cámbialas y comprueba que no chocan.")),
@@ -1103,7 +1158,7 @@ class MenuBotones(Menu):
 		from .mando import BOTONES
 		self.md = app.mando
 		self.ctx = contexto
-		self.botones = [b for b in BOTONES if b != "back"] if contexto == "segunda" else [b for b in BOTONES if b != "back"]
+		self.botones = [b for b in BOTONES if b != "back"] + ["lt", "rt"] if contexto == "segunda" else [b for b in BOTONES if b != "back"]
 		titulo = {"pie": tr("Botones a pie"), "vehiculo": tr("Botones en vehículos"), "avion": tr("Botones pilotando"), "segunda": tr("Segunda capa")}[contexto]
 		super().__init__(app, titulo, self._ops, ayuda=tr("Intro sobre un botón para elegir qué hace."))
 
@@ -1431,10 +1486,10 @@ class MenuArsenal(Menu):
 					vistas.add(a)
 					armas.append(a)
 		vehs = [v for v in dict.fromkeys(x for x in n.get("vehiculos", {}).values() if x)]
-		ops = [Opcion(lambda a=a: self._texto_arma(a), self._sonar(datos.arma(a).get("sonido", "")), lambda a=a: datos.arma(a).get("descripcion", ""))
+		ops = [Opcion(lambda a=a: self._texto_arma(a), self._sonar(datos.arma(a).get("sonido", "")), lambda a=a: datos.arma(a).get("descripcion", ""), muda=True)
 			   for a in armas]
 		ops += [Opcion(lambda v=v: self._texto_vehiculo(v), self._sonar(datos.vehiculos().get(v, {}).get("motor", ""), bucle=True),
-					   lambda v=v: datos.vehiculos().get(v, {}).get("descripcion", "")) for v in vehs]
+					   lambda v=v: datos.vehiculos().get(v, {}).get("descripcion", ""), muda=True) for v in vehs]
 		return ops
 
 	@staticmethod
@@ -1481,7 +1536,7 @@ class MenuAprenderSonidos(Menu):
 		super().__init__(app, titulo, ops, ayuda=tr("Intro reproduce el sonido; F1 o al moverte se dice qué significa."))
 
 	def _ops_grupo(self, lista):
-		return [Opcion(lambda e=e: self.app.banco.descripcion(e["clave"]), self._tocar(e), lambda e=e: self.app.banco.descripcion(e["clave"])) for e in lista]
+		return [Opcion(lambda e=e: self.app.banco.descripcion(e["clave"]), self._tocar(e), lambda e=e: self.app.banco.descripcion(e["clave"]), muda=True) for e in lista]
 
 	def _abrir(self, g, lista):
 		return lambda: self.app.poner(Menu(self.app, tr(g), self._ops_grupo(lista)))

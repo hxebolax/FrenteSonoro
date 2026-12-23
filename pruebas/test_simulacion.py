@@ -182,6 +182,11 @@ def test_mision_objetivos_en_orden(sim_valle):
 	assert primero["tipo"] == "capturar"
 	sim.banderas[primero["bandera"]]["dueño"] = "A"
 	sim.paso(PASO)
+	assert modo.actual == 0                      # 1.4.12: el equipo ayuda, pero no termina el objetivo sin ti
+	s.vivo = True
+	x, y = sim.banderas[primero["bandera"]]["pos"][:2]
+	s.pos = [x, y, sim.mapa.altura(x, y)]
+	sim.paso(PASO)
 	assert modo.actual == 1
 
 

@@ -638,7 +638,9 @@ class AudioMundo:
 			if acc >= umbral:
 				acc = 0.0
 				mio = sid == self.jugador_id
-				if s.get("nadando"):
+				if s.get("sumergido"):
+					clave = "bucear" if self.banco.variantes.get("bucear") else "nadar"
+				elif s.get("nadando"):
 					clave = "nadar"
 				elif s.get("postura") == "tumbado":
 					clave = "arrastrarse"
@@ -1108,7 +1110,7 @@ class AudioMundo:
 					tirador = self.oyente if mio or pos is None else pos
 					casq = self.hay(f"casquillo_{CASQUILLO_SUELO.get(self._suelo_de((tirador[0], tirador[1], tirador[2] - 1.5)), 'tierra')}", "casquillo") or "casquillo"
 				self.despues(0.35 + (hash((self.t, e.get("quien"))) % 20) / 100, casq, p, "efectos", 0.35, 1.5, 25.0)
-				if fam in ("fusil", "precision") and float(dat.get("cadencia", 1)) < 1.5 and not e.get("ultimo"):
+				if datos.es_cerrojo(arma) and not e.get("ultimo"):      # 1.4.12: y no solo en fusiles y precisión
 					self.despues(0.45, self._de_arma("cerrojo", arma) or "cerrojo", p, "efectos", 0.6, 2.0, 30.0)
 				vacio = self._de_arma("vacio", arma, dat.get("sonido_vacio")) if e.get("ultimo") else None
 				if vacio and vacio != "vacio":
@@ -1130,7 +1132,10 @@ class AudioMundo:
 					return
 				if m in ("cristal", "vidrio", "ventana") and self.hay("cristal_roto"):
 					clave = "cristal_roto"
-				self.sonar(clave, pos, "efectos", 0.6, ref=2.0, maximo=70.0)
+				if mio and m in ("carne", "metal", "chapa"):
+					self.sonar(clave, pos, "efectos", 1.0, ref=5.0, maximo=90.0)       # tu acierto de cerca, por encima del tiroteo (1.4.12)
+				else:
+					self.sonar(clave, pos, "efectos", 0.6, ref=2.0, maximo=70.0)
 				if m in ("piedra", "metal", "hormigon") and (hash((round(self.t, 2), pos[0])) % 4) == 0:
 					self._rebote(pos, e.get("desde"))
 		elif t == "bala_pasa":
@@ -1225,6 +1230,9 @@ class AudioMundo:
 			self.sonar("aterrizaje", None if mio else pos, "efectos", min(1.0, 0.4 + e.get("fuerza", 5) / 20), ref=2.0, maximo=40.0)
 		elif t == "agua":
 			self.sonar("caida_agua", None if mio else pos, "efectos", 0.8, ref=3.0, maximo=60.0)
+		elif t == "buceo" and e.get("estado") in ("dentro", "fuera", "aire"):
+			que = {"dentro": "bucear_entrar", "aire": "bucear_sin_aire"}.get(e["estado"], "bucear_jadeo" if e.get("motivo") == "sin_aire" else "bucear_salir")
+			self.sonar(self.hay(que, "caida_agua") or "caida_agua", None if mio else pos, "efectos", 0.8, ref=2.0, maximo=45.0)
 		elif t == "postura":
 			self.sonar("agacharse", None, "efectos", 0.5)
 		elif t == "escalera":

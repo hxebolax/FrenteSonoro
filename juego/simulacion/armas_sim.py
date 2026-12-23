@@ -290,6 +290,28 @@ def paso_armas_soldado(sim: "Simulacion", s: Soldado, dt: float) -> None:
 			r.cargador = 1
 
 
+def disparo_de_busca(sim: "Simulacion", s: Soldado, blanco: Soldado) -> None:
+	"""1.4.12: un tirador escondido dispara hacia la zona de «blanco», aunque no le vea, para que se le pueda buscar de oído.
+	La bala va a 5 u 8 metros a un lado: silba, pero no le da. Lleva «busca» para que se oiga desde más lejos."""
+	r = next((r for r in s.ranuras if r.datos.get("modo") == "bala" and not r.datos.get("silenciada")), None)
+	if r is None:
+		return
+	d = r.datos
+	origen = s.ojos
+	rumbo = geo.rumbo_hacia(origen[0], origen[1], blanco.pos[0], blanco.pos[1])
+	dx, dy, _ = geo.direccion(rumbo + sim.rng.choice((-90, 90)))
+	m = sim.rng.uniform(5.0, 8.0)
+	punto = (blanco.pos[0] + dx * m, blanco.pos[1] + dy * m, blanco.pos[2] + 2.5)
+	rumbo = geo.rumbo_hacia(origen[0], origen[1], punto[0], punto[1])
+	cabeceo = geo.cabeceo_hacia(origen, punto)
+	s.rumbo, s.cabeceo = rumbo, cabeceo
+	s.revelado_hasta = sim.t + 2.5
+	s.ruido = 450.0
+	sim.evento("disparo", quien=s.id, arma=r.arma, pos=[round(v, 2) for v in origen], equipo=s.equipo, rumbo=round(rumbo, 1),
+			   silenciada=False, ultimo=False, busca=True)
+	bala(sim, s, origen, rumbo, cabeceo, d, r.arma, 0.0)
+
+
 def punto_de_tiro_vehiculo(v, asiento: int):
 	"""Desde dónde y hacia dónde dispara un asiento: torreta propia o arma fija hacia el frente del vehículo."""
 	ad = v.datos.get("asientos", [])[asiento] if asiento < len(v.datos.get("asientos", [])) else {}

@@ -396,6 +396,9 @@ class ComplementoRed:
 
 	def _fin_local(self) -> None:
 		from . import progreso
+		if self.f.sim.__dict__.get("con_trucos"):
+			self.app.voz.aviso(tr("Has usado trucos: esta partida no da experiencia, insignias ni medallas."), 1, 30)
+			return
 		est = self.j.estado
 		cuentas, _campeon = self.contador.terminar(est.get("ganador", ""), (time.monotonic() - self.j.t_inicio) / 60.0)
 		c = cuentas.get(self.f.jugador_id)

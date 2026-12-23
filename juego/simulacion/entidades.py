@@ -127,6 +127,8 @@ class Soldado:
 	vivo: bool = False
 	postura: str = "pie"
 	nadando: bool = False
+	sumergido: bool = False            # 1.4.12: buceando (juego/simulacion/movimientos.py)
+	aire: float = 20.0                 # segundos que aguanta aún bajo el agua
 	cayendo: str = ""                  # "", "libre" o "paracaidas"
 	vehiculo: int | None = None
 	asiento: int = 0
@@ -198,9 +200,13 @@ class Soldado:
 			d["herido"] = True
 		if self.__dict__.get("rendido") is not None:
 			d["rendido"] = True                      # 1.4.11: con las manos en alto
+		if self.sumergido:
+			d["sumergido"] = True
 		if self.nacion:
 			d["nac"] = self.nacion
 		if completo:
+			if self.nadando:
+				d["aire"] = round(self.aire, 1)
 			d.update({"supresion": round(self.supresion, 2), "sangrado": round(self.sangrado, 2), "incapacitado_hasta": round(self.incapacitado_hasta, 1), "vendando_hasta": round(self.vendando_hasta, 1),
 					  "arrastrando": self.arrastrando, "arrastrado_por": self.arrastrado_por})
 
