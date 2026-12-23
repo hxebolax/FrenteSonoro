@@ -137,3 +137,22 @@ def test_ninguna_campana_se_gana_sola():
 	for c in campanas.listar():
 		for i, m in enumerate(c["misiones"]):
 			assert {o["tipo"] for o in m["objetivos"]} & pide, (c["id"], i)
+
+
+def test_las_escuadrillas_despegan_sin_estrellarse():
+	"""Arrancaban todos a la vez, uno detrás de otro, y chocaban entre ellos o con el seto del final de la pista."""
+	m = next(c for c in campanas.listar() if c["id"] == "pl_303")["misiones"][3]
+	eq = m["equipo_jugador"]
+	sim = Simulacion(catalogo.construir(m["ficha_mapa"]), None, {"tickets": 100}, semilla=3)
+	ia = Comandante(sim, "normal")
+	j = sim.añadir_soldado("J", eq, False)
+	j.escuadra = 1
+	ia.crear_bots("B", 9, escuadra_jugador=1, con_jugador=j.id)
+	ia.crear_bots("A", 12)
+	sim.poner_modo(modos.crear("mision", m))
+	sim.modo.jugador_id = j.id
+	ev = _corre(sim, 42)
+	assert not [e for e in ev if e["tipo"] == "vehiculo_choque" and sim.vehiculos[e["vehiculo"]].categoria == "aire"]
+	assert sum(e["tipo"] == "despegue" for e in ev) >= 14
+	guardado = [sim.vehiculos[i] for i, s in sim.modo._reservados.items() if s == j.id]
+	assert len(guardado) == 1 and datos.tipo_base(guardado[0].tipo) == "caza" and not sim.modo._estorba(sim, guardado[0])[0]

@@ -23,7 +23,7 @@ The catalogue was completed with the interface of this version: the Battle of th
 | Base campaigns (`data/campanas/*.json`) | 21/21, 1,070 nodes |
 | Mod campaigns | 10/10, 439 nodes (31 campaigns and 1,509 nodes in total) |
 | HTML manuals (`data/docs/*_zh.html`) | 7/7, every content block translated; the Spanish originals stay as the fallback |
-| Base map, mission and operation metadata | 95 maps, 9 missions, 30 operations: names, descriptions, sides, flags, towns, zones, secrets |
+| Base map, mission and operation metadata | 95 maps, 10 missions, 31 operations: names, descriptions, sides, flags, towns, zones, secrets |
 | Mod map, mission and operation metadata | 50 maps, 27 missions, 12 operations: the same fields, all covered by the mod catalogues |
 | Voice line texts (`data/voces/frases.json` and each mod's) | 92 base + 114 mod lines, all in Chinese |
 | Built-in mods | 10/10: interface, campaigns, events, glossary, rules/challenges, complete `LEEME_zh.txt` |

@@ -142,6 +142,19 @@ def ids_conocidos(data: Path | None, nombre: str, ruta=None, todos_los_mods: boo
 	return salida
 
 
+def papeles_vehiculo(data: Path | None, ruta=None) -> set[str]:
+	"""Los papeles que cada ejército convierte en su vehículo («antiaereo_ligero», «moto»...): también valen como tipo."""
+	out: set[str] = set()
+	if data is None:
+		return out
+	m = raiz_mod(ruta)
+	for carpeta in [Path(data)] + ([m] if m is not None else []):
+		for n in _sin_doc(leer(carpeta / "datos" / f"naciones{LEGIBLE}") or {}).values():
+			if isinstance(n, dict) and isinstance(n.get("vehiculos"), dict):
+				out |= set(n["vehiculos"])
+	return out
+
+
 def datos_conocidos(data: Path | None, nombre: str, ruta=None) -> dict:
 	"""Los elementos de serie con los de su mod encima (para copiar una familia o una nación)."""
 	salida = dict(_sin_doc(leer(Path(data) / "datos" / f"{nombre}{LEGIBLE}") or {})) if data else {}

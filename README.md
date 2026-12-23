@@ -197,7 +197,7 @@ Desde la 1.4.8 el juego tiene su propia física, la misma en el juego sin conexi
 
 - **Campañas:** veintitrés campañas narradas, con personajes, medallas y progreso. Veinte son de los dos bandos de la Segunda Guerra Mundial y de Vietnam, con 160 misiones (cinco de ellas, de los soldados polacos: de Westerplatte y el escuadrón 303 a Monte Cassino, Falaise y Berlín; y «Ocho años», de los soldados chinos, de Shanghái a Birmania y a las montañas de Hunan en 1945; y dos más de Estados Unidos en Vietnam: los marines de 1965 a 1969 y los últimos años, de 1970 a 1972; y las dos de la batalla del Atlántico), y tres son historias originales.
 - **Batallas históricas:** 91 batallas en lugares reales, de la Playa de Omaha, Westerplatte, el almacén Sihang de Shanghái, Hengyang, Stalingrado o Iwo Jima a Ia Drang, Khe Sanh o Dien Bien Phu. Eliges bando y juegas.
-- **Operaciones:** treinta operaciones que encadenan batallas históricas, con continuidad entre una y otra y refuerzos.
+- **Operaciones:** treinta y una operaciones que encadenan batallas históricas, con continuidad entre una y otra y refuerzos.
 - **Conquista y combate por equipos**, en seis mapas de serie y en los 91 históricos.
 - **Partida rápida a medida:** mapa de hasta 4.000 metros, ejército de cada bando, hasta 64 soldados por equipo, hora, tiempo y vehículos.
 - **Misiones sueltas** con objetivos encadenados (capturar, defender, sabotear, rescatar, infiltrarse, cazar francotiradores...) y las que crees tú.

@@ -438,6 +438,20 @@ class Mision(Modo):
 				else:
 					ia._fijar(ia.cerebros[b.id], ("vehiculo", v.id), (v.pos[0], v.pos[1]))
 
+	@staticmethod
+	def _estorba(sim, v) -> tuple[bool, bool]:
+		"""(tiene aviones detrás en su fila de la pista, los tiene delante). El guardado no debe tapar la salida a nadie."""
+		dx, dy, _ = geo.direccion(v.rumbo)
+		detras = delante = False
+		for o in sim.vehiculos.values():
+			if o.id == v.id or o.destruido or o.categoria != "aire" or not o.en_suelo:
+				continue
+			rx, ry = o.pos[0] - v.pos[0], o.pos[1] - v.pos[1]
+			lejos = rx * dx + ry * dy
+			if abs(rx * dy - ry * dx) < 12 and abs(lejos) < 400:
+				detras, delante = detras or lejos < 0, delante or lejos > 0
+		return detras, delante
+
 	def _reservar_aviones(self, sim) -> None:
 		"""1.4.12 (foro, Def-Leppard, «Los del 303»): desde la 1.4.11 los bots empezaban ya en la cabina y se llevaban todos los
 		aviones de la pista. Ahora hay siempre un avión guardado (un caza si queda alguno) por cada persona que no esté
@@ -455,7 +469,7 @@ class Mision(Modo):
 			if not cand:
 				break
 			desde = s.pos if s.vivo else sim.mapa.bases.get(self.equipo, {}).get("pos", s.pos)
-			v = min(cand, key=lambda v: (datos.tipo_base(v.tipo) != "caza", math.hypot(v.pos[0] - desde[0], v.pos[1] - desde[1])))
+			v = min(cand, key=lambda v: (*self._estorba(sim, v), datos.tipo_base(v.tipo) != "caza", math.hypot(v.pos[0] - desde[0], v.pos[1] - desde[1])))
 			self._reservados[v.id] = s.id
 		for vid, sid in self._reservados.items():
 			s = sim.soldados.get(sid)

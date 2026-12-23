@@ -199,7 +199,7 @@ Since 1.4.8 the game has its own physics, identical in the offline game and on t
 
 - **Campaigns:** twenty-three narrated campaigns, with characters, medals and progress. Twenty are from both sides of the Second World War and Vietnam, with 160 missions (five of them about Polish soldiers: from Westerplatte and No. 303 Squadron to Monte Cassino, Falaise and Berlin; and "Eight Years", about Chinese soldiers, from Shanghai to Burma; and two more about the United States in Vietnam: the Marines from 1965 to 1969 and the last years, from 1970 to 1972), and three are original stories.
 - **Historical battles:** 91 battles in real places, from Omaha Beach, Westerplatte, the Sihang Warehouse in Shanghai, Hengyang, Stalingrad or Iwo Jima to Ia Drang, Khe Sanh or Dien Bien Phu. Choose a side and play.
-- **Operations:** thirty operations that chain historical battles, with continuity from one to the next and reinforcements.
+- **Operations:** thirty-one operations that chain historical battles, with continuity from one to the next and reinforcements.
 - **Conquest and team deathmatch**, on six standard maps and the 91 historical ones.
 - **Custom quick match:** maps up to 4,000 metres, the army of each side, up to 64 soldiers per team, time of day, weather and vehicles.
 - **Single missions** with chained objectives (capture, defend, sabotage, rescue, infiltrate, hunt snipers...) and the ones you create.

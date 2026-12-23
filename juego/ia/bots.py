@@ -1987,6 +1987,21 @@ class Comandante:
 			e.disparo = abs(geo.dif_angulo(v.rumbo, geo.rumbo_hacia(v.pos[0], v.pos[1], objetivo_pos[0], objetivo_pos[1]))) < 5
 		return e
 
+	def _pista_ocupada(self, v) -> bool:
+		"""1.4.12: despegan por turnos. Con un avión delante en la misma fila se espera a que se vaya o coja ventaja: arrancaban
+		todos a la vez y el de atrás se estrellaba contra el de delante. En plena carrera ya no se frena."""
+		if v.velocidad > 15:
+			return False
+		dx, dy, _ = geo.direccion(v.rumbo)
+		for o in self.sim.vehiculos.values():
+			if o.id == v.id or o.destruido or o.categoria != "aire" or not o.en_suelo:
+				continue
+			rx, ry = o.pos[0] - v.pos[0], o.pos[1] - v.pos[1]
+			lejos = rx * dx + ry * dy
+			if 0 < lejos < 160 + 4 * max(0.0, v.velocidad - o.velocidad) and abs(rx * dy - ry * dx) < 12 and o.velocidad < 25:
+				return True
+		return False
+
 	def _pilotar(self, s, c, v, e: Entrada, dt, objetivo_pos, objetivo_veh) -> Entrada:
 		"""Despegar, volar a altura de crucero hacia el objetivo y atacar en picado; sin aterrizar."""
 		sim = self.sim
@@ -1998,6 +2013,9 @@ class Comandante:
 		agl = v.pos[2] - suelo
 		d = v.datos
 		if v.en_suelo:
+			if self._pista_ocupada(v):
+				e.adelante = 0.0 if v.velocidad < 1.0 else -1.0
+				return e
 			e.adelante = 1.0
 			e.lateral = 0.0
 			if v.velocidad > float(d.get("despegue", 42)) + 4:

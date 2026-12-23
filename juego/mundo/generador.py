@@ -580,6 +580,13 @@ class _Generador:
 				if -0.6 < hz < 1.2 and self._libre(x, y, 3):
 					mapa.obstaculos.append(Obstaculo(x, y, 0.8, 1.6, "erizo", hz, "metal"))
 
+	def _despejar_cabeceras(self, mapa: Mapa) -> None:
+		"""1.4.12: ni setos, ni troncos, ni erizos en los 180 metros de después de cada extremo de la pista: los bombarderos que
+		salían los primeros de la escuadrilla se estrellaban contra un seto antes de coger velocidad."""
+		calles = [(r["x"], r["y0"] - 180, r["y0"] + r["largo"] + 180) for r in self.runways if not r.get("cubierta")]
+		if calles:
+			mapa.obstaculos = [o for o in mapa.obstaculos if not any(abs(o.x - x) < 28 and a < o.y < b for x, a, b in calles)]
+
 	def zonas(self, mapa: Mapa) -> None:
 		for b in self.flags:
 			mapa.zonas.append(Zona(b["nombre"], b["pos"][0], b["pos"][1], 40, self._ambiente_de(mapa, *b["pos"])))
@@ -734,14 +741,15 @@ class _Generador:
 						poner("caza", eq, ix, iy, r["rumbo"], iz)
 						poner("bombardero", eq, ix - 14, iy + (12 if eq == "A" else -12), r["rumbo"], iz)
 						# 1.4.8: escuadrillas: aviones de más en la calle derecha de la pista (la explanada allanada mide 44 m),
-						# uno detrás de otro: cada uno despega por su calle sin cruzarse con el de la calle central.
+						# uno detrás de otro: cada uno despega por su calle sin cruzarse con el de la calle central. 1.4.12: los
+						# bombarderos, que necesitan más pista, detrás; y más juntos, porque ahora salen por turnos.
 						extra = (f.get("escuadrillas") or {}).get(eq) or {}
 						avance = 1 if eq == "A" else -1
 						k = 0
-						for tipo in ("caza", "bombardero"):
+						for tipo in ("bombardero", "caza"):
 							for _ in range(min(6, int(extra.get(tipo, 0) or 0))):
 								k += 1
-								poner(tipo, eq, ix + 16, iy + avance * 30 * (k - 1), r["rumbo"], iz)
+								poner(tipo, eq, ix + 16, iy + avance * 20 * (k - 1), r["rumbo"], iz)
 			if armada or self.bioma in ("puerto", "islas"):
 				agua = self._agua_cerca(mapa, bx, by)
 				if agua:
@@ -797,6 +805,7 @@ class _Generador:
 		mapa.indexar()
 		self.vegetacion(mapa)
 		self.fortificaciones(mapa)
+		self._despejar_cabeceras(mapa)
 		mapa.indexar()
 		self.zonas(mapa)
 		self._zonas_de_ficha(mapa)

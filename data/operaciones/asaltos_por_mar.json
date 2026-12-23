@@ -1,0 +1,42 @@
+{
+ "id": "asaltos_por_mar",
+ "orden": 31,
+ "nombre": "Los asaltos desde el mar",
+ "guerra": "segunda_guerra",
+ "descripcion": "Dos golpes contra la costa francesa: los comandos en Saint-Nazaire en 1942 y los rangers en Pointe du Hoc en 1944.",
+ "narracion": "Primero unos cientos de comandos en barcos de madera. Dos años después, unos rangers con cuerdas y escalas. Los dos desembarcan de noche o al alba, bajo los cañones, para romper una sola cosa.",
+ "tickets": 150,
+ "batallones": 3,
+ "fases": [
+  {
+   "mapa": "h_saint_nazaire",
+   "nombre": "Saint-Nazaire",
+   "narracion": "28 de marzo de 1942, de madrugada. El Campbeltown se ha clavado en la compuerta del dique. Los comandos saltan a tierra.",
+   "hora": "noche",
+   "clima": "despejado"
+  },
+  {
+   "mapa": "h_pointe_du_hoc",
+   "nombre": "Pointe du Hoc",
+   "narracion": "6 de junio de 1944. Treinta metros de acantilado, cuerdas mojadas y una batería arriba.",
+   "hora": "amanecer",
+   "clima": "nublado"
+  }
+ ],
+ "refuerzos": {
+  "A": {
+   "tipo": "bombarderos",
+   "nombre": "Bombarderos de la RAF"
+  },
+  "B": {
+   "tipo": "tren_blindado",
+   "nombre": "Un tren blindado con artillería"
+  }
+ },
+ "final_A": "Los muelles y la batería quedan inservibles. La costa ya no es segura para el Eje.",
+ "final_B": "Los asaltantes quedan cercados entre el mar y los cañones.",
+ "bandos": {
+  "A": "Aliados",
+  "B": "Eje"
+ }
+}

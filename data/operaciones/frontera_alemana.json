@@ -3,7 +3,7 @@
  "orden": 3,
  "nombre": "La frontera de Alemania",
  "guerra": "segunda_guerra",
- "descripcion": "Otoño e invierno de 1944 a 1945: el bosque de Hürtgen, el cerco de Bastogne y el puente de Remagen.",
+ "descripcion": "Del otoño de 1944 a marzo de 1945: el bosque de Hürtgen, el cerco de Bastogne, el puente de Remagen y el cielo de Brandeburgo.",
  "narracion": "Los aliados llegan a la frontera alemana. El otoño trae lluvia y el invierno, nieve. Cada metro de bosque cuesta caro.",
  "tickets": 150,
  "batallones": 3,
@@ -29,6 +29,13 @@
    "narracion": "Marzo. El último puente en pie sobre el Rin. Hay que cruzarlo antes de que lo vuelen.",
    "hora": "dia",
    "clima": "despejado"
+  },
+  {
+   "mapa": "h_brandeburgo_1945",
+   "nombre": "El cielo de Brandeburgo",
+   "narracion": "18 de marzo. Los bombarderos van a Berlín y los primeros reactores salen a su encuentro. Abajo, los pueblos del Havel cambian de manos.",
+   "hora": "dia",
+   "clima": "nublado"
   }
  ],
  "refuerzos": {
@@ -41,7 +48,7 @@
    "nombre": "Un tren blindado con artillería"
   }
  },
- "final_A": "Los aliados cruzan el Rin. La guerra entra en Alemania.",
+ "final_A": "Los aliados han cruzado el Rin y el cielo de Berlín es suyo. La guerra entra en Alemania.",
  "final_B": "El frente se detiene en la frontera. Habrá que esperar a la primavera.",
  "bandos": {
   "A": "Aliados",

@@ -549,6 +549,8 @@ def _validar_ficha_mapa(ficha: dict, ruta: Path | None) -> list[str]:
 	if vehiculos is not None:
 		data = data_de(ruta) if ruta is not None else rutas.data()
 		tipos = esquemas.ids_conocidos(data, "vehiculos", ruta)
+		if tipos is not None:
+			tipos |= esquemas.papeles_vehiculo(data, ruta)
 		if not isinstance(vehiculos, list):
 			errores.append("«vehiculos» debe ser una lista.")
 		else:
@@ -620,7 +622,7 @@ def _validar_mision(ficha: dict, ruta: Path | None) -> list[str]:
 				errores.append(f"El objetivo {i}: «pos» debe ser una posición [x, y].")
 			elif not all(0 <= c <= t for c in p[:2]):
 				errores.append(f"El objetivo {i} está fuera del mapa (de 0 a {t:.0f} metros).")
-		if tipo in CON_LUGAR and not any(k in o for k in ("bandera", "pos")) and not (tipo in CON_ZONA and o.get("zona")):
+		if tipo in CON_LUGAR and not any(k in o for k in ("bandera", "pos", "convoy")) and not (tipo in CON_ZONA and o.get("zona")):
 			lugares = "una bandera, una zona o una posición" if tipo in CON_ZONA else "una bandera o una posición"
 			errores.append(f"El objetivo {i} ({tipo}) necesita {lugares}.")
 		n = o.get("nombre_objetivo")
