@@ -92,7 +92,21 @@
 		"narrador/corea_calma_matutina_7_fin": "415719885778b69a",
 		"narrador/corea_calma_matutina_7_inicio": "db9156256315fbbd",
 		"narrador/corea_calma_matutina_epilogo": "59224680a25bf54e",
-		"narrador/corea_calma_matutina_prologo": "79f8466a6ecefc57"
+		"narrador/corea_calma_matutina_prologo": "79f8466a6ecefc57",
+		"narrador/corea_colombia_1_fin": "06981d986dcaf0bb",
+		"narrador/corea_colombia_1_inicio": "91f5fd7e6328248a",
+		"narrador/corea_colombia_2_fin": "a871c691521a4f9e",
+		"narrador/corea_colombia_2_inicio": "fb7b06e7eaba093f",
+		"narrador/corea_colombia_3_fin": "0f8949fc3887458c",
+		"narrador/corea_colombia_3_inicio": "187a695bac82c632",
+		"narrador/corea_colombia_4_fin": "a83f38a5844e75c3",
+		"narrador/corea_colombia_4_inicio": "5f53de76e4625d48",
+		"narrador/corea_colombia_5_fin": "27c910aa2b67428f",
+		"narrador/corea_colombia_5_inicio": "850847bb840507a2",
+		"narrador/corea_colombia_6_fin": "5b8f3321db4171f8",
+		"narrador/corea_colombia_6_inicio": "088c9f74914aaa1b",
+		"narrador/corea_colombia_epilogo": "d5ca51c130418505",
+		"narrador/corea_colombia_prologo": "7a9420604c6020df"
 	},
 	"motor": "Phonon (ptts 0.7.1, modelo de Gradium, CC BY-NC 4.0)",
 	"voces": {
