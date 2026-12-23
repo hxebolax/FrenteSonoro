@@ -374,5 +374,5 @@ class EditorObjetivos(Menu):
 				self.app.quitar(m)
 				self.decir(tr("Añadido al final. Intro sobre él para ajustarlo."))
 			return f
-		m = Menu(self.app, tr("Tipo de objetivo"), [Opcion(nombres[t], añadir(t), tr("Añade al final un objetivo de este tipo; luego puedes ajustarlo.")) for t in TIPOS_OBJETIVO])
+		m = Menu(self.app, tr("Tipo de objetivo"), [Opcion(nombres[t], añadir(t), tr("Añade al final un objetivo de este tipo; luego puedes ajustarlo.")) for t in TIPOS_OBJETIVO if t in nombres])     # los del mar solo sirven con travesía
 		self.app.poner(m)

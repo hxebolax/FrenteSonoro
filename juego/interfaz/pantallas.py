@@ -16,7 +16,7 @@ from ..audio import sonidos as banco_sonidos
 from ..mundo import catalogo
 from ..nucleo import i18n, registro, rutas
 from ..nucleo.i18n import tr
-from ..simulacion import datos, generador_misiones, modos
+from ..simulacion import campanas, datos, generador_misiones, modos
 from . import partida
 from .menus import Dialogo, EntradaTexto, Menu, Opcion, Pantalla, ajuste, confirmar
 from .teclado import CONTEXTOS

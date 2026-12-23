@@ -54,3 +54,43 @@ def test_lo_basico_nombra_teclas_reales(app_robot):
 	assert "sin tecla" not in todo and "espacio" in todo and "{" not in todo
 	assert sum("Con el mando" in x for x in lineas) >= 14
 	assert len(lo_basico.empezar()) == len(lo_basico.EMPEZAR)
+
+
+def test_no_hay_nombres_sin_definir():
+	"""Un nombre sin importar dejó sin abrir las misiones sueltas: solo se ve al entrar en esa pantalla."""
+	import builtins
+	import dis
+	import types
+	from pathlib import Path
+	malos = []
+
+	def mira(cod, conocidos, archivo):
+		for i in dis.get_instructions(cod):
+			if i.opname == "LOAD_GLOBAL" and i.argval not in conocidos:
+				malos.append(f"{archivo}:{cod.co_firstlineno} {i.argval}")
+		for c in cod.co_consts:
+			if isinstance(c, types.CodeType):
+				mira(c, conocidos, archivo)
+
+	def globales(cod):
+		out = {i.argval for i in dis.get_instructions(cod) if i.opname in ("STORE_NAME", "STORE_GLOBAL")}
+		for c in cod.co_consts:
+			if isinstance(c, types.CodeType):
+				out |= {i.argval for i in dis.get_instructions(c) if i.opname == "STORE_GLOBAL"} | globales(c) if c.co_name != "<module>" else set()
+		return out
+	raiz = Path(__file__).resolve().parent.parent
+	for f in [*(raiz / "juego").rglob("*.py"), *(raiz / "editor").glob("*.py")]:
+		t = f.read_text(encoding="utf-8")
+		if " import *" in t:
+			continue
+		cod = compile(t, str(f), "exec")
+		mira(cod, globales(cod) | set(dir(builtins)) | {"__file__", "__name__", "__annotations__", "__conditional_annotations__"}, f.name)
+	assert malos == []
+
+
+def test_se_abren_las_misiones_sueltas_y_el_creador_de_objetivos(app_robot):
+	from juego.interfaz.pantallas import MenuMision
+	from juego.simulacion import generador_misiones as gm
+	for m in gm.listar():
+		app_robot.poner(MenuMision(app_robot, m))
+		assert app_robot.pila[-1].opciones
