@@ -74,6 +74,7 @@ The Battle of the Atlantic, the Colombia Battalion, saved games and many aids fo
 - **Air support** for the commander, the Me 262 and the M16 with a grenade launcher or a silencer.
 - **Getting started:** "The basics on one page". **Playing over the Internet:** the game says which address to give and whether it can be reached from outside.
 - **Missions:** all reviewed, so that your team helps but does not finish without you. And no more pauses in large games.
+- **Sound packs:** they can be read again without closing the game, and the editor can give each weapon its own sound.
 
 ## What's new in 1.4.11
 

@@ -2,7 +2,7 @@
 
 All important changes to Sound Front are recorded here. The format follows the idea of "Keep a Changelog" and versions follow semantic versioning. The news for players, in plain language, is in data/docs/novedades_en.html.
 
-## 1.4.12 (in preparation)
+## 1.4.12, 2026-12-23
 
 - The 1.4.11 release notes no longer promise smaller updates in that same version: patches start to work from 1.4.11 on.
 

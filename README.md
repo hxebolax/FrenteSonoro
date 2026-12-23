@@ -74,6 +74,7 @@ La batalla del Atlántico, el Batallón Colombia, partidas guardadas y muchas ay
 - **Apoyo aéreo** del comandante, el Me 262 y los M16 con lanzagranadas o con silenciador.
 - **Para empezar:** «Lo básico en una página». **Para jugar por Internet:** el juego dice qué dirección dar y si se llega desde fuera.
 - **Misiones:** todas repasadas, para que tu equipo ayude pero no termine sin ti. Y sin pausas en las partidas grandes.
+- **Packs de sonidos:** se vuelven a leer sin cerrar el juego, y el editor pone un sonido propio a cada arma.
 
 ## Novedades de la 1.4.11
 
