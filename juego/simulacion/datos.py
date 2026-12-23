@@ -283,12 +283,18 @@ def eras() -> dict:
 
 
 
-def principales(clase: str, id_nacion: str) -> list[str]:
+def en_fecha(d: dict, fecha: str) -> bool:
+	"""1.4.12: si un arma ya estaba («desde») y aún no se había retirado («hasta»). Sin fecha, sí."""
+	return not fecha or (str(d.get("desde", "")) <= fecha and (not d.get("hasta") or fecha <= str(d["hasta"])))
+
+
+def principales(clase: str, id_nacion: str, fecha: str = "") -> list[str]:
 	"""Las armas principales que puede elegir una clase con una nación, ya convertidas a las de esa nación."""
 	out = []
 	for g in clases().get(clase, {}).get("principales", []):
 		for a in variantes_arma(g, id_nacion):
-			if a not in out:
+			d = armas().get(a, {})
+			if a not in out and en_fecha(d, fecha) and (not d.get("solo_clases") or clase in d["solo_clases"]):
 				out.append(a)
 	return out
 
@@ -301,4 +307,6 @@ def armas_de_clase(clase: str, id_nacion: str, principal: str = "") -> list[str]
 		lista.append(v[0] if v else g)
 	if principal and lista and principal in principales(clase, id_nacion):
 		lista[0] = principal
+		if armas().get(principal, {}).get("bajo_canon"):
+			lista.append(armas()[principal]["bajo_canon"])         # el lanzagranadas bajo el cañón, en la última ranura
 	return lista

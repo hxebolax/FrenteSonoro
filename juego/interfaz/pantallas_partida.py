@@ -41,7 +41,7 @@ class MenuAparicion(Menu):
 		op_p = ajuste(tr("Aparecer en"), valores_p, self.punto, self._poner_punto, tr("Izquierda y derecha para elegir dónde aparecer: la base, una bandera de tu equipo o un transporte."))
 		nac = self._nacion()
 		op_c = ajuste(tr("Clase"), valores_c, self.clase, self._poner_clase, self._ayuda_clase)
-		principales = datos.principales(self.clase, nac)
+		principales = datos.principales(self.clase, nac, _fecha_de(self.juego.mapa))
 		if self.principal not in principales:
 			self.principal = principales[0] if principales else ""
 		op_a = ajuste(tr("Arma principal"), [(a, datos.arma(a).get("nombre", a)) for a in principales] or [("", tr("la de la clase"))], self.principal,
@@ -135,6 +135,13 @@ class MenuAparicion(Menu):
 		elif self.juego.estado.get("terminada"):
 			self.juego.aparicion_abierta = False
 			self.app.quitar(self)
+
+
+def _fecha_de(mapa) -> str:
+	"""La fecha de la batalla («AAAA-MM-DD»), si el mapa la dice: hay armas que aún no estaban (1.4.12)."""
+	f = getattr(mapa, "ficha", None) or {}
+	fecha = str(f.get("fecha") or f.get("aniversario") or "")
+	return fecha if len(fecha) >= 10 and fecha[4] == "-" else ""
 
 
 # ------------------------------------------------------------------ pausa y ayuda

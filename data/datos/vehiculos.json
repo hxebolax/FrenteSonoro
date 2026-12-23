@@ -19,7 +19,22 @@
   "reaparicion": 45,
   "motor": "motor_camion",
   "pendiente_max": 26,
-  "asientos": [{"nombre": "conductor", "armas": []}, {"nombre": "acompañante", "armas": [], "propias": true}, {"nombre": "caja", "armas": [], "propias": true}]
+  "asientos": [
+   {
+    "nombre": "conductor",
+    "armas": []
+   },
+   {
+    "nombre": "acompañante",
+    "armas": [],
+    "propias": true
+   },
+   {
+    "nombre": "caja",
+    "armas": [],
+    "propias": true
+   }
+  ]
  },
  "jeep": {
   "masa": 1100,
@@ -63,7 +78,12 @@
  },
  "blindado": {
   "inclinacion_frontal": 25,
-  "blindaje_zonas": {"frontal": 13, "lateral": 8, "trasero": 8, "techo": 0},
+  "blindaje_zonas": {
+   "frontal": 13,
+   "lateral": 8,
+   "trasero": 8,
+   "techo": 0
+  },
   "masa": 9000,
   "nombre": "Transporte blindado",
   "categoria": "tierra",
@@ -112,7 +132,12 @@
  },
  "tanque": {
   "inclinacion_frontal": 45,
-  "blindaje_zonas": {"frontal": 76, "lateral": 45, "trasero": 40, "techo": 20},
+  "blindaje_zonas": {
+   "frontal": 76,
+   "lateral": 45,
+   "trasero": 40,
+   "techo": 20
+  },
   "masa": 30000,
   "nombre": "Tanque",
   "categoria": "tierra",
@@ -284,7 +309,31 @@
   "reaparicion": 120,
   "motor": "motor_buque",
   "calado": 4,
-  "asientos": [{"nombre": "capitán", "armas": ["canon_naval", "carga_profundidad"], "torreta": true, "protegido": true}, {"nombre": "antiaéreo", "armas": ["canon_antiaereo"], "torreta": true}, {"nombre": "ametrallador", "armas": ["ametralladora_vehiculo"], "torreta": true}]
+  "asientos": [
+   {
+    "nombre": "capitán",
+    "armas": [
+     "canon_naval",
+     "carga_profundidad"
+    ],
+    "torreta": true,
+    "protegido": true
+   },
+   {
+    "nombre": "antiaéreo",
+    "armas": [
+     "canon_antiaereo"
+    ],
+    "torreta": true
+   },
+   {
+    "nombre": "ametrallador",
+    "armas": [
+     "ametralladora_vehiculo"
+    ],
+    "torreta": true
+   }
+  ]
  },
  "portaaviones": {
   "nombre": "Portaaviones",
@@ -366,7 +415,12 @@
  },
  "tanque_pesado": {
   "inclinacion_frontal": 30,
-  "blindaje_zonas": {"frontal": 110, "lateral": 80, "trasero": 60, "techo": 25},
+  "blindaje_zonas": {
+   "frontal": 110,
+   "lateral": 80,
+   "trasero": 60,
+   "techo": 25
+  },
   "masa": 55000,
   "nombre": "Tanque pesado",
   "categoria": "tierra",
@@ -484,7 +538,12 @@
  },
  "m3_semioruga": {
   "inclinacion_frontal": 20,
-  "blindaje_zonas": {"frontal": 13, "lateral": 6, "trasero": 6, "techo": 0},
+  "blindaje_zonas": {
+   "frontal": 13,
+   "lateral": 6,
+   "trasero": 6,
+   "techo": 0
+  },
   "masa": 9100,
   "nombre": "Semioruga M3",
   "categoria": "tierra",
@@ -537,7 +596,12 @@
  },
  "m4_sherman": {
   "inclinacion_frontal": 56,
-  "blindaje_zonas": {"frontal": 51, "lateral": 38, "trasero": 38, "techo": 19},
+  "blindaje_zonas": {
+   "frontal": 51,
+   "lateral": 38,
+   "trasero": 38,
+   "techo": 19
+  },
   "masa": 30300,
   "nombre": "M4 Sherman",
   "categoria": "tierra",
@@ -578,7 +642,12 @@
  },
  "m4_sherman_76": {
   "inclinacion_frontal": 47,
-  "blindaje_zonas": {"frontal": 64, "lateral": 38, "trasero": 38, "techo": 19},
+  "blindaje_zonas": {
+   "frontal": 64,
+   "lateral": 38,
+   "trasero": 38,
+   "techo": 19
+  },
   "masa": 33600,
   "nombre": "M4A3E8 Sherman «Easy Eight»",
   "categoria": "tierra",
@@ -619,7 +688,12 @@
  },
  "m26_pershing": {
   "inclinacion_frontal": 46,
-  "blindaje_zonas": {"frontal": 102, "lateral": 76, "trasero": 51, "techo": 22},
+  "blindaje_zonas": {
+   "frontal": 102,
+   "lateral": 76,
+   "trasero": 51,
+   "techo": 22
+  },
   "masa": 41900,
   "nombre": "M26 Pershing",
   "categoria": "tierra",
@@ -660,7 +734,12 @@
  },
  "m10_wolverine": {
   "inclinacion_frontal": 55,
-  "blindaje_zonas": {"frontal": 38, "lateral": 19, "trasero": 19, "techo": 0},
+  "blindaje_zonas": {
+   "frontal": 38,
+   "lateral": 19,
+   "trasero": 19,
+   "techo": 0
+  },
   "masa": 29600,
   "nombre": "Cazacarros M10 Wolverine",
   "categoria": "tierra",
@@ -879,7 +958,31 @@
   "reaparicion": 120,
   "motor": "motor_buque",
   "calado": 4,
-  "asientos": [{"nombre": "capitán", "armas": ["canon_naval", "carga_profundidad"], "torreta": true, "protegido": true}, {"nombre": "antiaéreo", "armas": ["canon_antiaereo"], "torreta": true}, {"nombre": "ametrallador", "armas": ["ametralladora_vehiculo"], "torreta": true}],
+  "asientos": [
+   {
+    "nombre": "capitán",
+    "armas": [
+     "canon_naval",
+     "carga_profundidad"
+    ],
+    "torreta": true,
+    "protegido": true
+   },
+   {
+    "nombre": "antiaéreo",
+    "armas": [
+     "canon_antiaereo"
+    ],
+    "torreta": true
+   },
+   {
+    "nombre": "ametrallador",
+    "armas": [
+     "ametralladora_vehiculo"
+    ],
+    "torreta": true
+   }
+  ],
   "descripcion": "Destructor estadounidense con cinco cañones de 127 milímetros.",
   "base": "destructor",
   "modelo": "destructor",
@@ -1121,7 +1224,12 @@
  },
  "universal_carrier": {
   "inclinacion_frontal": 10,
-  "blindaje_zonas": {"frontal": 10, "lateral": 7, "trasero": 7, "techo": 0},
+  "blindaje_zonas": {
+   "frontal": 10,
+   "lateral": 7,
+   "trasero": 7,
+   "techo": 0
+  },
   "masa": 3800,
   "nombre": "Universal Carrier",
   "categoria": "tierra",
@@ -1169,7 +1277,12 @@
  },
  "cromwell": {
   "inclinacion_frontal": 0,
-  "blindaje_zonas": {"frontal": 64, "lateral": 32, "trasero": 32, "techo": 14},
+  "blindaje_zonas": {
+   "frontal": 64,
+   "lateral": 32,
+   "trasero": 32,
+   "techo": 14
+  },
   "masa": 27900,
   "nombre": "Cromwell",
   "categoria": "tierra",
@@ -1210,7 +1323,12 @@
  },
  "sherman_firefly": {
   "inclinacion_frontal": 56,
-  "blindaje_zonas": {"frontal": 51, "lateral": 38, "trasero": 38, "techo": 19},
+  "blindaje_zonas": {
+   "frontal": 51,
+   "lateral": 38,
+   "trasero": 38,
+   "techo": 19
+  },
   "masa": 34750,
   "nombre": "Sherman Firefly",
   "categoria": "tierra",
@@ -1251,7 +1369,12 @@
  },
  "crusader": {
   "inclinacion_frontal": 30,
-  "blindaje_zonas": {"frontal": 40, "lateral": 28, "trasero": 28, "techo": 10},
+  "blindaje_zonas": {
+   "frontal": 40,
+   "lateral": 28,
+   "trasero": 28,
+   "techo": 10
+  },
   "masa": 19700,
   "nombre": "Crusader",
   "categoria": "tierra",
@@ -1292,7 +1415,12 @@
  },
  "matilda_ii": {
   "inclinacion_frontal": 25,
-  "blindaje_zonas": {"frontal": 78, "lateral": 65, "trasero": 55, "techo": 20},
+  "blindaje_zonas": {
+   "frontal": 78,
+   "lateral": 65,
+   "trasero": 55,
+   "techo": 20
+  },
   "masa": 26900,
   "nombre": "Matilda II",
   "categoria": "tierra",
@@ -1333,7 +1461,12 @@
  },
  "churchill": {
   "inclinacion_frontal": 0,
-  "blindaje_zonas": {"frontal": 102, "lateral": 76, "trasero": 50, "techo": 16},
+  "blindaje_zonas": {
+   "frontal": 102,
+   "lateral": 76,
+   "trasero": 50,
+   "techo": 16
+  },
   "masa": 39600,
   "nombre": "Churchill",
   "categoria": "tierra",
@@ -1541,7 +1674,31 @@
   "reaparicion": 120,
   "motor": "motor_buque",
   "calado": 4,
-  "asientos": [{"nombre": "capitán", "armas": ["canon_naval", "carga_profundidad"], "torreta": true, "protegido": true}, {"nombre": "antiaéreo", "armas": ["canon_antiaereo"], "torreta": true}, {"nombre": "ametrallador", "armas": ["ametralladora_vehiculo"], "torreta": true}],
+  "asientos": [
+   {
+    "nombre": "capitán",
+    "armas": [
+     "canon_naval",
+     "carga_profundidad"
+    ],
+    "torreta": true,
+    "protegido": true
+   },
+   {
+    "nombre": "antiaéreo",
+    "armas": [
+     "canon_antiaereo"
+    ],
+    "torreta": true
+   },
+   {
+    "nombre": "ametrallador",
+    "armas": [
+     "ametralladora_vehiculo"
+    ],
+    "torreta": true
+   }
+  ],
   "descripcion": "Destructor británico de la Marina Real.",
   "base": "destructor",
   "modelo": "destructor",
@@ -1723,7 +1880,12 @@
  },
  "t34_76": {
   "inclinacion_frontal": 60,
-  "blindaje_zonas": {"frontal": 45, "lateral": 45, "trasero": 40, "techo": 20},
+  "blindaje_zonas": {
+   "frontal": 45,
+   "lateral": 45,
+   "trasero": 40,
+   "techo": 20
+  },
   "masa": 26500,
   "nombre": "T-34/76",
   "categoria": "tierra",
@@ -1764,7 +1926,12 @@
  },
  "t34_85": {
   "inclinacion_frontal": 60,
-  "blindaje_zonas": {"frontal": 45, "lateral": 45, "trasero": 45, "techo": 20},
+  "blindaje_zonas": {
+   "frontal": 45,
+   "lateral": 45,
+   "trasero": 45,
+   "techo": 20
+  },
   "masa": 32000,
   "nombre": "T-34/85",
   "categoria": "tierra",
@@ -1805,7 +1972,12 @@
  },
  "kv1": {
   "inclinacion_frontal": 25,
-  "blindaje_zonas": {"frontal": 75, "lateral": 75, "trasero": 60, "techo": 30},
+  "blindaje_zonas": {
+   "frontal": 75,
+   "lateral": 75,
+   "trasero": 60,
+   "techo": 30
+  },
   "masa": 45000,
   "nombre": "KV-1",
   "categoria": "tierra",
@@ -1846,7 +2018,12 @@
  },
  "is2": {
   "inclinacion_frontal": 60,
-  "blindaje_zonas": {"frontal": 120, "lateral": 90, "trasero": 60, "techo": 30},
+  "blindaje_zonas": {
+   "frontal": 120,
+   "lateral": 90,
+   "trasero": 60,
+   "techo": 30
+  },
   "masa": 46000,
   "nombre": "IS-2",
   "categoria": "tierra",
@@ -1887,7 +2064,12 @@
  },
  "su76": {
   "inclinacion_frontal": 30,
-  "blindaje_zonas": {"frontal": 30, "lateral": 15, "trasero": 15, "techo": 0},
+  "blindaje_zonas": {
+   "frontal": 30,
+   "lateral": 15,
+   "trasero": 15,
+   "techo": 0
+  },
   "masa": 10600,
   "nombre": "SU-76",
   "categoria": "tierra",
@@ -2155,7 +2337,12 @@
  },
  "sdkfz_251": {
   "inclinacion_frontal": 30,
-  "blindaje_zonas": {"frontal": 14, "lateral": 8, "trasero": 8, "techo": 0},
+  "blindaje_zonas": {
+   "frontal": 14,
+   "lateral": 8,
+   "trasero": 8,
+   "techo": 0
+  },
   "masa": 7800,
   "nombre": "Semioruga Sd.Kfz. 251",
   "categoria": "tierra",
@@ -2208,7 +2395,12 @@
  },
  "panzer_iii": {
   "inclinacion_frontal": 10,
-  "blindaje_zonas": {"frontal": 50, "lateral": 30, "trasero": 50, "techo": 12},
+  "blindaje_zonas": {
+   "frontal": 50,
+   "lateral": 30,
+   "trasero": 50,
+   "techo": 12
+  },
   "masa": 23000,
   "nombre": "Panzer III",
   "categoria": "tierra",
@@ -2249,7 +2441,12 @@
  },
  "panzer_iv": {
   "inclinacion_frontal": 10,
-  "blindaje_zonas": {"frontal": 80, "lateral": 30, "trasero": 20, "techo": 10},
+  "blindaje_zonas": {
+   "frontal": 80,
+   "lateral": 30,
+   "trasero": 20,
+   "techo": 10
+  },
   "masa": 25000,
   "nombre": "Panzer IV",
   "categoria": "tierra",
@@ -2290,7 +2487,12 @@
  },
  "panther": {
   "inclinacion_frontal": 55,
-  "blindaje_zonas": {"frontal": 80, "lateral": 40, "trasero": 40, "techo": 16},
+  "blindaje_zonas": {
+   "frontal": 80,
+   "lateral": 40,
+   "trasero": 40,
+   "techo": 16
+  },
   "masa": 44800,
   "nombre": "Panther",
   "categoria": "tierra",
@@ -2331,7 +2533,12 @@
  },
  "stug_iii": {
   "inclinacion_frontal": 10,
-  "blindaje_zonas": {"frontal": 80, "lateral": 30, "trasero": 30, "techo": 10},
+  "blindaje_zonas": {
+   "frontal": 80,
+   "lateral": 30,
+   "trasero": 30,
+   "techo": 10
+  },
   "masa": 23900,
   "nombre": "StuG III",
   "categoria": "tierra",
@@ -2371,7 +2578,12 @@
  },
  "tiger_i": {
   "inclinacion_frontal": 10,
-  "blindaje_zonas": {"frontal": 100, "lateral": 80, "trasero": 80, "techo": 25},
+  "blindaje_zonas": {
+   "frontal": 100,
+   "lateral": 80,
+   "trasero": 80,
+   "techo": 25
+  },
   "masa": 57000,
   "nombre": "Tiger I",
   "categoria": "tierra",
@@ -2412,7 +2624,12 @@
  },
  "king_tiger": {
   "inclinacion_frontal": 50,
-  "blindaje_zonas": {"frontal": 150, "lateral": 80, "trasero": 80, "techo": 40},
+  "blindaje_zonas": {
+   "frontal": 150,
+   "lateral": 80,
+   "trasero": 80,
+   "techo": 40
+  },
   "masa": 69800,
   "nombre": "Tiger II",
   "categoria": "tierra",
@@ -2672,7 +2889,31 @@
   "reaparicion": 120,
   "motor": "motor_buque",
   "calado": 4,
-  "asientos": [{"nombre": "capitán", "armas": ["canon_naval", "carga_profundidad"], "torreta": true, "protegido": true}, {"nombre": "antiaéreo", "armas": ["canon_antiaereo"], "torreta": true}, {"nombre": "ametrallador", "armas": ["ametralladora_vehiculo"], "torreta": true}],
+  "asientos": [
+   {
+    "nombre": "capitán",
+    "armas": [
+     "canon_naval",
+     "carga_profundidad"
+    ],
+    "torreta": true,
+    "protegido": true
+   },
+   {
+    "nombre": "antiaéreo",
+    "armas": [
+     "canon_antiaereo"
+    ],
+    "torreta": true
+   },
+   {
+    "nombre": "ametrallador",
+    "armas": [
+     "ametralladora_vehiculo"
+    ],
+    "torreta": true
+   }
+  ],
   "descripcion": "Destructor de la marina alemana.",
   "base": "destructor",
   "modelo": "destructor",
@@ -2851,7 +3092,12 @@
  },
  "type1_hoha": {
   "inclinacion_frontal": 20,
-  "blindaje_zonas": {"frontal": 8, "lateral": 6, "trasero": 6, "techo": 0},
+  "blindaje_zonas": {
+   "frontal": 8,
+   "lateral": 6,
+   "trasero": 6,
+   "techo": 0
+  },
   "masa": 7000,
   "nombre": "Semioruga Tipo 1 Ho-Ha",
   "categoria": "tierra",
@@ -2904,7 +3150,12 @@
  },
  "type97_chiha": {
   "inclinacion_frontal": 10,
-  "blindaje_zonas": {"frontal": 25, "lateral": 25, "trasero": 20, "techo": 10},
+  "blindaje_zonas": {
+   "frontal": 25,
+   "lateral": 25,
+   "trasero": 20,
+   "techo": 10
+  },
   "masa": 15000,
   "nombre": "Tipo 97 Chi-Ha",
   "categoria": "tierra",
@@ -2945,7 +3196,12 @@
  },
  "type97_shinhoto": {
   "inclinacion_frontal": 10,
-  "blindaje_zonas": {"frontal": 25, "lateral": 25, "trasero": 20, "techo": 10},
+  "blindaje_zonas": {
+   "frontal": 25,
+   "lateral": 25,
+   "trasero": 20,
+   "techo": 10
+  },
   "masa": 15800,
   "nombre": "Tipo 97 Shinhoto Chi-Ha",
   "categoria": "tierra",
@@ -2986,7 +3242,12 @@
  },
  "type95_hago": {
   "inclinacion_frontal": 10,
-  "blindaje_zonas": {"frontal": 12, "lateral": 12, "trasero": 10, "techo": 9},
+  "blindaje_zonas": {
+   "frontal": 12,
+   "lateral": 12,
+   "trasero": 10,
+   "techo": 9
+  },
   "masa": 7400,
   "nombre": "Tipo 95 Ha-Go",
   "categoria": "tierra",
@@ -3245,7 +3506,31 @@
   "reaparicion": 120,
   "motor": "motor_buque",
   "calado": 4,
-  "asientos": [{"nombre": "capitán", "armas": ["canon_naval", "carga_profundidad"], "torreta": true, "protegido": true}, {"nombre": "antiaéreo", "armas": ["canon_antiaereo"], "torreta": true}, {"nombre": "ametrallador", "armas": ["ametralladora_vehiculo"], "torreta": true}],
+  "asientos": [
+   {
+    "nombre": "capitán",
+    "armas": [
+     "canon_naval",
+     "carga_profundidad"
+    ],
+    "torreta": true,
+    "protegido": true
+   },
+   {
+    "nombre": "antiaéreo",
+    "armas": [
+     "canon_antiaereo"
+    ],
+    "torreta": true
+   },
+   {
+    "nombre": "ametrallador",
+    "armas": [
+     "ametralladora_vehiculo"
+    ],
+    "torreta": true
+   }
+  ],
   "descripcion": "Destructor japonés rápido y bien armado.",
   "base": "destructor",
   "modelo": "destructor",
@@ -3373,7 +3658,12 @@
  },
  "ab41": {
   "inclinacion_frontal": 20,
-  "blindaje_zonas": {"frontal": 9, "lateral": 9, "trasero": 9, "techo": 6},
+  "blindaje_zonas": {
+   "frontal": 9,
+   "lateral": 9,
+   "trasero": 9,
+   "techo": 6
+  },
   "masa": 7400,
   "nombre": "Autoametralladora AB 41",
   "categoria": "tierra",
@@ -3413,7 +3703,12 @@
  },
  "m13_40": {
   "inclinacion_frontal": 10,
-  "blindaje_zonas": {"frontal": 30, "lateral": 25, "trasero": 25, "techo": 15},
+  "blindaje_zonas": {
+   "frontal": 30,
+   "lateral": 25,
+   "trasero": 25,
+   "techo": 15
+  },
   "masa": 14000,
   "nombre": "Carro M13/40",
   "categoria": "tierra",
@@ -3808,7 +4103,12 @@
  },
  "m113": {
   "inclinacion_frontal": 45,
-  "blindaje_zonas": {"frontal": 14, "lateral": 12, "trasero": 10, "techo": 10},
+  "blindaje_zonas": {
+   "frontal": 14,
+   "lateral": 12,
+   "trasero": 10,
+   "techo": 10
+  },
   "masa": 12300,
   "nombre": "Transporte blindado M113",
   "categoria": "tierra",
@@ -3861,7 +4161,12 @@
  },
  "m48_patton": {
   "inclinacion_frontal": 60,
-  "blindaje_zonas": {"frontal": 110, "lateral": 76, "trasero": 25, "techo": 25},
+  "blindaje_zonas": {
+   "frontal": 110,
+   "lateral": 76,
+   "trasero": 25,
+   "techo": 25
+  },
   "masa": 47200,
   "nombre": "Carro M48A3 Patton",
   "categoria": "tierra",
@@ -3902,7 +4207,12 @@
  },
  "m551_sheridan": {
   "inclinacion_frontal": 50,
-  "blindaje_zonas": {"frontal": 25, "lateral": 16, "trasero": 16, "techo": 10},
+  "blindaje_zonas": {
+   "frontal": 25,
+   "lateral": 16,
+   "trasero": 16,
+   "techo": 10
+  },
   "masa": 15800,
   "nombre": "Carro M551 Sheridan",
   "categoria": "tierra",
@@ -4169,7 +4479,31 @@
   "reaparicion": 120,
   "motor": "motor_buque",
   "calado": 4,
-  "asientos": [{"nombre": "capitán", "armas": ["canon_naval", "carga_profundidad"], "torreta": true, "protegido": true}, {"nombre": "antiaéreo", "armas": ["canon_antiaereo"], "torreta": true}, {"nombre": "ametrallador", "armas": ["ametralladora_vehiculo"], "torreta": true}],
+  "asientos": [
+   {
+    "nombre": "capitán",
+    "armas": [
+     "canon_naval",
+     "carga_profundidad"
+    ],
+    "torreta": true,
+    "protegido": true
+   },
+   {
+    "nombre": "antiaéreo",
+    "armas": [
+     "canon_antiaereo"
+    ],
+    "torreta": true
+   },
+   {
+    "nombre": "ametrallador",
+    "armas": [
+     "ametralladora_vehiculo"
+    ],
+    "torreta": true
+   }
+  ],
   "descripcion": "Destructor que apoyaba desde la costa con sus cañones de 127 milímetros.",
   "base": "destructor",
   "modelo": "destructor",
@@ -4297,7 +4631,12 @@
  },
  "m113_arvn": {
   "inclinacion_frontal": 45,
-  "blindaje_zonas": {"frontal": 14, "lateral": 12, "trasero": 10, "techo": 10},
+  "blindaje_zonas": {
+   "frontal": 14,
+   "lateral": 12,
+   "trasero": 10,
+   "techo": 10
+  },
   "masa": 12300,
   "nombre": "Transporte blindado M113",
   "categoria": "tierra",
@@ -4350,7 +4689,12 @@
  },
  "m41_walker": {
   "inclinacion_frontal": 60,
-  "blindaje_zonas": {"frontal": 32, "lateral": 25, "trasero": 19, "techo": 13},
+  "blindaje_zonas": {
+   "frontal": 32,
+   "lateral": 25,
+   "trasero": 19,
+   "techo": 13
+  },
   "masa": 23500,
   "nombre": "Carro ligero M41 Walker Bulldog",
   "categoria": "tierra",
@@ -4391,7 +4735,12 @@
  },
  "m48_arvn": {
   "inclinacion_frontal": 60,
-  "blindaje_zonas": {"frontal": 110, "lateral": 76, "trasero": 25, "techo": 25},
+  "blindaje_zonas": {
+   "frontal": 110,
+   "lateral": 76,
+   "trasero": 25,
+   "techo": 25
+  },
   "masa": 47200,
   "nombre": "Carro M48A3 Patton",
   "categoria": "tierra",
@@ -4725,7 +5074,12 @@
  },
  "btr152": {
   "inclinacion_frontal": 35,
-  "blindaje_zonas": {"frontal": 13, "lateral": 9, "trasero": 9, "techo": 0},
+  "blindaje_zonas": {
+   "frontal": 13,
+   "lateral": 9,
+   "trasero": 9,
+   "techo": 0
+  },
   "masa": 8950,
   "nombre": "Transporte blindado BTR-152",
   "categoria": "tierra",
@@ -4778,7 +5132,12 @@
  },
  "t55": {
   "inclinacion_frontal": 60,
-  "blindaje_zonas": {"frontal": 100, "lateral": 80, "trasero": 45, "techo": 30},
+  "blindaje_zonas": {
+   "frontal": 100,
+   "lateral": 80,
+   "trasero": 45,
+   "techo": 30
+  },
   "masa": 36000,
   "nombre": "Carro T-54/T-55",
   "categoria": "tierra",
@@ -4819,7 +5178,12 @@
  },
  "pt76": {
   "inclinacion_frontal": 55,
-  "blindaje_zonas": {"frontal": 14, "lateral": 13, "trasero": 7, "techo": 7},
+  "blindaje_zonas": {
+   "frontal": 14,
+   "lateral": 13,
+   "trasero": 7,
+   "techo": 7
+  },
   "masa": 14600,
   "nombre": "Carro anfibio PT-76",
   "categoria": "tierra",
@@ -5204,7 +5568,12 @@
  },
  "m3_fr": {
   "inclinacion_frontal": 20,
-  "blindaje_zonas": {"frontal": 13, "lateral": 6, "trasero": 6, "techo": 0},
+  "blindaje_zonas": {
+   "frontal": 13,
+   "lateral": 6,
+   "trasero": 6,
+   "techo": 0
+  },
   "masa": 9100,
   "nombre": "Semioruga M3",
   "categoria": "tierra",
@@ -5257,7 +5626,12 @@
  },
  "m24_chaffee": {
   "inclinacion_frontal": 60,
-  "blindaje_zonas": {"frontal": 25, "lateral": 19, "trasero": 19, "techo": 13},
+  "blindaje_zonas": {
+   "frontal": 25,
+   "lateral": 19,
+   "trasero": 19,
+   "techo": 13
+  },
   "masa": 18400,
   "nombre": "Carro ligero M24 Chaffee",
   "categoria": "tierra",
@@ -5496,7 +5870,12 @@
  },
  "m113_aus": {
   "inclinacion_frontal": 45,
-  "blindaje_zonas": {"frontal": 14, "lateral": 12, "trasero": 10, "techo": 10},
+  "blindaje_zonas": {
+   "frontal": 14,
+   "lateral": 12,
+   "trasero": 10,
+   "techo": 10
+  },
   "masa": 12300,
   "nombre": "Transporte blindado M113",
   "categoria": "tierra",
@@ -5549,7 +5928,12 @@
  },
  "centurion": {
   "inclinacion_frontal": 57,
-  "blindaje_zonas": {"frontal": 76, "lateral": 51, "trasero": 38, "techo": 30},
+  "blindaje_zonas": {
+   "frontal": 76,
+   "lateral": 51,
+   "trasero": 38,
+   "techo": 30
+  },
   "masa": 51800,
   "nombre": "Carro Centurion",
   "categoria": "tierra",
@@ -5699,7 +6083,12 @@
  },
  "7tp": {
   "inclinacion_frontal": 20,
-  "blindaje_zonas": {"frontal": 17, "lateral": 13, "trasero": 10, "techo": 8},
+  "blindaje_zonas": {
+   "frontal": 17,
+   "lateral": 13,
+   "trasero": 10,
+   "techo": 8
+  },
   "masa": 9900,
   "nombre": "Carro ligero 7TP",
   "categoria": "tierra",
@@ -5738,7 +6127,12 @@
  },
  "tks": {
   "inclinacion_frontal": 20,
-  "blindaje_zonas": {"frontal": 10, "lateral": 8, "trasero": 8, "techo": 3},
+  "blindaje_zonas": {
+   "frontal": 10,
+   "lateral": 8,
+   "trasero": 8,
+   "techo": 3
+  },
   "masa": 2600,
   "nombre": "Tanqueta TKS",
   "categoria": "tierra",
@@ -5997,7 +6391,31 @@
   "reaparicion": 120,
   "motor": "motor_buque",
   "calado": 4,
-  "asientos": [{"nombre": "capitán", "armas": ["canon_naval", "carga_profundidad"], "torreta": true, "protegido": true}, {"nombre": "antiaéreo", "armas": ["canon_antiaereo"], "torreta": true}, {"nombre": "ametrallador", "armas": ["ametralladora_vehiculo"], "torreta": true}],
+  "asientos": [
+   {
+    "nombre": "capitán",
+    "armas": [
+     "canon_naval",
+     "carga_profundidad"
+    ],
+    "torreta": true,
+    "protegido": true
+   },
+   {
+    "nombre": "antiaéreo",
+    "armas": [
+     "canon_antiaereo"
+    ],
+    "torreta": true
+   },
+   {
+    "nombre": "ametrallador",
+    "armas": [
+     "ametralladora_vehiculo"
+    ],
+    "torreta": true
+   }
+  ],
   "descripcion": "Destructor polaco de construcción británica y muy bien armado. Zarpó hacia Gran Bretaña el 29 de agosto de 1939 con el plan «Pekín» y combatió toda la guerra junto a la Marina Real.",
   "base": "destructor",
   "modelo": "destructor",
@@ -6005,7 +6423,12 @@
  },
  "sherman_v_pl": {
   "inclinacion_frontal": 56,
-  "blindaje_zonas": {"frontal": 51, "lateral": 38, "trasero": 38, "techo": 19},
+  "blindaje_zonas": {
+   "frontal": 51,
+   "lateral": 38,
+   "trasero": 38,
+   "techo": 19
+  },
   "masa": 30300,
   "nombre": "Sherman V",
   "categoria": "tierra",
@@ -6077,7 +6500,12 @@
  },
  "panzer_ii": {
   "inclinacion_frontal": 20,
-  "blindaje_zonas": {"frontal": 15, "lateral": 15, "trasero": 15, "techo": 10},
+  "blindaje_zonas": {
+   "frontal": 15,
+   "lateral": 15,
+   "trasero": 15,
+   "techo": 10
+  },
   "masa": 8900,
   "nombre": "Panzer II",
   "categoria": "tierra",
@@ -6118,7 +6546,12 @@
  },
  "panzer_38t": {
   "inclinacion_frontal": 15,
-  "blindaje_zonas": {"frontal": 25, "lateral": 15, "trasero": 15, "techo": 10},
+  "blindaje_zonas": {
+   "frontal": 25,
+   "lateral": 15,
+   "trasero": 15,
+   "techo": 10
+  },
   "masa": 9700,
   "nombre": "Panzer 38(t)",
   "categoria": "tierra",
@@ -6159,7 +6592,12 @@
  },
  "sdkfz_231": {
   "inclinacion_frontal": 35,
-  "blindaje_zonas": {"frontal": 15, "lateral": 8, "trasero": 8, "techo": 5},
+  "blindaje_zonas": {
+   "frontal": 15,
+   "lateral": 8,
+   "trasero": 8,
+   "techo": 5
+  },
   "masa": 8300,
   "nombre": "Autoblindado pesado Sd.Kfz. 231 de ocho ruedas",
   "categoria": "tierra",
@@ -6480,7 +6918,12 @@
  },
  "cv35_cn": {
   "inclinacion_frontal": 20,
-  "blindaje_zonas": {"frontal": 14, "lateral": 9, "trasero": 9, "techo": 6},
+  "blindaje_zonas": {
+   "frontal": 14,
+   "lateral": 9,
+   "trasero": 9,
+   "techo": 6
+  },
   "masa": 3200,
   "nombre": "Tanqueta CV-35",
   "categoria": "tierra",
@@ -6519,7 +6962,12 @@
  },
  "vickers_6t": {
   "inclinacion_frontal": 10,
-  "blindaje_zonas": {"frontal": 13, "lateral": 13, "trasero": 13, "techo": 5},
+  "blindaje_zonas": {
+   "frontal": 13,
+   "lateral": 13,
+   "trasero": 13,
+   "techo": 5
+  },
   "masa": 7300,
   "nombre": "Carro Vickers de seis toneladas",
   "categoria": "tierra",
@@ -6560,7 +7008,12 @@
  },
  "t26_cn": {
   "inclinacion_frontal": 10,
-  "blindaje_zonas": {"frontal": 15, "lateral": 15, "trasero": 15, "techo": 6},
+  "blindaje_zonas": {
+   "frontal": 15,
+   "lateral": 15,
+   "trasero": 15,
+   "techo": 6
+  },
   "masa": 9400,
   "nombre": "Carro T-26",
   "categoria": "tierra",
@@ -6808,7 +7261,12 @@
  },
  "m3a3_stuart_cn": {
   "inclinacion_frontal": 48,
-  "blindaje_zonas": {"frontal": 38, "lateral": 25, "trasero": 25, "techo": 13},
+  "blindaje_zonas": {
+   "frontal": 38,
+   "lateral": 25,
+   "trasero": 25,
+   "techo": 13
+  },
   "masa": 14700,
   "nombre": "Carro M3A3 Stuart",
   "categoria": "tierra",
@@ -7616,7 +8074,31 @@
   "reaparicion": 120,
   "motor": "motor_buque",
   "calado": 4,
-  "asientos": [{"nombre": "capitán", "armas": ["canon_naval", "carga_profundidad"], "torreta": true, "protegido": true}, {"nombre": "antiaéreo", "armas": ["canon_antiaereo"], "torreta": true}, {"nombre": "ametrallador", "armas": ["ametralladora_vehiculo"], "torreta": true}],
+  "asientos": [
+   {
+    "nombre": "capitán",
+    "armas": [
+     "canon_naval",
+     "carga_profundidad"
+    ],
+    "torreta": true,
+    "protegido": true
+   },
+   {
+    "nombre": "antiaéreo",
+    "armas": [
+     "canon_antiaereo"
+    ],
+    "torreta": true
+   },
+   {
+    "nombre": "ametrallador",
+    "armas": [
+     "ametralladora_vehiculo"
+    ],
+    "torreta": true
+   }
+  ],
   "descripcion": "Gemelo del Błyskawica, uno de los destructores más armados de su tiempo. Bombardeaba la costa del Rombaksfjord, en Narvik, cuando lo hundieron dos bombas de un He 111 el 4 de mayo de 1940: murieron 59 marineros.",
   "base": "destructor",
   "modelo": "destructor",
@@ -7925,5 +8407,69 @@
   "base": "submarino",
   "nacion": "polonia_oeste",
   "desde": "1941-01-19"
+ },
+ "me262": {
+  "nombre": "Messerschmitt Me 262",
+  "categoria": "aire",
+  "locomocion": "aire",
+  "vida": 260,
+  "blindaje": 0,
+  "velocidad_max": 200,
+  "velocidad_min": 58,
+  "despegue": 66,
+  "aceleracion": 9,
+  "giro": 40,
+  "radio": 6,
+  "alto": 4,
+  "reaparicion": 120,
+  "motor": "motor_reaccion",
+  "techo": 1500,
+  "asientos": [
+   {
+    "nombre": "piloto",
+    "armas": [
+     "mk108",
+     "r4m"
+    ],
+    "protegido": true
+   }
+  ],
+  "descripcion": "El primer caza a reacción de la guerra, desde octubre de 1944: más rápido que nadie, pero lento al acelerar e indefenso al despegar y al aterrizar.",
+  "base": "caza",
+  "modelo": "reactor",
+  "nacion": "alemania",
+  "desde": "1944-10-03"
+ },
+ "me262a2": {
+  "nombre": "Messerschmitt Me 262 A-2 Sturmvogel",
+  "categoria": "aire",
+  "locomocion": "aire",
+  "vida": 260,
+  "blindaje": 0,
+  "velocidad_max": 185,
+  "velocidad_min": 58,
+  "despegue": 66,
+  "aceleracion": 9,
+  "giro": 40,
+  "radio": 6,
+  "alto": 4,
+  "reaparicion": 120,
+  "motor": "motor_reaccion",
+  "techo": 1500,
+  "asientos": [
+   {
+    "nombre": "piloto",
+    "armas": [
+     "mk108",
+     "bomba_caza"
+    ],
+    "protegido": true
+   }
+  ],
+  "descripcion": "El Me 262 bombardero, con dos bombas de 250 kilos y menos velocidad.",
+  "base": "bombardero",
+  "modelo": "reactor",
+  "nacion": "alemania",
+  "desde": "1944-10-03"
  }
 }

@@ -64,6 +64,386 @@
    "tickets": 20,
    "objetivo": false,
    "tickets_fraccion": 0.1
+  },
+  "pasada": {
+   "nombre": "Pasada de cazabombarderos",
+   "descripcion": "Dos aviones cruzan sobre el punto desde el lado de tu base: ametrallan y sueltan cohetes, bombas o napalm, según el ejército. La carga cae a lo largo de la pasada: no la pidas a menos de 60 metros de los tuyos.",
+   "coste": 140,
+   "recarga": 210,
+   "retraso": 12,
+   "objetivo": true,
+   "desde": "1943-01-01",
+   "aviones": {
+    "eeuu": [
+     {
+      "nombre": "P-47 Thunderbolt",
+      "desde": "1943-11-01",
+      "arma": "bomba_caza",
+      "carga": "bombas",
+      "motor": "motor_caza_radial",
+      "velocidad": 150,
+      "proyectiles": 2,
+      "largo": 26,
+      "dispersion": 14
+     }
+    ],
+    "usmc": [
+     {
+      "nombre": "F4U Corsair",
+      "desde": "1943-02-12",
+      "arma": "bomba_caza",
+      "carga": "bombas",
+      "motor": "motor_caza_radial",
+      "velocidad": 150,
+      "proyectiles": 2,
+      "largo": 26,
+      "dispersion": 14
+     },
+     {
+      "nombre": "F4U Corsair",
+      "desde": "1944-09-15",
+      "arma": "napalm",
+      "carga": "napalm",
+      "motor": "motor_caza_radial",
+      "velocidad": 150,
+      "proyectiles": 2,
+      "largo": 44,
+      "dispersion": 9
+     }
+    ],
+    "reino_unido": [
+     {
+      "nombre": "Hawker Typhoon",
+      "desde": "1943-10-25",
+      "arma": "cohetes_aire",
+      "carga": "cohetes",
+      "motor": "motor_caza",
+      "velocidad": 150,
+      "proyectiles": 8,
+      "largo": 55,
+      "dispersion": 16
+     }
+    ],
+    "polonia_oeste": [
+     {
+      "nombre": "Hawker Typhoon",
+      "desde": "1943-10-25",
+      "arma": "cohetes_aire",
+      "carga": "cohetes",
+      "motor": "motor_caza",
+      "velocidad": 150,
+      "proyectiles": 8,
+      "largo": 55,
+      "dispersion": 16
+     }
+    ],
+    "urss": [
+     {
+      "nombre": "Ilyushin Il-2",
+      "desde": "1943-01-01",
+      "arma": "bomba_caza",
+      "carga": "bombas",
+      "motor": "motor_bombardero",
+      "velocidad": 105,
+      "altura": 45,
+      "proyectiles": 4,
+      "largo": 48,
+      "dispersion": 13
+     }
+    ],
+    "polonia_este": [
+     {
+      "nombre": "Ilyushin Il-2",
+      "desde": "1943-01-01",
+      "arma": "bomba_caza",
+      "carga": "bombas",
+      "motor": "motor_bombardero",
+      "velocidad": 105,
+      "altura": 45,
+      "proyectiles": 4,
+      "largo": 48,
+      "dispersion": 13
+     }
+    ],
+    "alemania": [
+     {
+      "nombre": "Junkers Ju 87 Stuka",
+      "desde": "1943-01-01",
+      "arma": "bomba_caza",
+      "carga": "bombas",
+      "motor": "motor_bombardero",
+      "velocidad": 110,
+      "cuantos": 2,
+      "proyectiles": 2,
+      "largo": 18,
+      "dispersion": 10
+     },
+     {
+      "nombre": "Focke-Wulf Fw 190 F",
+      "desde": "1944-03-01",
+      "arma": "bomba_caza",
+      "carga": "bombas",
+      "motor": "motor_caza_radial",
+      "velocidad": 145,
+      "proyectiles": 2,
+      "largo": 26,
+      "dispersion": 14
+     }
+    ],
+    "japon": [
+     {
+      "nombre": "Mitsubishi Ki-51",
+      "desde": "1943-01-01",
+      "arma": "bomba_caza",
+      "carga": "bombas",
+      "motor": "motor_caza_radial",
+      "velocidad": 115,
+      "proyectiles": 2,
+      "largo": 26,
+      "dispersion": 14
+     }
+    ],
+    "italia": [
+     {
+      "nombre": "Reggiane Re.2002",
+      "desde": "1943-07-10",
+      "arma": "bomba_caza",
+      "carga": "bombas",
+      "motor": "motor_caza_radial",
+      "velocidad": 135,
+      "hasta": "1943-09-08",
+      "proyectiles": 2,
+      "largo": 26,
+      "dispersion": 14
+     }
+    ],
+    "china": [
+     {
+      "nombre": "Curtiss P-40",
+      "desde": "1943-11-01",
+      "arma": "bomba_caza",
+      "carga": "bombas",
+      "motor": "motor_caza",
+      "velocidad": 140,
+      "proyectiles": 2,
+      "largo": 26,
+      "dispersion": 14
+     }
+    ],
+    "china_x": [
+     {
+      "nombre": "P-51 Mustang",
+      "desde": "1944-01-01",
+      "arma": "bomba_caza",
+      "carga": "bombas",
+      "motor": "motor_caza",
+      "velocidad": 150,
+      "proyectiles": 2,
+      "largo": 26,
+      "dispersion": 14
+     }
+    ],
+    "eeuu_vietnam": [
+     {
+      "nombre": "A-1 Skyraider",
+      "desde": "1964-08-05",
+      "arma": "napalm",
+      "carga": "napalm",
+      "motor": "motor_caza_radial",
+      "velocidad": 105,
+      "proyectiles": 2,
+      "largo": 44,
+      "dispersion": 9
+     },
+     {
+      "nombre": "F-4 Phantom",
+      "desde": "1965-04-10",
+      "arma": "napalm",
+      "carga": "napalm",
+      "motor": "motor_reaccion",
+      "velocidad": 210,
+      "altura": 70,
+      "rafaga": 0,
+      "proyectiles": 2,
+      "largo": 44,
+      "dispersion": 9
+     }
+    ],
+    "usmc_vietnam": [
+     {
+      "nombre": "F-4 Phantom",
+      "desde": "1965-05-11",
+      "arma": "napalm",
+      "carga": "napalm",
+      "motor": "motor_reaccion",
+      "velocidad": 210,
+      "altura": 70,
+      "rafaga": 0,
+      "proyectiles": 2,
+      "largo": 44,
+      "dispersion": 9
+     },
+     {
+      "nombre": "A-4 Skyhawk",
+      "desde": "1965-06-01",
+      "arma": "napalm",
+      "carga": "napalm",
+      "motor": "motor_reaccion",
+      "velocidad": 200,
+      "altura": 60,
+      "proyectiles": 2,
+      "largo": 44,
+      "dispersion": 9
+     }
+    ],
+    "australia_vietnam": [
+     {
+      "nombre": "F-100 Super Sabre",
+      "desde": "1965-06-01",
+      "arma": "napalm",
+      "carga": "napalm",
+      "motor": "motor_reaccion",
+      "velocidad": 200,
+      "altura": 60,
+      "proyectiles": 2,
+      "largo": 44,
+      "dispersion": 9
+     }
+    ],
+    "vietnam_sur": [
+     {
+      "nombre": "A-1 Skyraider",
+      "desde": "1960-09-01",
+      "arma": "napalm",
+      "carga": "napalm",
+      "motor": "motor_caza_radial",
+      "velocidad": 105,
+      "proyectiles": 2,
+      "largo": 44,
+      "dispersion": 9
+     }
+    ],
+    "francia_indochina": [
+     {
+      "nombre": "F8F Bearcat",
+      "desde": "1951-01-01",
+      "arma": "napalm",
+      "carga": "napalm",
+      "motor": "motor_caza_radial",
+      "velocidad": 140,
+      "proyectiles": 2,
+      "largo": 44,
+      "dispersion": 9
+     }
+    ]
+   }
+  },
+  "canonero": {
+   "nombre": "Avión cañonero",
+   "descripcion": "Un avión con ametralladoras de cañones giratorios da vueltas sobre el punto durante 40 segundos y dispara a los enemigos que están al descubierto; bajo techo están a salvo. De noche los alumbra con bengalas y tu equipo los ve. No tira cerca de los tuyos.",
+   "coste": 190,
+   "recarga": 300,
+   "retraso": 14,
+   "duracion": 40,
+   "objetivo": true,
+   "aviones": {
+    "eeuu_vietnam": [
+     {
+      "nombre": "AC-47 Spooky",
+      "desde": "1965-01-01",
+      "motor": "motor_bombardero",
+      "orbita": 330,
+      "altura": 380,
+      "vuelta": 42,
+      "radio": 65
+     },
+     {
+      "nombre": "AC-119 Shadow",
+      "desde": "1969-01-05",
+      "motor": "motor_bombardero",
+      "orbita": 310,
+      "altura": 340,
+      "vuelta": 38,
+      "radio": 70,
+      "sensores": true
+     },
+     {
+      "nombre": "AC-130 Spectre",
+      "desde": "1972-04-01",
+      "motor": "motor_bombardero",
+      "orbita": 380,
+      "altura": 520,
+      "vuelta": 44,
+      "radio": 80,
+      "sensores": true,
+      "grande": "obus_105_aire",
+      "cada_grande": 8
+     }
+    ],
+    "usmc_vietnam": [
+     {
+      "nombre": "AC-47 Spooky",
+      "desde": "1965-01-01",
+      "motor": "motor_bombardero",
+      "orbita": 330,
+      "altura": 380,
+      "vuelta": 42,
+      "radio": 65
+     },
+     {
+      "nombre": "AC-119 Shadow",
+      "desde": "1969-01-05",
+      "motor": "motor_bombardero",
+      "orbita": 310,
+      "altura": 340,
+      "vuelta": 38,
+      "radio": 70,
+      "sensores": true
+     }
+    ],
+    "vietnam_sur": [
+     {
+      "nombre": "AC-47 Spooky",
+      "desde": "1965-01-01",
+      "motor": "motor_bombardero",
+      "orbita": 330,
+      "altura": 380,
+      "vuelta": 42,
+      "radio": 65
+     },
+     {
+      "nombre": "AC-119 Shadow",
+      "desde": "1969-01-05",
+      "motor": "motor_bombardero",
+      "orbita": 310,
+      "altura": 340,
+      "vuelta": 38,
+      "radio": 70,
+      "sensores": true
+     }
+    ],
+    "australia_vietnam": [
+     {
+      "nombre": "AC-47 Spooky",
+      "desde": "1965-01-01",
+      "motor": "motor_bombardero",
+      "orbita": 330,
+      "altura": 380,
+      "vuelta": 42,
+      "radio": 65
+     },
+     {
+      "nombre": "AC-119 Shadow",
+      "desde": "1969-01-05",
+      "motor": "motor_bombardero",
+      "orbita": 310,
+      "altura": 340,
+      "vuelta": 38,
+      "radio": 70,
+      "sensores": true
+     }
+    ]
+   }
   }
  },
  "bots": {
@@ -78,5 +458,45 @@
   "oleada_s": 20,
   "enfriamiento_s": 60,
   "usos": 12
+ },
+ "por_nacion": {
+  "vietnam_norte": {
+   "cohetes_122": {
+    "como": "artilleria",
+    "nombre": "Cohetes de 122 milímetros",
+    "descripcion": "Una salva de cohetes soviéticos desde la selva: ocho, menos precisos que la artillería y más potentes, con un aullido antes de caer.",
+    "coste": 130,
+    "recarga": 200,
+    "retraso": 8,
+    "duracion": 9,
+    "proyectiles": 8,
+    "dispersion": 42,
+    "radio": 12,
+    "daño": 180,
+    "daño_vehiculo": 240,
+    "arma": "explosion_artilleria",
+    "objetivo": true,
+    "desde": "1967-02-01"
+   }
+  },
+  "viet_cong": {
+   "cohetes_122": {
+    "como": "artilleria",
+    "nombre": "Cohetes de 122 milímetros",
+    "descripcion": "Una salva de cohetes soviéticos desde la selva: ocho, menos precisos que la artillería y más potentes, con un aullido antes de caer.",
+    "coste": 130,
+    "recarga": 200,
+    "retraso": 8,
+    "duracion": 9,
+    "proyectiles": 8,
+    "dispersion": 42,
+    "radio": 12,
+    "daño": 180,
+    "daño_vehiculo": 240,
+    "arma": "explosion_artilleria",
+    "objetivo": true,
+    "desde": "1967-02-01"
+   }
+  }
  }
 }

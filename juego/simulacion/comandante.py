@@ -16,21 +16,23 @@ from __future__ import annotations
 import math
 
 from ..mundo import geometria as geo
-from . import armas_sim
+from . import apoyo_aereo, armas_sim
 from .entidades import distancia
 from .frente import ajustes
 
 EQUIPOS = ("A", "B")
-TIPOS = ("artilleria", "humo", "reconocimiento", "suministros", "refuerzos")
+TIPOS = ("artilleria", "humo", "reconocimiento", "suministros", "refuerzos", *apoyo_aereo.TIPOS)
 MAX_CAJAS = 4             # 1.4.9: cajas de suministros que un bando puede tener a la vez en tierra (la más vieja se va)
 
 
-def habilidades_de(nacion: str = "") -> dict:
+def habilidades_de(nacion: str = "", fecha: str = "") -> dict:
 	"""Las habilidades de un ejército (1.4.0, para los mods): las de serie («habilidades») con los cambios de su época
 	(«por_era») y los de su ejército («por_nacion») encima. Un cambio null quita la habilidad; una habilidad nueva dice
 	con «como» qué hace (artilleria, humo, reconocimiento, suministros o refuerzos). «sonido» cambia el sonido que se oye
 	(la salida de la artillería, el avión, la caída de la caja o la llegada de los refuerzos) y «sonido_silbido», el del
 	proyectil que llega."""
+	# 1.4.12: «desde» y «hasta» (AAAA-MM-DD) en una habilidad, y «aviones» por ejército en el apoyo aéreo: quien no tenga
+	# avión en esa fecha no ve la habilidad.
 	c = ajustes("comandante")
 	habs = {k: dict(v) for k, v in (c.get("habilidades") or {}).items() if isinstance(v, dict)}
 	if nacion:
@@ -42,7 +44,17 @@ def habilidades_de(nacion: str = "") -> dict:
 					habs.pop(hid, None)
 				elif isinstance(cambio, dict):
 					habs[hid] = {**habs.get(hid, {}), **cambio}
-	return {k: v for k, v in habs.items() if como(k, v) in TIPOS}
+	out = {}
+	for k, v in habs.items():
+		if como(k, v) not in TIPOS or (fecha and (fecha < str(v.get("desde", "")) or (v.get("hasta") and fecha > str(v["hasta"])))):
+			continue
+		if como(k, v) in apoyo_aereo.TIPOS:
+			avion = apoyo_aereo.variante(v, nacion, fecha)
+			if avion is None:
+				continue
+			v = {**v, "_avion": avion}
+		out[k] = v
+	return out
 
 
 def como(hid: str, h: dict | None) -> str:
@@ -63,6 +75,7 @@ class Mando:
 		self.jefe: dict = {eq: None for eq in EQUIPOS}           # id del jugador humano al mando
 		self.peticiones: list[dict] = []
 		self.efectos: list[dict] = []                            # lo programado: impactos, humo, foto, caja...
+		self.canoneros: list[dict] = []                          # aviones cañoneros dando vueltas (1.4.12)
 		self.cajas: list[dict] = []                              # suministros lanzados que reponen munición
 		self.fotos: dict = {eq: None for eq in EQUIPOS}
 		self.t_bot = {eq: 20.0 for eq in EQUIPOS}
@@ -76,7 +89,7 @@ class Mando:
 		nac = self.sim.nacion(eq) if hasattr(self.sim, "nacion") else ""
 		cache = self.__dict__.setdefault("_habs", {})
 		if (eq, nac) not in cache:
-			cache[(eq, nac)] = habilidades_de(nac)
+			cache[(eq, nac)] = habilidades_de(nac, getattr(self.sim, "fecha", ""))
 		return cache[(eq, nac)]
 
 	def _hid(self, eq: str, tipo: str) -> str:
@@ -130,7 +143,7 @@ class Mando:
 		habs = []
 		for hid, h in self.habs(eq).items():
 			habs.append({"id": hid, "coste": int(h.get("coste", 0)), "falta": max(0, math.ceil(self.listo[eq].get(hid, 0) - self.sim.t)),
-						 "objetivo": bool(h.get("objetivo", True))})
+						 "avion": (h.get("_avion") or {}).get("nombre", ""), "objetivo": bool(h.get("objetivo", True))})
 		foto = self.fotos.get(eq)
 		self.sim.evento("cmd_estado", para=s.id, recurso=int(self.recursos[eq]), maximo=int(self.c.get("recurso", {}).get("maximo", 300)),
 						jefe=self.es_jefe(s), habilidades=habs, foto=foto)
@@ -212,6 +225,8 @@ class Mando:
 			except Exception:
 				from ..nucleo import registro
 				registro.log("frente").exception("Fallo en un efecto del comandante")
+		if self.canoneros:
+			apoyo_aereo.paso_canoneros(self)
 		if sim.ticks % 60 == 0 and self.cajas:
 			self._cajas()
 		if self.f.op.get("comandante_bots", True):
@@ -233,7 +248,8 @@ class Mando:
 		self.listo[eq][hid] = sim.t + float(h.get("recarga", 60))
 		retraso = float(h.get("retraso", 0)) + float(p.get("retraso_extra", 0.0))
 		pos = [round(p["x"], 1), round(p["y"], 1), round(sim.mapa.altura(p["x"], p["y"]), 1)]
-		self.f.a_equipo(eq, "cmd_confirmado", habilidad=hid, retraso=retraso, pos=pos, quien=s.id, nombre=s.nombre)
+		self.f.a_equipo(eq, "cmd_confirmado", habilidad=hid, retraso=retraso, pos=pos, quien=s.id, nombre=s.nombre,
+						avion=(h.get("_avion") or {}).get("nombre", ""))
 		base = {"hab": hid, "equipo": eq, "sid": s.id, "pos": pos}
 		if tipo == "artilleria":
 			from . import datos
@@ -251,6 +267,8 @@ class Mando:
 				self.efectos.append(dict(base, t=t - silbido, tipo="silbido", pos=[round(x, 1), round(y, 1), round(z, 1)]))
 				self.efectos.append(dict(base, t=t, tipo="impacto", pos=[x, y, z]))
 			self.efectos.append(dict(base, t=sim.t + max(0.0, retraso - 3), tipo="salida"))
+		elif tipo in apoyo_aereo.TIPOS:
+			apoyo_aereo.programar(self, dict(base, tipo_apoyo=tipo), h, retraso)
 		elif tipo == "refuerzos":
 			# Como mucho «tickets», y nunca más de una fracción de los tickets de la partida (en partidas cortas, pocos).
 			n = max(1, min(int(h.get("tickets", 20)), round(float(sim.opciones.get("tickets", 200)) * float(h.get("tickets_fraccion", 0.1)))))
@@ -272,6 +290,8 @@ class Mando:
 		sim = self.sim
 		h = self.habs(e["equipo"]).get(e["hab"], {})
 		tipo = e["tipo"]
+		if apoyo_aereo.efecto(self, e, h):
+			return
 		if tipo == "salida":
 			sim.evento("cmd_salida", equipo=e["equipo"], pos=e["pos"], **self._sonido(h))
 		elif tipo == "silbido":
@@ -364,7 +384,8 @@ class Mando:
 			return
 		# Artillería sobre un grupo de enemigos que el equipo ve de verdad.
 		vistos = [o for o in sim.soldados.values() if o.vivo and o.equipo == otro and sim.detectado(eq, o.id)]
-		if puede("artilleria") and vistos:
+		clase = next((k for k in ("pasada", "canonero") if puede(k) and sim.rng.random() < 0.5), "artilleria")
+		if puede(clase) and vistos:
 			rg = float(cb.get("radio_grupo", 30))
 			mejor = max(vistos, key=lambda o: sum(1 for q in vistos if distancia(q.pos, o.pos) < rg))
 			n = sum(1 for q in vistos if distancia(q.pos, mejor.pos) < rg)
@@ -372,9 +393,11 @@ class Mando:
 			# artillería. El error y el retardo de la batería salen del nivel de dificultad (juego/ia/doctrina.py).
 			doc = getattr(getattr(sim, "ia", None), "doctrina", None)
 			seguridad = max(rg * 1.5, doc.distancia_seguridad(eq)) if doc is not None else rg * 1.5
+			if clase == "pasada":
+				seguridad = max(seguridad, 60.0)         # la carga cae a lo largo de la pasada
 			propios = sum(1 for q in sim.soldados.values() if q.vivo and q.equipo == eq and distancia(q.pos, mejor.pos) < seguridad)
 			if n >= int(cb.get("minimo_contactos_artilleria", 3)) and propios == 0:
-				hid = self._hid(eq, "artilleria")
+				hid = self._hid(eq, clase)
 				x, y, extra = mejor.pos[0], mejor.pos[1], 0.0
 				if doc is not None:
 					x, y, extra = doc.ajustar_artilleria(eq, x, y, float(self.habs(eq).get(hid, {}).get("retraso", 0)))

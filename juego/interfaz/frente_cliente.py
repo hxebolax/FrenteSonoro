@@ -8,6 +8,7 @@ conexión es pasar las opciones del jugador a la simulación local.
 from __future__ import annotations
 
 import math
+import time
 
 from ..mundo.mapa import Obstaculo
 from ..nucleo import registro
@@ -117,6 +118,7 @@ class ClienteFrente:
 			self._asumir_solo = True              # lo pide el juego, no la persona: si no hay comandante en este modo, en silencio
 			self.j.acciones.append("cmd_asumir")
 		self._sonar_cajas()
+		self._acabar_vuelos()
 
 	PERIODO_CAJA = 3.0                       # cada cuántos segundos suena una caja de suministros
 	CAJA_SUENA_SOLA = 90.0                   # los primeros segundos en tierra suena siempre; luego, si la baliza va a ella
@@ -271,6 +273,82 @@ class ClienteFrente:
 
 	def _ev_cmd_avion(self, e):
 		self._sonar(e.get("sonido") or "avion_reconocimiento", e.get("pos"), 1.0, ref=150.0, maximo=4000.0)
+
+	# 1.4.12: el apoyo aéreo. Los aviones se oyen venir, cruzar y marcharse; el cañonero da vueltas y se le oye tirar.
+	def _ev_cmd_pasada(self, e):
+		x0, y0, z0 = e["desde"]
+		cx, cy, cz = e["centro"]
+		vel = float(e.get("vel", 130))
+		largo = math.dist((x0, y0, z0), (cx, cy, cz)) or 1.0
+		u = ((cx - x0) / largo, (cy - y0) / largo, (cz - z0) / largo)
+
+		def donde(dt):
+			d = vel * dt
+			if d <= largo:
+				return (x0 + u[0] * d, y0 + u[1] * d, z0 + u[2] * d)
+			return (cx + u[0] * (d - largo), cy + u[1] * (d - largo), cz + (d - largo) * 0.22)       # sale trepando
+		self._volar(e.get("motor", "motor_caza"), donde, 2 * largo / vel, vol=1.0, ref=70.0)
+		if e.get("n", 0) == 0:
+			mio = e.get("equipo") == self.mi_equipo()
+			if mio:
+				self.voz.aviso(tr("Entran los {a}: {d}.").format(a=e.get("avion", ""), d=self._rel(e.get("pos"))), 2, 6)
+			if self._dist(e.get("pos")) < 90 and (self.j.yo or {}).get("vivo"):
+				self.j.decir_aviso("cmd_cuerpo", tr("¡Ataque aéreo encima! ¡Cuerpo a tierra!"), 4.0, 4, True)
+
+	def _ev_cmd_ametralla(self, e):
+		self._sonar(e.get("sonido") or "disparo_avion", [e["pos"][0], e["pos"][1], e["pos"][2] + 50], 0.9, ref=40.0, maximo=1500.0)
+		self._sonar("impacto_tierra", e.get("pos"), 0.8, ref=6.0, maximo=200.0)
+
+	def _ev_cmd_canonero(self, e):
+		px, py, pz = e["pos"]
+		radio, alto, vuelta = float(e.get("radio", 330)), float(e.get("altura", 420)), float(e.get("vuelta", 40))
+		fase = self.j.t % 1.0 * math.tau
+
+		def donde(dt):
+			a = fase - math.tau * dt / vuelta             # a la izquierda: en contra de las agujas del reloj, visto desde arriba
+			r = radio + max(0.0, 8.0 - dt) * 120.0        # llega desde lejos en los primeros segundos
+			return (px + math.sin(a) * r, py + math.cos(a) * r, pz + alto)
+		self.canonero = donde
+		self.t_canonero = time.monotonic()
+		self._volar(e.get("motor", "motor_bombardero"), donde, float(e.get("duracion", 40)) + 10.0, vol=0.9, ref=130.0)
+		if e.get("equipo") == self.mi_equipo():
+			self.voz.aviso(tr("{a} sobre la zona, {d}: da vueltas {s} segundos y dispara a lo que vea al descubierto.").format(
+				a=e.get("avion", ""), d=self._rel(e.get("pos")), s=int(e.get("duracion", 40))), 2, 8)
+		elif self._dist(e.get("pos")) < 150:
+			self.voz.aviso(tr("¡Avión cañonero encima! ¡Ponte a cubierto bajo techo!"), 3, 6)
+
+	def _ev_cmd_canonero_fuego(self, e):
+		avion = self.canonero(time.monotonic() - self.t_canonero) if self.__dict__.get("canonero") else None
+		arma = e.get("arma", "minigun")
+		clave = "canonero_rafaga" if arma == "minigun" else "canonero_40" if "40" in arma else "canonero_105"
+		self._sonar(clave, avion or e.get("pos"), 1.0, ref=170.0, maximo=5000.0)
+		if arma == "minigun":
+			self._sonar("impacto_tierra", e.get("pos"), 1.0, ref=10.0, maximo=300.0)
+
+	def _ev_cmd_canonero_fin(self, e):
+		if e.get("equipo") == self.mi_equipo():
+			self.voz.aviso(tr("El avión cañonero se retira."), 1, 6)
+
+	def _volar(self, clave: str, donde, dur: float, vol: float, ref: float) -> None:
+		"""El motor de un avión que sigue la función «donde(segundos)» y se para al acabar."""
+		motor = self.j.audio.motor
+		if not hasattr(motor, "sonidos"):
+			return
+		h = motor.reproducir(self.j.audio.banco.clave(clave), donde(0.0), "vehiculos", vol, 1.0, bucle=True, ref=ref, maximo=5000.0)
+		s = motor.sonidos.get(h) if h is not None else None
+		if s is None:
+			return
+		t0 = time.monotonic()
+		s.seguir = lambda: donde(time.monotonic() - t0)
+		self.__dict__.setdefault("_vuelos", []).append((h, t0 + dur))
+
+	def _acabar_vuelos(self) -> None:
+		vuelos = self.__dict__.get("_vuelos")
+		if vuelos:
+			ahora = time.monotonic()
+			for h, fin in [v for v in vuelos if v[1] <= ahora]:
+				self.j.audio.motor.parar(h)
+			self._vuelos = [v for v in vuelos if v[1] > ahora]
 
 	def _ev_cmd_foto(self, e):
 		self.foto = e.get("foto")

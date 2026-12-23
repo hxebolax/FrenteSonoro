@@ -363,7 +363,7 @@ class Simulacion:
 				return False                                 # espera la oleada del punto de reunión
 		if principal:
 			s.principal = principal
-		if s.principal not in datos.principales(s.clase, self.nacion_de(s)):
+		if s.principal not in datos.principales(s.clase, self.nacion_de(s), self.fecha):
 			s.principal = ""
 		s.ranuras = ranuras_de_clase(s.clase, s.principal, self.nacion_de(s), self.fecha)
 		s.arma_actual = 0

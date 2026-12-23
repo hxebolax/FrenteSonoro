@@ -42,6 +42,8 @@ class MenuComandante(Menu):
 				texto = tr("{n}: faltan {s} segundos, {c} puntos").format(n=nombre_habilidad(hid, nac), s=h["falta"], c=h["coste"])
 			else:
 				texto = tr("{n}: lista, {c} puntos").format(n=nombre_habilidad(hid, nac), c=h["coste"])
+			if h.get("avion"):
+				texto += ", " + tr(h["avion"])
 			ops.append(Opcion(texto, lambda h=h: self._elegir(h), tr(habilidad(hid, nac).get("descripcion", ""))))
 		if self.juego.frente.foto:
 			ops.append(Opcion(tr("Última foto de reconocimiento"), self.juego.frente.decir_foto))
