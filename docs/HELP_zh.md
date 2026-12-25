@@ -4,7 +4,7 @@
 
 ## 1.4.12 主要内容
 
-目录已补全本版本的界面文本：大西洋海战、存档、作弊、空中支援、掩体与潜水、“一页看懂基本操作”以及连接检查。只存在于战役中的地图现在也会被提取。已包含对中文的完整审校（拉取请求 21）。
+目录已补全本版本的界面文本：大西洋海战、存档、作弊、空中支援、掩体与潜水、“一页看懂基本操作”以及连接检查。只存在于战役中的地图现在也会被提取。已包含对中文的全面审校（拉取请求 21 及 1.4.12 续校）。
 
 ## 1.4.11 主要内容
 
@@ -82,8 +82,8 @@
 5. `data/mods/resistencia` 的旁白里混入“Filas Grises”标签；中文统一为“灰色军团”。华沙下水道段落的 `túnel`、`boca de la alcantarilla` 统一译作“下水道”“下水道口”，玛格达 `disparar contra la puerta` 译作“朝大门开枪”而不是“开炮”。
 6. 基础地图、模组地图里未经 `tr()` 显示的村镇名、旗帜名、区域名、目标区域、军衔表、模组菜单、战役人物名、音乐元数据等已全部进入目录并经 `tr()` 显示。
 7. 模组地图曾缺失的旗帜/村镇/区域/队伍名已补齐；`data/mods/resistencia/datos/naciones.json` 的 `res_partisanos` 改为 `partisanos`；`data/mods/filipinas/datos/glosario.json` 的 `USAFFE` 补全中文术语“美国远东陆军”。
-8. 1.4.11 新词条中：`Montaje cuádruple M45` 与相关说明统一为“M45 四联装枪架”；`sidecar` 统一为“挎斗摩托车／挎斗机枪手”；`torreta eléctrica` 指电动枪架，不作“炮塔”；`escuadra` 统一为“小队”，不写“班”；`tubo` 在潜艇语境为“鱼雷发射管”；驱逐舰的 `popa` 为“舰尾”，潜艇为“艇首／艇尾”。
-9. 潜艇与舰名采用通行中文译名：`Gato` 级“小鲨鱼级”，`HMS Upholder`“支持者”号，`ORP Orzeł`“鹰”号，`ORP Sokół`“隼”号，`ORP Grom`“雷霆”号。
+8. 1.4.11 新词条中：`Montaje cuádruple M45` 与相关说明统一为“M45 四联装枪架”；`sidecar` 统一为“挎斗摩托车／挎斗机枪手”；`torreta eléctrica` 指电动枪架，不作“炮塔”；`escuadra` 统一为“小队”，不写“班”；`tubo` 在潜艇语境为“鱼雷发射管”；驱逐舰的 `popa` 为“舰艉”，潜艇为“艇艏／艇艉”。
+9. 潜艇与舰名采用通行中文译名：`Gato` 级“加托级”，`HMS Upholder`“支持者”号，`ORP Orzeł`“鹰”号，`ORP Sokół`“隼”号，`ORP Grom`“雷霆”号。
 10. 波兰战役：`10.º Regimiento de Cazadores Montados` / `10.º de Cazadores a Caballo` 统一为“第10骑马步枪团”；`La colina Działek` 译“贾韦克山”；`Maczuga` 音译“马楚加”并注明意为“狼牙棒”。
 11. 人物绰号按音译加说明：伊雷娜·“克罗普卡”（小圆点）；其他外文姓名与绰号不按词义翻译。
 12. 中文文档统一：`Lagarde` 作“拉加尔德”（不写“拉加德”）；`private missions` 作“列兵任务”（不写“普通士兵任务”）；宝马 R75 作“挎斗摩托车”；`-` 键作“连字符”；`M45` 作“四联装枪架”。

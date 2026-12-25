@@ -16,10 +16,10 @@
     "Ametralladora Maxim belga": "比利时马克沁机枪",
     "Ametralladora Vickers K": "维克斯K机枪",
     "Ametralladora de avión de tambor, rapidísima, que los paracaidistas y los comandos montaban en sus jeeps.": "弹鼓供弹的航空机枪，射速极快，伞兵和突击队把它装在吉普车上。",
-    "Ametralladora pesada refrigerada por agua, la de las casamatas y los bloques del fuerte.": "水冷重机枪，堡垒暗堡和战斗块里的那种。",
+    "Ametralladora pesada refrigerada por agua, la de las casamatas y los bloques del fuerte.": "水冷重机枪，堡垒暗堡和工事里的那种。",
     "Antes del salto: sol menor, caja suave y un tema de trompa sobre cuerdas, como hombres que repasan el mapa en silencio.": "跳伞前：G小调、轻柔小鼓和弦乐上的圆号主题，像士兵默默复习地图。",
     "Armas nuevas del mod «Alas y seda». Cada una parte de un arma de serie parecida («base» es su familia) y cambia lo que la distingue.": "“翅膀与丝绸”模组的新武器。每件都以相似的原有武器为基础（“base”是它的家族），再修改区别。",
-    "Bloque de entrada": "入口战斗块",
+    "Bloque de entrada": "入口碉堡",
     "Bosque de Diersfordt": "迪尔斯福特森林",
     "Bote de asalto plegable": "折叠突击舟",
     "Bote de lona y contrachapado de los zapadores. El 20 de septiembre de 1944 los paracaidistas de la 82.ª cruzaron el Waal en veintiséis de ellos, remando con las culatas bajo el fuego.": "工兵的帆布胶合板舟。1944年9月20日，第82空降师伞兵乘二十六艘这样的舟强渡瓦尔河，在火力下用枪托划水。",
@@ -136,7 +136,7 @@
     "Un planeador en vuelo: sin motor, solo el viento sobre la lona y la madera contrachapada, que cruje.": "飞行中的滑翔机：没有发动机，只有风掠过帆布和吱嘎作响的胶合板。",
     "Un planeador que toma tierra a lo bruto: patines que rozan el suelo, madera que se astilla y el golpe final.": "滑翔机粗暴着陆：滑橇擦地、木材碎裂，最后重重一撞。",
     "Una MG 34 sobre trípode tras un parapeto de piedras.": "石砌胸墙后三脚架上的MG 34。",
-    "Una bolsa de tela que cada paracaidista llenaba de explosivo plástico y una espoleta que estalla casi al tocar el suelo: devastadora contra hombres y carros ligeros, pero pesada y de poco alcance.": "每名伞兵都装满塑性炸药的布袋，引信几乎一落地就爆炸：对人员和轻型坦克毁灭性，但重且射程短。",
+    "Una bolsa de tela que cada paracaidista llenaba de explosivo plástico y una espoleta que estalla casi al tocar el suelo: devastadora contra hombres y carros ligeros, pero pesada y de poco alcance.": "每名伞兵随身携带的布袋，里面装满塑性炸药，引信几乎一落地就爆炸：对人员和轻型坦克杀伤力极大，但又重、扔不远。",
     "Una tronera de hormigón con una Maxim refrigerada por agua.": "混凝土射孔里一挺水冷马克沁。",
     "Varias granadas atadas alrededor de una entera: el recurso de todos los ejércitos contra un vehículo cuando no hay otra cosa.": "几颗手榴弹绑在一颗周围：没有别的办法时，所有军队对付车辆的最后手段。",
     "Vehículos nuevos del mod: aviones de transporte y planeadores con asientos de paracaidista (punto_aparicion), carros aerotransportables y piezas.": "模组的新载具：带伞兵座位（punto_aparicion）的运输机和滑翔机、空运坦克和火炮。",
@@ -250,7 +250,7 @@
     "El prado junto al canal donde aterrizaron los tres primeros planeadores, el primero a menos de cincuenta metros del puente.": "运河旁草地，前三架滑翔机在此降落，第一架距桥不到五十米。",
     "Un puente basculante de acero sobre el canal de Caen. Desde esa noche se llama puente Pegasus, por el emblema de los paracaidistas británicos.": "卡昂运河上的一座钢制开启桥。从那夜起叫飞马桥，得名于英国伞兵徽章。",
     "El café junto al puente. Se dice que fue la primera casa liberada de Francia el Día D.": "桥边咖啡馆。据说它是诺曼底登陆日法国第一座被解放的房子。",
-    "El pueblo donde cayó el grueso de la 6.ª División Aerotransportada, al este del río Orne.": "第6空降师大部降落的村庄，位于奥恩河以东。",
+    "El pueblo donde cayó el grueso de la 6.ª División Aerotransportada, al este del río Orne.": "第6空降师大部降落的村庄，在奥恩河以东。",
     "Las estacas de Rommel": "隆美尔的芦笋",
     "Un prado lleno de postes clavados para romper los planeadores al aterrizar. Los soldados los llamaban los espárragos de Rommel.": "一片插满木桩的草地，用来在滑翔机着陆时撞毁它们。士兵称之为隆美尔的芦笋。",
     "El champán escondido": "藏起来的香槟",
@@ -290,6 +290,6 @@
     "Sargento Frank Lyle": "中士弗兰克·莱尔",
     "Paracaidistas": "伞兵",
     "Paracaidistas alemanes (1940-1941)": "德国伞兵（1940—1941）",
-    "Los Fallschirmjäger de Eben-Emael y de Creta, en 1940 y 1941: saltan con el subfusil MP 40 y la pistola, y recogen fusiles Kar 98k y ametralladoras MG 34 de los contenedores. Todavía no tienen el fusil automático FG 42 ni el Panzerfaust, que llegaron en 1943: contra los carros, el fusil antitanque PzB 39. Aviones Ju 52, planeadores DFS 230 y la moto oruga Kettenkrad, que se estrenó en Creta.": "1940年和1941年埃本-埃美尔和克里特岛的德国伞兵：他们带着MP 40冲锋枪和手枪跳伞，再从空投箱中取出Kar 98k步枪和MG 34机枪。他们还没有FG 42自动步枪和铁拳，这两种武器1943年才出现：对付坦克用的是PzB 39反坦克步枪。Ju 52运输机、DFS 230滑翔机，以及在克里特岛首次亮相的Kettenkrad履带摩托。"
+    "Los Fallschirmjäger de Eben-Emael y de Creta, en 1940 y 1941: saltan con el subfusil MP 40 y la pistola, y recogen fusiles Kar 98k y ametralladoras MG 34 de los contenedores. Todavía no tienen el fusil automático FG 42 ni el Panzerfaust, que llegaron en 1943: contra los carros, el fusil antitanque PzB 39. Aviones Ju 52, planeadores DFS 230 y la moto oruga Kettenkrad, que se estrenó en Creta.": "1940年和1941年埃本-埃马尔和克里特岛的德国伞兵：他们带着MP 40冲锋枪和手枪跳伞，再从空投箱中取出Kar 98k步枪和MG 34机枪。他们还没有FG 42自动步枪和铁拳，这两种武器1943年才出现：对付坦克用的是PzB 39反坦克步枪。Ju 52运输机、DFS 230滑翔机，以及在克里特岛首次亮相的Kettenkrad履带摩托。"
   }
 }

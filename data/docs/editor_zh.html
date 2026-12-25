@@ -64,7 +64,7 @@ kbd { font-family: inherit; font-weight: bold; }
 <p>标识符（武器、兵种、车辆、声音、语句、声音包）只能使用不带重音的小写字母、数字和下划线，例如“fusil_largo”。</p>
 <h3>武器</h3>
 <ul>
-<li><strong>新武器</strong>：标识符、名称、家族（base）、军队（国家）和射击模式。<ul> <li><strong>家族</strong>是它所源自的通用武器：步枪、卡宾枪、冲锋枪、机枪、迫击炮、火焰喷射器、霰弹枪……会复制它的全部数值，并把“base”设为它。每支军队用自己的武器替代通用武器。选择“无”可创建新的通用武器。“base”只能填家族，不能填具体武器，也不能填它自己：李-恩菲尔德填“fusil”，而不是“lee_enfield_no4”。数值在创建武器时复制；之后更改“base”不会再次复制。</li>
+<li><strong>新武器</strong>：标识符、名称、家族（base）、军队（国家）和射击模式。<ul> <li><strong>家族</strong>是它所源自的通用武器：步枪、卡宾枪、冲锋枪、机枪、迫击炮、火焰喷射器、霰弹枪……会复制它的全部数值，并把“base”设为它。每支军队用自己的武器替代通用武器。选择“无”可创建新的通用武器。“base”只能填武器家族，不能填具体武器，也不能填它自身：李-恩菲尔德填“fusil”，而不是“lee_enfield_no4”。数值在创建武器时复制；之后再改“base”不会重新复制数值。</li>
 <li><strong>国家</strong>是它所属的军队（仅供参考）。</li>
 <li>有十二种模式：子弹、投射物、投掷、放置、工具、观察、近身（刀和打击）、炸药（放置后引爆）、火焰（火焰喷射器）、迫击炮（抛物线射击）、鱼雷（潜艇的鱼雷，贴着水面航行）和 carga_profundidad（驱逐舰的深水炸弹，在水下爆炸）。选择家族后，“家族的那件”使用家族的武器；没有家族时，复制同模式的一件武器。</li>
 </ul></li>
@@ -207,7 +207,7 @@ kbd { font-family: inherit; font-weight: bold; }
 <li><strong>试听</strong>（<kbd>Alt+E</kbd>，或在列表中按<kbd>回车</kbd>）：播放包内的版本，包内没有则播放自带版本。<strong>试听自带版本</strong>（<kbd>Alt+R</kbd>）和<strong>停止</strong>（<kbd>Alt+D</kbd>）。</li>
 <li><strong>添加或替换</strong>（<kbd>Alt+A</kbd>）：选择声音文件，按该键的名称复制进包，替换原有文件。</li>
 <li><strong>添加变体</strong>（<kbd>Alt+V</kbd>）：作为该键的又一个版本复制进去。</li>
-<li><strong>某件武器的专属声音</strong>（<kbd>Alt+P</kbd>）：依次询问武器、声音（枪栓、装填、弹夹打空或枪声）和文件，只用于该武器。</li>
+<li><strong>某件武器的专属声音</strong>（<kbd>Alt+P</kbd>）：依次询问武器、声音（枪机、装填、弹匣打空或射击声）和文件，仅对该武器生效。</li>
 <li><strong>从包中移除</strong>（<kbd>Alt+Q</kbd>）：从磁盘删除包内该键的文件。会要求确认。</li>
 <li><strong>摘要</strong>（<kbd>Alt+N</kbd>）：报告包内有哪些、缺哪些，以及不对应任何键的文件。</li>
 </ul>
@@ -328,7 +328,7 @@ kbd { font-family: inherit; font-weight: bold; }
 <p>菜单用<kbd>Alt</kbd>加字母打开：A 文件、E 编辑、N 新建、H 工具、S 声音、Y 帮助。</p>
 
 <h2>模组</h2>
-<p>模组在不改动自带内容的情况下扩展游戏。它位于 <strong>data\mods\标识符</strong>，包含：</p>
+<p>模组在不改动自带内容的情况下扩展游戏。它放在 <strong>data\mods\标识符</strong> 中，包含：</p>
 <ul>
 <li><strong>mod.json</strong>，信息表：id（文件夹名）、nombre、autor、version、descripcion、licencia、activo_por_defecto（是/否）、requiere_version（如 1.3.0）和 musica（sumar 叠加或 sustituir 替换）。</li>
 <li><strong>LEEME.txt</strong>：在游戏“模组”菜单中阅读的内容。</li>
