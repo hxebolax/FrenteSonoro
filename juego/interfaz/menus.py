@@ -363,7 +363,7 @@ class EntradaTexto(Pantalla):
 		extra = ""
 		mando = getattr(self.app, "mando", None)
 		if mando is not None and getattr(mando, "activo", False):
-			extra = " " + tr("Con el mando: cruceta arriba y abajo eligen la letra, derecha la escribe, izquierda borra, A acepta.")
+			extra = " " + mando.con_nombres(tr("Con el mando: cruceta arriba y abajo eligen la letra, derecha la escribe, izquierda borra, {a} acepta."))
 		self.decir(f"{_txt(self.titulo)}. {actual} " + tr("Escribe y pulsa Intro. Escape cancela.") + extra)
 
 	def al_salir(self) -> None:
@@ -400,8 +400,8 @@ class EntradaTexto(Pantalla):
 			self.tecla(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_BACKSPACE, mod=0, unicode=""))
 			return True
 		if k == pygame.K_HOME:
-			self.decir(tr("Con el mando: cruceta arriba y abajo eligen la letra, LB y RB saltan de diez en diez, derecha la escribe, izquierda borra, "
-						  "X lee lo escrito, A acepta y B cancela."))
+			self.decir(self.app.mando.con_nombres(tr("Con el mando: cruceta arriba y abajo eligen la letra, {lb} y {rb} saltan de diez en diez, derecha la escribe, izquierda borra, "
+						  "{x} lee lo escrito, {a} acepta y {b} cancela.")))
 			return True
 		if k == pygame.K_F2:
 			self.decir(self.valor or tr("Vacío."))

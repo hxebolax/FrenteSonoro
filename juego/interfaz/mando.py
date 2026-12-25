@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import math
+import re
 import time
 
 import pygame
@@ -128,6 +129,12 @@ class Mando:
 		if b.startswith(MODIFICADOR + "+"):
 			return tr("{m} y {b}").format(m=tr(NOMBRES[self.tipo()][MODIFICADOR]), b=self.nombre_boton(b[len(MODIFICADOR) + 1:]))
 		return tr(NOMBRES[self.tipo()].get(b, b))
+
+	def con_nombres(self, texto: str) -> str:
+		"""Un texto con huecos de botones ({a}, {b}, {lb}, {back}...) dicho con los nombres que tiene puestos la persona.
+		Los huecos van por la posición del botón, como en Xbox: {a} es el de abajo, {back} es Vista."""
+		txt = texto.format(**{b: self.nombre_boton(b) for b in BOTONES})
+		return re.sub(r"(^|[.!?]\s+)(\w)", lambda m: m.group(1) + m.group(2).upper(), txt)   # «botón Share…» al empezar una frase
 
 	# ------------------------------------------------------------------ asignación
 	def asignacion(self, contexto: str) -> dict:

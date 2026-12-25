@@ -225,8 +225,8 @@ def ayuda_teclas(app, contexto: str) -> None:
 	mando = getattr(app, "mando", None)
 	con_mando = mando is not None and mando.activo
 	if con_mando:
-		lineas.append(tr("Con el mando: palanca izquierda para moverte, palanca derecha para girar y apuntar, gatillo derecho para disparar, "
-						 "gatillo izquierdo para correr. Botón Vista solo: tu estado; Vista y palanca izquierda pulsada: todas las acciones."))
+		lineas.append(mando.con_nombres(tr("Con el mando: palanca izquierda para moverte, palanca derecha para girar y apuntar, gatillo derecho para disparar, "
+						 "gatillo izquierdo para correr. Solo {back}: tu estado; {back} y {l3}: todas las acciones.")))
 	for aid, desc, teclas in tk.lista(contexto):
 		b = mando.botones_de(aid, contexto) if con_mando else ""
 		lineas.append(f"{teclas}: {desc}" + (f". {tr('Mando')}: {b}" if b else ""))
@@ -263,8 +263,8 @@ def menu_acciones(app, juego, ctx: str) -> None:
 		boton = mando.botones_de(a.id, ctx) if mando is not None and mando.activo else ""
 		ayuda = tr("Teclado: {t}.").format(t=tk.texto_teclas(a.id)) + (" " + tr("Mando: {b}.").format(b=boton) if boton else "")
 		ops.append(Opcion(tr(a.descripcion), hacer, ayuda))
-	m = Menu(app, tr("Todas las acciones"), ops, ayuda=tr("Elige una acción y se hace al momento. F1 o el botón Y dice su tecla y su botón. "
-														  "Moverse, girar, apuntar, disparar y correr se hacen con las palancas y los gatillos."))
+	m = Menu(app, tr("Todas las acciones"), ops, ayuda=app.mando.con_nombres(tr("Elige una acción y se hace al momento. F1 o, con el mando, {y} dice su tecla y su botón. "
+														  "Moverse, girar, apuntar, disparar y correr se hacen con las palancas y los gatillos.")))
 	app.poner(m)
 
 
@@ -683,7 +683,7 @@ class ExploradorMapa(Pantalla):
 		elif k == pygame.K_p:
 			self._lugares()
 		elif k == pygame.K_F1:
-			self.decir(_txt_ayuda_explorador())
+			self.decir(self.app.mando.con_nombres(_txt_ayuda_explorador()))
 		elif k == pygame.K_ESCAPE:
 			self.sonar("ui_cancelar")
 			self.cerrar()
@@ -709,4 +709,4 @@ class ExploradorMapa(Pantalla):
 
 
 def _txt_ayuda_explorador() -> str:
-	return tr("Flechas: mover el cursor 25 metros al norte, sur, este u oeste; con Mayúsculas 100 y con Control 5. Inicio: volver a tu posición. D: dónde está el cursor respecto a ti. P: lista de lugares. Intro: poner la baliza en el cursor. Escape: salir. Con el mando: cruceta para mover, LB y RB cambian el paso, X dice dónde está el cursor, Y dos veces abre la lista de lugares, A pone la baliza y B sale.")
+	return tr("Flechas: mover el cursor 25 metros al norte, sur, este u oeste; con Mayúsculas 100 y con Control 5. Inicio: volver a tu posición. D: dónde está el cursor respecto a ti. P: lista de lugares. Intro: poner la baliza en el cursor. Escape: salir. Con el mando: cruceta para mover, {lb} y {rb} cambian el paso, {x} dice dónde está el cursor, {y} dos veces abre la lista de lugares, {a} pone la baliza y {b} sale.")

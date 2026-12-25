@@ -1086,6 +1086,7 @@ class MenuMando(Menu):
 		from .mando import NOMENCLATURAS
 		cfg = app.cfg
 		self.md = app.mando
+		nombres = self.md.con_nombres       # cada vez que se dice, no al abrir: aquí mismo se cambian los nombres
 
 		def casilla(texto, clave, ayuda=""):
 			return Opcion(texto, lambda: cfg.poner(clave, not cfg.obtener(clave)), ayuda, casilla=lambda: bool(cfg.obtener(clave)))
@@ -1121,7 +1122,8 @@ class MenuMando(Menu):
 				   lambda v: cfg.poner("mando.zona_muerta_gatillos", v), tr("Lo que hay que apretar un gatillo antes de que empiece a contar.")),
 			ajuste(tr("Cuánto hay que apretar los gatillos"), [(v / 100, f"{v} %") for v in (10, 25, 50, 75, 90)], cfg.obtener("mando.umbral_gatillo", 0.5),
 				   lambda v: cfg.poner("mando.umbral_gatillo", v), tr("Cuánto hay que apretar el gatillo para disparar o correr. Menos, si te cuesta apretar.")),
-			casilla(tr("Modificador pegajoso: pulsar y soltar Vista activa la segunda capa para el siguiente botón"), "mando.modificador_pegajoso", tr("No hace falta mantener Vista: lo pulsas y lo sueltas y el siguiente botón hace su segunda acción.")),
+			casilla(lambda: nombres(tr("Modificador pegajoso: pulsar y soltar {back} activa la segunda capa para el siguiente botón")), "mando.modificador_pegajoso",
+					lambda: nombres(tr("No hace falta mantener {back}: lo pulsas y lo sueltas y el siguiente botón hace su segunda acción."))),
 			casilla(tr("Aceptar varios mandos a la vez (copiloto)"), "mando.varios_mandos", tr("Otra persona puede ayudarte con un segundo mando a la vez que tú.")),
 			ajuste(tr("Esquema del mando"), [("estandar", tr("estándar")), ("zurdo", tr("zurdo: palancas y gatillos cambiados")),
 											 ("una_mano_izquierda", tr("una mano izquierda: la palanca izquierda anda y gira")),
@@ -1138,17 +1140,17 @@ class MenuMando(Menu):
 			Opcion(tr("Botones a pie"), lambda: app.poner(MenuBotones(app, "pie")), tr("Qué hace cada botón cuando vas a pie. Intro sobre un botón para cambiarlo.")),
 			Opcion(tr("Botones en vehículos"), lambda: app.poner(MenuBotones(app, "vehiculo")), tr("Qué hace cada botón en un vehículo, una torreta o un barco.")),
 			Opcion(tr("Botones pilotando"), lambda: app.poner(MenuBotones(app, "avion")), tr("Qué hace cada botón pilotando un avión o un helicóptero.")),
-			Opcion(tr("Segunda capa: manteniendo Vista o Share"), lambda: app.poner(MenuBotones(app, "segunda")),
-				   tr("La segunda acción de cada botón, que se hace manteniendo Vista o Share: dónde estoy, brújula, banderas, radio...")),
+			Opcion(lambda: nombres(tr("Segunda capa: manteniendo {back}")), lambda: app.poner(MenuBotones(app, "segunda")),
+				   lambda: nombres(tr("La segunda acción de cada botón, que se hace manteniendo {back}: dónde estoy, brújula, banderas, radio..."))),
 			Opcion(tr("Probar el mando"), lambda: app.poner(PruebaMando(app)), tr("Pulsa botones y oirás su nombre y lo que hacen a pie.")),
 			Opcion(tr("Botones de fábrica"), lambda: confirmar(app, tr("¿Volver a la asignación de fábrica de todos los botones?"), lambda: (self.md.de_fabrica(), app.voz.decir(tr("Botones de fábrica."), True))),
 				   tr("Vuelve a poner todos los botones como venían. Pregunta antes.")),
 			Opcion(tr("Cómo se usa el mando"), ayuda=tr("Explica, línea a línea, cómo se usa el mando en los menús, a pie, en vehículos y pilotando."), accion=lambda: app.poner(Dialogo(app, tr("El mando"), [
-				tr("En los menús: cruceta o palanca izquierda para moverte, A para aceptar, B para volver, Y para la ayuda, X repite, LB y RB saltan de diez en diez."),
+				nombres(tr("En los menús: cruceta o palanca izquierda para moverte, {a} para aceptar, {b} para volver, {y} para la ayuda, {x} repite, {lb} y {rb} saltan de diez en diez.")),
 				tr("A pie: palanca izquierda para andar, palanca derecha para girar y apuntar, gatillo derecho dispara y gatillo izquierdo corre."),
 				tr("En vehículos: palanca izquierda acelera, frena y gira; la derecha mueve la torreta o el arma."),
 				tr("Pilotando: palanca izquierda para alabeo y cabeceo, palanca derecha para acelerador y timón."),
-				tr("Vista o Share pulsado solo dice tu estado; mantenido con otro botón hace la segunda acción de ese botón."),
+				nombres(tr("{back} pulsado solo dice tu estado; mantenido con otro botón hace la segunda acción de ese botón.")),
 				tr("Todos los botones se pueden cambiar en estas opciones.")]))),
 		]
 		super().__init__(app, tr("Mando"), ops)
@@ -1193,14 +1195,14 @@ class MenuBotones(Menu):
 
 
 class PruebaMando(Pantalla):
-	"""Cada botón del mando dice su nombre y su acción a pie. Escape (o B dos veces seguidas) sale."""
+	"""Cada botón del mando dice su nombre y su acción a pie. Escape (o el botón de volver dos veces seguidas) sale."""
 
 	def __init__(self, app):
 		super().__init__(app)
 		self._ultimo = None
 
 	def al_entrar(self):
-		self.decir(tr("Prueba del mando. Pulsa botones. Escape en el teclado, o B dos veces seguidas, para salir."))
+		self.decir(self.app.mando.con_nombres(tr("Prueba del mando. Pulsa botones. Escape en el teclado, o {b} dos veces seguidas, para salir.")))
 		self._armar()
 
 	def _armar(self):
@@ -1212,6 +1214,13 @@ class PruebaMando(Pantalla):
 			self.cerrar()
 			return
 		self._ultimo = b
+		if b == "back":                                  # no está en la asignación: es el que da paso a la segunda capa
+			if self.app.cfg.obtener("mando.modificador_pegajoso", False):
+				self.decir(self.app.mando.con_nombres(tr("{back}: al pulsarlo y soltarlo, el siguiente botón hace su segunda acción.")))
+			else:
+				self.decir(self.app.mando.con_nombres(tr("{back} pulsado solo dice tu estado; mantenido con otro botón hace la segunda acción de ese botón.")))
+			self._armar()
+			return
 		mapa = self.app.mando.asignacion("pie")
 		base = b.split("+")[-1]
 		accion = self.app.mando.asignacion("segunda").get(base) if b.startswith("back+") else mapa.get(b)
