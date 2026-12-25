@@ -2,6 +2,11 @@
 
 Todos los cambios importantes de Frente Sonoro se anotan aquí. El formato sigue la idea de «Keep a Changelog» y las versiones siguen el versionado semántico. Las novedades para jugadores, en lenguaje sencillo, están en data/docs/novedades.html.
 
+## 1.4.13 (en preparación)
+
+- Los avisos que nombran botones del mando usan los nombres elegidos en Opciones, Mando (PlayStation, Nintendo, por posición). «Probar el mando», «Cómo se usa el mando», la escritura con el mando, el explorador del mapa, el campo de tiro y otras ayudas decían siempre los de Xbox; con los de Nintendo, «Probar el mando» mandaba salir con el botón equivocado.
+- «Probar el mando» dice para qué sirve el botón Vista (Share en PlayStation) en vez de «nada».
+
 ## 1.4.12, 2026-12-23
 
 - Las novedades de la 1.4.11 ya no prometen actualizaciones más pequeñas en esa misma versión: los parches empiezan a servir desde la 1.4.11 en adelante.

@@ -2,6 +2,11 @@
 
 All important changes to Sound Front are recorded here. The format follows the idea of "Keep a Changelog" and versions follow semantic versioning. The news for players, in plain language, is in data/docs/novedades_en.html.
 
+## 1.4.13 (in preparation)
+
+- Messages that mention controller buttons use the names chosen in Options, Controller (PlayStation, Nintendo, by position). "Test the controller", "How to use the controller", typing with the controller, the map explorer, the shooting range and other help texts always said the Xbox names; with the Nintendo names, "Test the controller" told you to exit with the wrong button.
+- "Test the controller" says what the View button (Share on PlayStation) is for instead of "nothing".
+
 ## 1.4.12, 2026-12-23
 
 - The 1.4.11 release notes no longer promise smaller updates in that same version: patches start to work from 1.4.11 on.

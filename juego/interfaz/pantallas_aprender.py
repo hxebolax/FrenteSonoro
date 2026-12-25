@@ -432,8 +432,8 @@ class PasoAsistente(Menu):
 				   tr("Dónde están las teclas de la partida. Con una mano, las importantes se juntan en un lado. En la partida, F1 dice siempre las "
 					  "teclas de ese momento y Mayúsculas F1 abre la lista de todas las acciones.")),
 			Opcion(tr("Mando: {m}").format(m=(getattr(mando, "nombre", "") or tr("conectado")) if hay_mando else tr("no hay ninguno conectado")), None,
-				   tr("Puedes jugar con mando de Xbox, PlayStation o Nintendo a la vez que con el teclado. En los menús, A elige, B vuelve, Y es la "
-					  "ayuda F1 y X repite. Conéctalo cuando quieras; sus botones se cambian en Opciones, Mando.")),
+				   app.mando.con_nombres(tr("Puedes jugar con mando de Xbox, PlayStation o Nintendo a la vez que con el teclado. En los menús, {a} elige, {b} vuelve, {y} es la "
+					  "ayuda F1 y {x} repite. Conéctalo cuando quieras; sus botones se cambian en Opciones, Mando."))),
 		]
 		if hay_mando:
 			ops.append(ajuste(tr("Esquema del mando"), [("estandar", tr("estándar")), ("zurdo", tr("zurdo")), ("una_mano_izquierda", tr("una mano, izquierda")),
@@ -556,9 +556,9 @@ class PantallaCampoTiro(Pantalla):
 		self.cerrado = False
 
 	def ayuda(self) -> str:
-		return tr("Campo de tiro. Cada blanco suena desde su sitio. Gira con las flechas izquierda y derecha, con Mayúsculas de grado en grado, hasta "
+		return self.app.mando.con_nombres(tr("Campo de tiro. Cada blanco suena desde su sitio. Gira con las flechas izquierda y derecha, con Mayúsculas de grado en grado, hasta "
 				  "oírlo justo delante, y dispara con Espacio o Intro. Cuanto antes aciertes, más puntos. C dice la puntuación, F2 repite y Escape "
-				  "termina. Con el mando: cruceta para girar, A para disparar, Vista para la puntuación, Y para esta ayuda y B para terminar.")
+				  "termina. Con el mando: cruceta para girar, {a} para disparar, {back} para la puntuación, {y} para esta ayuda y {b} para terminar."))
 
 	def al_entrar(self):
 		self.sonar("ui_abrir")

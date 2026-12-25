@@ -1150,7 +1150,7 @@ class PantallaJuego(Pantalla):
 		self.app.poner(MenuAparicion(self.app, self))
 		if self.tutorial is not None:
 			mando = self.app.con_mando() if hasattr(self.app, "con_mando") else False
-			self.app.voz.decir(tr("En este menú, arriba y abajo van por las opciones, e izquierda y derecha cambian el punto o la clase. Cuando esté a tu gusto, baja hasta «Aparecer» y pulsa A.") if mando else
+			self.app.voz.decir(self.app.mando.con_nombres(tr("En este menú, arriba y abajo van por las opciones, e izquierda y derecha cambian el punto o la clase. Cuando esté a tu gusto, baja hasta «Aparecer» y pulsa {a}.")) if mando else
 							   tr("En este menú, las flechas arriba y abajo van por las opciones, e izquierda y derecha cambian el punto o la clase. Cuando esté a tu gusto, baja hasta «Aparecer» y pulsa Intro."), False, 2, 20)
 
 	def _aparecer_tutorial(self) -> bool:
